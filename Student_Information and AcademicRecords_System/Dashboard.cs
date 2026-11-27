@@ -44,5 +44,10 @@ namespace Student_Information_and_AcademicRecords_System
         {
 
         }
+
+        private void guna2Panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
