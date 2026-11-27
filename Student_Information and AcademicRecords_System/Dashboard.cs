@@ -29,5 +29,20 @@ namespace Student_Information_and_AcademicRecords_System
         {
 
         }
+
+        private void pnlStudentProfile_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void Studentpanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void guna2TextBox4_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
