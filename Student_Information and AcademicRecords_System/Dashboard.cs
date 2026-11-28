@@ -40,11 +40,6 @@ namespace Student_Information_and_AcademicRecords_System
 
         }
 
-        private void guna2TextBox4_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void guna2Panel1_Paint(object sender, PaintEventArgs e)
         {
 
