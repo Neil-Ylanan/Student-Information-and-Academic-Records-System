@@ -54,5 +54,25 @@ namespace Student_Information_and_AcademicRecords_System
         {
 
         }
+
+        private void guna2HtmlLabel5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numberofenrolledindashboard_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numberofsubjectsofferedindashboard_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numberofgradespendingindashboard_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

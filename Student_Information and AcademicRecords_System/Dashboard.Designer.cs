@@ -195,16 +195,16 @@
             DashboardPanel = new Guna.UI2.WinForms.Guna2Panel();
             guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
             lblStudentsCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel5 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofstudentsindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
             lblEnrolledCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofenrolledindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
             lblSubjectsCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel7 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofsubjectsofferedindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
             lblPendingCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel8 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofgradespendingindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
             btnViewReports = new Guna.UI2.WinForms.Guna2Button();
             btnEncodeGrades = new Guna.UI2.WinForms.Guna2Button();
@@ -436,7 +436,7 @@
             // 
             guna2Panel2.BorderRadius = 15;
             guna2Panel2.Controls.Add(lblStudentsCount);
-            guna2Panel2.Controls.Add(guna2HtmlLabel5);
+            guna2Panel2.Controls.Add(numberofstudentsindashboard);
             guna2Panel2.CustomBorderColor = Color.FromArgb(27, 46, 27);
             guna2Panel2.CustomBorderThickness = new Padding(0, 4, 0, 0);
             guna2Panel2.CustomizableEdges = customizableEdges1;
@@ -458,21 +458,22 @@
             lblStudentsCount.TabIndex = 1;
             lblStudentsCount.Text = "Students";
             // 
-            // guna2HtmlLabel5
+            // numberofstudentsindashboard
             // 
-            guna2HtmlLabel5.BackColor = Color.Transparent;
-            guna2HtmlLabel5.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            guna2HtmlLabel5.Location = new Point(28, 40);
-            guna2HtmlLabel5.Name = "guna2HtmlLabel5";
-            guna2HtmlLabel5.Size = new Size(40, 52);
-            guna2HtmlLabel5.TabIndex = 0;
-            guna2HtmlLabel5.Text = "—";
+            numberofstudentsindashboard.BackColor = Color.Transparent;
+            numberofstudentsindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofstudentsindashboard.Location = new Point(28, 40);
+            numberofstudentsindashboard.Name = "numberofstudentsindashboard";
+            numberofstudentsindashboard.Size = new Size(40, 52);
+            numberofstudentsindashboard.TabIndex = 0;
+            numberofstudentsindashboard.Text = "—";
+            numberofstudentsindashboard.Click += guna2HtmlLabel5_Click;
             // 
             // guna2Panel3
             // 
             guna2Panel3.BorderRadius = 15;
             guna2Panel3.Controls.Add(lblEnrolledCount);
-            guna2Panel3.Controls.Add(guna2HtmlLabel6);
+            guna2Panel3.Controls.Add(numberofenrolledindashboard);
             guna2Panel3.CustomBorderColor = Color.Gold;
             guna2Panel3.CustomBorderThickness = new Padding(0, 4, 0, 0);
             guna2Panel3.CustomizableEdges = customizableEdges3;
@@ -493,21 +494,22 @@
             lblEnrolledCount.TabIndex = 2;
             lblEnrolledCount.Text = "Enrolled";
             // 
-            // guna2HtmlLabel6
+            // numberofenrolledindashboard
             // 
-            guna2HtmlLabel6.BackColor = Color.Transparent;
-            guna2HtmlLabel6.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            guna2HtmlLabel6.Location = new Point(25, 40);
-            guna2HtmlLabel6.Name = "guna2HtmlLabel6";
-            guna2HtmlLabel6.Size = new Size(40, 52);
-            guna2HtmlLabel6.TabIndex = 1;
-            guna2HtmlLabel6.Text = "—";
+            numberofenrolledindashboard.BackColor = Color.Transparent;
+            numberofenrolledindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofenrolledindashboard.Location = new Point(25, 40);
+            numberofenrolledindashboard.Name = "numberofenrolledindashboard";
+            numberofenrolledindashboard.Size = new Size(40, 52);
+            numberofenrolledindashboard.TabIndex = 1;
+            numberofenrolledindashboard.Text = "—";
+            numberofenrolledindashboard.Click += numberofenrolledindashboard_Click;
             // 
             // guna2Panel4
             // 
             guna2Panel4.BorderRadius = 15;
             guna2Panel4.Controls.Add(lblSubjectsCount);
-            guna2Panel4.Controls.Add(guna2HtmlLabel7);
+            guna2Panel4.Controls.Add(numberofsubjectsofferedindashboard);
             guna2Panel4.CustomBorderColor = Color.FromArgb(27, 46, 27);
             guna2Panel4.CustomBorderThickness = new Padding(0, 4, 0, 0);
             guna2Panel4.CustomizableEdges = customizableEdges5;
@@ -528,21 +530,22 @@
             lblSubjectsCount.TabIndex = 3;
             lblSubjectsCount.Text = "Subjects Offered";
             // 
-            // guna2HtmlLabel7
+            // numberofsubjectsofferedindashboard
             // 
-            guna2HtmlLabel7.BackColor = Color.Transparent;
-            guna2HtmlLabel7.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            guna2HtmlLabel7.Location = new Point(25, 40);
-            guna2HtmlLabel7.Name = "guna2HtmlLabel7";
-            guna2HtmlLabel7.Size = new Size(40, 52);
-            guna2HtmlLabel7.TabIndex = 2;
-            guna2HtmlLabel7.Text = "—";
+            numberofsubjectsofferedindashboard.BackColor = Color.Transparent;
+            numberofsubjectsofferedindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofsubjectsofferedindashboard.Location = new Point(25, 40);
+            numberofsubjectsofferedindashboard.Name = "numberofsubjectsofferedindashboard";
+            numberofsubjectsofferedindashboard.Size = new Size(40, 52);
+            numberofsubjectsofferedindashboard.TabIndex = 2;
+            numberofsubjectsofferedindashboard.Text = "—";
+            numberofsubjectsofferedindashboard.Click += numberofsubjectsofferedindashboard_Click;
             // 
             // guna2Panel5
             // 
             guna2Panel5.BorderRadius = 15;
             guna2Panel5.Controls.Add(lblPendingCount);
-            guna2Panel5.Controls.Add(guna2HtmlLabel8);
+            guna2Panel5.Controls.Add(numberofgradespendingindashboard);
             guna2Panel5.CustomBorderColor = Color.Gold;
             guna2Panel5.CustomBorderThickness = new Padding(0, 4, 0, 0);
             guna2Panel5.CustomizableEdges = customizableEdges7;
@@ -564,15 +567,16 @@
             lblPendingCount.Text = "Grades Pending";
             lblPendingCount.Click += guna2HtmlLabel12_Click;
             // 
-            // guna2HtmlLabel8
+            // numberofgradespendingindashboard
             // 
-            guna2HtmlLabel8.BackColor = Color.Transparent;
-            guna2HtmlLabel8.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            guna2HtmlLabel8.Location = new Point(24, 40);
-            guna2HtmlLabel8.Name = "guna2HtmlLabel8";
-            guna2HtmlLabel8.Size = new Size(40, 52);
-            guna2HtmlLabel8.TabIndex = 3;
-            guna2HtmlLabel8.Text = "—";
+            numberofgradespendingindashboard.BackColor = Color.Transparent;
+            numberofgradespendingindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofgradespendingindashboard.Location = new Point(24, 40);
+            numberofgradespendingindashboard.Name = "numberofgradespendingindashboard";
+            numberofgradespendingindashboard.Size = new Size(40, 52);
+            numberofgradespendingindashboard.TabIndex = 3;
+            numberofgradespendingindashboard.Text = "—";
+            numberofgradespendingindashboard.Click += numberofgradespendingindashboard_Click;
             // 
             // guna2Panel7
             // 
@@ -3008,16 +3012,16 @@
         private DataGridViewTextBoxColumn GWA;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel5;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPendingCount;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel8;
+        private Guna.UI2.WinForms.Guna2HtmlLabel numberofgradespendingindashboard;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel4;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSubjectsCount;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel7;
+        private Guna.UI2.WinForms.Guna2HtmlLabel numberofsubjectsofferedindashboard;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel3;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblEnrolledCount;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel6;
+        private Guna.UI2.WinForms.Guna2HtmlLabel numberofenrolledindashboard;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel2;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblStudentsCount;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel5;
+        private Guna.UI2.WinForms.Guna2HtmlLabel numberofstudentsindashboard;
         private Guna.UI2.WinForms.Guna2Panel Profilepanel;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel4;
         private Guna.UI2.WinForms.Guna2CircleButton guna2CircleButton1;
