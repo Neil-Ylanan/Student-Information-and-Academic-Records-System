@@ -44,5 +44,15 @@ namespace Student_Information_and_AcademicRecords_System
         {
 
         }
+
+        private void SchoolYearlabel_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void acadrecdgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
