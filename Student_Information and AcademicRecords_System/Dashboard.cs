@@ -1337,5 +1337,25 @@ namespace Student_Information_and_AcademicRecords_System
         private void ProgramTB_SelectedIndexChanged(object sender, EventArgs e) { }
         private void YearCB_SelectedIndexChanged(object sender, EventArgs e) { }
         private void AddStudentDetailspanel_Paint(object sender, PaintEventArgs e) { }
+
+        private void APcodeTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void APnameTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void APstatusDB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void APbtn_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
