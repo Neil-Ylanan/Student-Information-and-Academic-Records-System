@@ -1357,5 +1357,40 @@ namespace Student_Information_and_AcademicRecords_System
         {
 
         }
+
+        private void AScodeTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AStitleTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ASbtn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ASunits_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ASyearlevelCB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ASprogramCB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ASsemesterCB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
