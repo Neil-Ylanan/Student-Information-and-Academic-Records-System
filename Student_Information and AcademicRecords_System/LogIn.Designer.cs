@@ -54,10 +54,11 @@
             guna2PictureBox1.CustomizableEdges = customizableEdges9;
             guna2PictureBox1.Image = (Image)resources.GetObject("guna2PictureBox1.Image");
             guna2PictureBox1.ImageRotate = 0F;
-            guna2PictureBox1.Location = new Point(-3, -4);
+            guna2PictureBox1.Location = new Point(-3, -3);
+            guna2PictureBox1.Margin = new Padding(3, 2, 3, 2);
             guna2PictureBox1.Name = "guna2PictureBox1";
             guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            guna2PictureBox1.Size = new Size(723, 689);
+            guna2PictureBox1.Size = new Size(633, 517);
             guna2PictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             guna2PictureBox1.TabIndex = 0;
             guna2PictureBox1.TabStop = false;
@@ -67,9 +68,10 @@
             SignInlabel.BackColor = Color.Transparent;
             SignInlabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             SignInlabel.ForeColor = Color.FromArgb(27, 52, 27);
-            SignInlabel.Location = new Point(777, 149);
+            SignInlabel.Location = new Point(680, 112);
+            SignInlabel.Margin = new Padding(3, 2, 3, 2);
             SignInlabel.Name = "SignInlabel";
-            SignInlabel.Size = new Size(78, 33);
+            SignInlabel.Size = new Size(66, 27);
             SignInlabel.TabIndex = 0;
             SignInlabel.Text = "Sign In";
             // 
@@ -78,9 +80,10 @@
             SignInsublabel.BackColor = Color.Transparent;
             SignInsublabel.Font = new Font("Segoe UI Light", 9F);
             SignInsublabel.ForeColor = Color.FromArgb(27, 52, 27);
-            SignInsublabel.Location = new Point(777, 198);
+            SignInsublabel.Location = new Point(680, 148);
+            SignInsublabel.Margin = new Padding(3, 2, 3, 2);
             SignInsublabel.Name = "SignInsublabel";
-            SignInsublabel.Size = new Size(308, 22);
+            SignInsublabel.Size = new Size(252, 17);
             SignInsublabel.TabIndex = 1;
             SignInsublabel.Text = "Use your Registrar, Instructor or Student Account.";
             // 
@@ -89,9 +92,10 @@
             Usernamelabel.BackColor = Color.Transparent;
             Usernamelabel.Font = new Font("Segoe UI Light", 11F);
             Usernamelabel.ForeColor = Color.FromArgb(27, 52, 27);
-            Usernamelabel.Location = new Point(777, 249);
+            Usernamelabel.Location = new Point(680, 187);
+            Usernamelabel.Margin = new Padding(3, 2, 3, 2);
             Usernamelabel.Name = "Usernamelabel";
-            Usernamelabel.Size = new Size(80, 27);
+            Usernamelabel.Size = new Size(67, 22);
             Usernamelabel.TabIndex = 2;
             Usernamelabel.Text = "Username";
             // 
@@ -100,9 +104,10 @@
             Passwordlabel.BackColor = Color.Transparent;
             Passwordlabel.Font = new Font("Segoe UI Light", 11F);
             Passwordlabel.ForeColor = Color.FromArgb(27, 52, 27);
-            Passwordlabel.Location = new Point(777, 360);
+            Passwordlabel.Location = new Point(680, 270);
+            Passwordlabel.Margin = new Padding(3, 2, 3, 2);
             Passwordlabel.Name = "Passwordlabel";
-            Passwordlabel.Size = new Size(74, 27);
+            Passwordlabel.Size = new Size(61, 22);
             Passwordlabel.TabIndex = 3;
             Passwordlabel.Text = "Password";
             // 
@@ -118,14 +123,14 @@
             UsernameTB.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             UsernameTB.Font = new Font("Segoe UI", 9F);
             UsernameTB.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            UsernameTB.Location = new Point(777, 296);
-            UsernameTB.Margin = new Padding(3, 4, 3, 4);
+            UsernameTB.Location = new Point(680, 222);
             UsernameTB.Name = "UsernameTB";
             UsernameTB.PlaceholderText = "Enter Username";
             UsernameTB.SelectedText = "";
             UsernameTB.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            UsernameTB.Size = new Size(310, 46);
+            UsernameTB.Size = new Size(271, 34);
             UsernameTB.TabIndex = 4;
+            UsernameTB.TextChanged += UsernameTB_TextChanged;
             // 
             // PasswordTB
             // 
@@ -139,14 +144,14 @@
             PasswordTB.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             PasswordTB.Font = new Font("Segoe UI", 9F);
             PasswordTB.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            PasswordTB.Location = new Point(777, 404);
-            PasswordTB.Margin = new Padding(3, 4, 3, 4);
+            PasswordTB.Location = new Point(680, 303);
             PasswordTB.Name = "PasswordTB";
             PasswordTB.PlaceholderText = "Enter Password";
             PasswordTB.SelectedText = "";
             PasswordTB.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            PasswordTB.Size = new Size(310, 46);
+            PasswordTB.Size = new Size(271, 34);
             PasswordTB.TabIndex = 5;
+            PasswordTB.TextChanged += PasswordTB_TextChanged;
             // 
             // LoginButton
             // 
@@ -164,29 +169,33 @@
             LoginButton.ForeColor = Color.White;
             LoginButton.HoverState.FillColor = Color.Gold;
             LoginButton.HoverState.ForeColor = Color.FromArgb(27, 52, 27);
-            LoginButton.Location = new Point(817, 469);
+            LoginButton.Location = new Point(715, 352);
+            LoginButton.Margin = new Padding(3, 2, 3, 2);
             LoginButton.Name = "LoginButton";
             LoginButton.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            LoginButton.Size = new Size(233, 43);
+            LoginButton.Size = new Size(204, 32);
             LoginButton.TabIndex = 6;
             LoginButton.Text = "Log In";
+            LoginButton.Click += LoginButton_Click;
             // 
             // Forgotaccountlabel
             // 
             Forgotaccountlabel.BackColor = Color.Transparent;
             Forgotaccountlabel.Font = new Font("Segoe UI Light", 9F);
             Forgotaccountlabel.ForeColor = Color.FromArgb(27, 52, 27);
-            Forgotaccountlabel.Location = new Point(803, 527);
+            Forgotaccountlabel.Location = new Point(703, 395);
+            Forgotaccountlabel.Margin = new Padding(3, 2, 3, 2);
             Forgotaccountlabel.Name = "Forgotaccountlabel";
-            Forgotaccountlabel.Size = new Size(262, 22);
+            Forgotaccountlabel.Size = new Size(214, 17);
             Forgotaccountlabel.TabIndex = 7;
             Forgotaccountlabel.Text = "Forgot Account? Ask the Registrar's Office";
+            Forgotaccountlabel.Click += Forgotaccountlabel_Click;
             // 
             // LogIn
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1167, 674);
+            ClientSize = new Size(1021, 506);
             Controls.Add(Forgotaccountlabel);
             Controls.Add(LoginButton);
             Controls.Add(PasswordTB);
@@ -196,6 +205,7 @@
             Controls.Add(SignInsublabel);
             Controls.Add(SignInlabel);
             Controls.Add(guna2PictureBox1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "LogIn";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "LogIn";
