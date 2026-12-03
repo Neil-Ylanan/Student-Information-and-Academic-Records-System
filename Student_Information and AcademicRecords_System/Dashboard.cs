@@ -20,7 +20,7 @@ namespace Student_Information_and_AcademicRecords_System
 
         // Students: one row holds ALL details of one student.
         //  [0]=Student no   [1]=Full name (built from last/first/middle)
-        //  [2]=Program code [3]=Year        [4]=Status (Enrolled / Not enrolled / Archived)
+        //  [2]=Program code [3]=Year        [4]=Status (Enrolled / Pending / Drop)
         //  [5]=Units enrolled   [6]=Enrollment status
         //  [7]=Last name  [8]=First name  [9]=Middle name
         //  [10]=Birth date  [11]=Sex  [12]=Address  [13]=Contact
@@ -31,6 +31,11 @@ namespace Student_Information_and_AcademicRecords_System
         // enrollment is at the top (index 0). The Dashboard's
         // "Recent enrollments" table reads this list.
         List<string> recentEnrollNos = new List<string>();
+
+        // Which subjects each student is enrolled in.
+        // Key = student number, value = the subject codes (example: "IT 101").
+        // The Grades screen reads this to list the students of a subject.
+        Dictionary<string, List<string>> enrolledSubjects = new Dictionary<string, List<string>>();
 
         // Programs: [0]=Code, [1]=Name, [2]=Status
         List<string[]> programs = new List<string[]>();
@@ -51,6 +56,23 @@ namespace Student_Information_and_AcademicRecords_System
         // True while the form is still filling the combo boxes.
         // It stops the combo box events from running before the form is ready.
         bool isLoading = false;
+
+        // True while the Subjects table is being rebuilt, so the "table
+        // changed" events don't run again for every single row.
+        bool isReloadingSubjects = false;
+
+        // True while the Students table is being rebuilt, so changing its
+        // rows by code is not mistaken for the user changing a Status.
+        bool isFillingStudents = false;
+
+        // Same idea for the Programs table (its Status column can be edited too)
+        bool isFillingPrograms = false;
+
+        // The Available Subjects table shows the subjects of the Subjects table.
+        //   true  = only the subjects that fit the selected program, year level
+        //           and semester (normal enrollment)
+        //   false = EVERY subject in the Subjects table, no filtering at all
+        const bool FilterByTerm = true;
 
         // What the student form is doing right now: "add", "view" or "edit"
         string formMode = "add";
@@ -84,16 +106,54 @@ namespace Student_Information_and_AcademicRecords_System
         {
             InitializeComponent();
 
+            // The Add Program and Add Subject forms stay hidden until
+            // their button is pressed
+            APpanel.Visible = false;
+            ASpanel.Visible = false;
+
             // Tell the form to run Dashboard_Load when it opens
             this.Load += Dashboard_Load;
 
             // Run Dashboard_Shown after the form appears on screen
             this.Shown += Dashboard_Shown;
 
+            // Connect the two tables: whenever a row is added, removed or edited
+            // in the Subjects table (Subjectsdgv), the Available Subjects table
+            // on the Enrollment screen updates by itself.
+            Subjectsdgv.RowsAdded += Subjectsdgv_RowsAdded;
+            Subjectsdgv.RowsRemoved += Subjectsdgv_RowsRemoved;
+            Subjectsdgv.CellValueChanged += Subjectsdgv_CellValueChanged;
+
             // "Add Student" button inside the Students screen
             // NOTE: AddStudentList is the button name from the Designer.
             // If you get a red underline, rename it to your button's name.
             AddStudentList.Click += AddStudentList_Click;
+
+            // "Add Program" and "Add Subject" buttons in the Programs & Subjects screen
+            // NOTE: ProgramsAddButton and AddSubProgramSubButton are the button names
+            // from the Designer. If you get a red underline, rename them.
+            ProgramsAddButton.Click += ProgramsAddButton_Click;
+            AddSubProgramSubButton.Click += AddSubProgramSubButton_Click;
+
+            // Status drop-down in the Students table
+            Studentlistdgv.CurrentCellDirtyStateChanged += Studentlistdgv_CurrentCellDirtyStateChanged;
+            Studentlistdgv.CellValueChanged += Studentlistdgv_CellValueChanged;
+            Studentlistdgv.DataError += Studentlistdgv_DataError;
+
+            // Status drop-down in the Programs table (Active / Inactive)
+            Programsdgv.CurrentCellDirtyStateChanged += Programsdgv_CurrentCellDirtyStateChanged;
+            Programsdgv.CellValueChanged += Programsdgv_CellValueChanged;
+            Programsdgv.DataError += Programsdgv_DataError;
+
+            // Rows are only selected when the user clicks them.
+            // The selection is removed again by clicking the empty part of a
+            // table, or anywhere outside the tables.
+            foreach (DataGridView grid in GetAllGrids())
+            {
+                grid.MouseDown += Grid_MouseDown;   // click on the empty part of the table
+                grid.Leave += Grid_Leave;           // the table lost the focus
+            }
+            HookClearSelectionClicks(this);         // click on the form, panels, labels...
         }
 
         // Runs once when the form opens. It fills every screen with data.
@@ -104,10 +164,11 @@ namespace Student_Information_and_AcademicRecords_System
             CreateSampleData();
             FillComboBoxes();
 
+            LoadSubjectsGrid();          // first: the Dashboard, Enrollment and Grades read from it
+            FillGradesCombo();           // Grades screen: subject list (from the Subjects table)
             LoadDashboardPage();
             LoadStudentsGrid();
             LoadProgramsGrid();
-            LoadSubjectsGrid();
             LoadAvailableSubjects();
             LoadAcademicRecord(students[0]);
             LoadReportsGrid();
@@ -135,6 +196,14 @@ namespace Student_Information_and_AcademicRecords_System
             FitColumns(AvailableSubjectsDGV);
             FitColumns(acadrecdgv);
             FitColumns(Reportdgv);
+            FitColumns(gradesdgv);
+
+            // These two forms must only appear when their button is pressed
+            APpanel.Visible = false;
+            ASpanel.Visible = false;
+
+            // No row is selected until the user clicks one
+            this.BeginInvoke(new MethodInvoker(ClearAllGridSelections));
         }
 
         // Adds the sample rows to the lists from PART 1
@@ -157,7 +226,7 @@ namespace Student_Information_and_AcademicRecords_System
                 "0919-333-4444", "Rosa Santos", "0919-555-6666", "Single" });
 
             students.Add(new string[] {
-                "2026-0004", "Garcia, Liza P.", "BSIT", "4th", "Enrolled", "0", "",
+                "2026-0004", "Garcia, Liza P.", "BSIT", "4th", "Pending", "0", "",
                 "Garcia", "Liza", "P", "2004-11-30", "Female", "Brgy. Libertad, Isabel, Leyte",
                 "0920-444-5555", "Jose Garcia", "0920-666-7777", "Single" });
 
@@ -178,6 +247,15 @@ namespace Student_Information_and_AcademicRecords_System
             recentEnrollNos.Add("2026-0001");
             recentEnrollNos.Add("2026-0002");
             recentEnrollNos.Add("2026-0003");
+
+            // Two more subjects so the other programs have subjects too
+            subjects.Add(new string[] { "CS 201", "Data Structures and Algorithms", "3", "2nd", "1st", "BSCS" });
+            subjects.Add(new string[] { "BA 301", "Strategic Management", "3", "3rd", "1st", "BSBA" });
+
+            // The subjects the enrolled students are taking
+            enrolledSubjects.Add("2026-0001", new List<string> { "IT 101", "IT 102", "GE 101" });
+            enrolledSubjects.Add("2026-0002", new List<string> { "CS 201", "GE 101" });
+            enrolledSubjects.Add("2026-0003", new List<string> { "BA 301", "GE 101" });
         }
 
         // Fills every combo box (drop-down list) with its choices
@@ -254,6 +332,9 @@ namespace Student_Information_and_AcademicRecords_System
             StatusCB.Items.Add("Single");
             StatusCB.Items.Add("Married");
             StatusCB.Items.Add("Widowed");
+
+            // ----- Add Program / Add Subject forms -----
+            FillAddFormCombos();
         }
 
         // =====================================================================
@@ -278,7 +359,7 @@ namespace Student_Information_and_AcademicRecords_System
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;   // each column fits its longest text
         }
 
-        // Adds a clickable text link column (like "View", "Edit", "Archive")
+        // Adds a clickable text link column (like "View", "Edit")
         private void AddLinkColumn(DataGridView grid, string name, string text)
         {
             DataGridViewLinkColumn col = new DataGridViewLinkColumn();
@@ -314,9 +395,86 @@ namespace Student_Information_and_AcademicRecords_System
             {
                 int width = col.Width + 10;     // +10 = a little breathing room
 
+                // A drop-down column also needs room for its arrow
+                if (col is DataGridViewComboBoxColumn)
+                {
+                    width = width + 30;
+                }
+
                 col.MinimumWidth = width;       // never narrower than its text
                 col.FillWeight = width;         // bigger text = bigger share of extra space
                 col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
+
+            // No row is selected until the user clicks one
+            ClearGridSelection(grid);
+        }
+
+        // ----- Row selection -----
+        // A table normally selects its first row by itself. The methods below
+        // keep every table unselected until the user clicks a row.
+
+        // Removes the selection of one table
+        private void ClearGridSelection(DataGridView grid)
+        {
+            grid.ClearSelection();
+            grid.CurrentCell = null;
+        }
+
+        // All the tables of the form
+        private DataGridView[] GetAllGrids()
+        {
+            return new DataGridView[] { dgvStudents, Studentlistdgv, Programsdgv, Subjectsdgv,
+                                        AvailableSubjectsDGV, acadrecdgv, Reportdgv, gradesdgv };
+        }
+
+        // Removes the selection of every table
+        private void ClearAllGridSelections()
+        {
+            foreach (DataGridView grid in GetAllGrids())
+            {
+                ClearGridSelection(grid);
+            }
+        }
+
+        // Clicking the EMPTY part of a table (below the last row) removes its selection
+        private void Grid_MouseDown(object sender, MouseEventArgs e)
+        {
+            DataGridView grid = (DataGridView)sender;
+            DataGridView.HitTestInfo hit = grid.HitTest(e.X, e.Y);
+
+            if (hit.Type == DataGridViewHitTestType.None)
+            {
+                ClearGridSelection(grid);
+            }
+        }
+
+        // Clicking something else that takes the focus (a text box, a button,
+        // a drop-down) removes the selection of the table
+        private void Grid_Leave(object sender, EventArgs e)
+        {
+            ClearGridSelection((DataGridView)sender);
+        }
+
+        // Clicking the form, a panel or a label (outside the tables)
+        private void ClickOutsideGrids(object sender, EventArgs e)
+        {
+            ClearAllGridSelections();
+        }
+
+        // Connects ClickOutsideGrids to every control of the form, except
+        // the tables themselves.
+        private void HookClearSelectionClicks(Control parent)
+        {
+            foreach (Control child in parent.Controls)
+            {
+                if (child is DataGridView)
+                {
+                    continue;   // clicks inside a table are handled by the table
+                }
+
+                child.Click += ClickOutsideGrids;
+                HookClearSelectionClicks(child);   // also the controls inside it
             }
         }
 
@@ -333,10 +491,10 @@ namespace Student_Information_and_AcademicRecords_System
             return null;
         }
 
-        // Archived students are hidden from counts and the dashboard
-        private bool IsArchived(string[] student)
+        // A student whose status is "Drop" is hidden from the Dashboard
+        private bool IsDropped(string[] student)
         {
-            return student[S_STATUS] == "Archived";
+            return student[S_STATUS] == "Drop";
         }
 
         // Turns "BS Information Technology" into "BSIT"
@@ -398,19 +556,14 @@ namespace Student_Information_and_AcademicRecords_System
         // =====================================================================
         private void LoadDashboardPage()
         {
-            int studentCount = 0;    // students that are not archived
-            int enrolledCount = 0;   // students that already have units enrolled
+            int studentCount = 0;    // all students
+            int enrolledCount = 0;   // students with units who are NOT dropped
 
             foreach (string[] s in students)
             {
-                if (IsArchived(s))
-                {
-                    continue;
-                }
-
                 studentCount++;
 
-                if (Convert.ToInt32(s[S_UNITS]) > 0)
+                if (!IsDropped(s) && Convert.ToInt32(s[S_UNITS]) > 0)
                 {
                     enrolledCount++;
                 }
@@ -419,7 +572,7 @@ namespace Student_Information_and_AcademicRecords_System
             // NOTE: numberofstudentsindashboard is assumed to be the "Students" number.
             numberofstudentsindashboard.Text = studentCount.ToString();
             numberofenrolledindashboard.Text = enrolledCount.ToString();
-            numberofsubjectsofferedindashboard.Text = subjects.Count.ToString();
+            numberofsubjectsofferedindashboard.Text = Subjectsdgv.Rows.Count.ToString();
             numberofgradespendingindashboard.Text = "0";   // no grade data yet
 
             LoadRecentEnrollments();
@@ -443,8 +596,8 @@ namespace Student_Information_and_AcademicRecords_System
                     continue;
                 }
 
-                // Hide archived students
-                if (IsArchived(s))
+                // A dropped student is NOT shown on the Dashboard
+                if (IsDropped(s))
                 {
                     continue;
                 }
@@ -485,14 +638,25 @@ namespace Student_Information_and_AcademicRecords_System
         // =====================================================================
         //  PART 5: STUDENTS SCREEN
         //  List of students with search, program filter, year filter and
-        //  View / Edit / Archive links.
+        //  View / Edit links.
         // =====================================================================
         private void LoadStudentsGrid()
         {
-            SetupGrid(Studentlistdgv, new string[] { "Student no.", "Name", "Program", "Year", "Status" });
+            isFillingStudents = true;   // pause the "status changed" event while the table is rebuilt
+
+            SetupGrid(Studentlistdgv, new string[] { "Student no.", "Name", "Program", "Year" });
+            AddStatusColumn();          // Status = drop-down (Enrolled / Pending / Drop)
             AddLinkColumn(Studentlistdgv, "colView", "View");
             AddLinkColumn(Studentlistdgv, "colEdit", "Edit");
-            AddLinkColumn(Studentlistdgv, "colArchive", "Archive");
+
+            // The table is locked, except the Status column which can be changed
+            Studentlistdgv.ReadOnly = false;
+            Studentlistdgv.ThemeStyle.ReadOnly = false;   // Guna setting that can lock the whole table
+            Studentlistdgv.EditMode = DataGridViewEditMode.EditOnEnter;   // one click opens the drop-down
+            foreach (DataGridViewColumn col in Studentlistdgv.Columns)
+            {
+                col.ReadOnly = (col.Name != "colStatus");
+            }
 
             // What the user typed / selected in the filters
             string search = studentSearchTB.Text.Trim().ToLower();
@@ -521,10 +685,19 @@ namespace Student_Information_and_AcademicRecords_System
                     continue;
                 }
 
-                Studentlistdgv.Rows.Add(s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], s[S_STATUS]);
+                // The drop-down only knows Enrolled / Pending / Drop
+                string status = s[S_STATUS];
+                if (status != "Enrolled" && status != "Pending" && status != "Drop")
+                {
+                    status = "Pending";
+                }
+
+                Studentlistdgv.Rows.Add(s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], status);
             }
 
             FitColumns(Studentlistdgv);
+
+            isFillingStudents = false;
         }
 
         // Search box, program filter and year filter all just reload the table
@@ -552,7 +725,60 @@ namespace Student_Information_and_AcademicRecords_System
             OpenStudentForm("add", null);
         }
 
-        // Runs when the user clicks View / Edit / Archive in the student table
+        // Creates the Status column as a drop-down list
+        private void AddStatusColumn()
+        {
+            DataGridViewComboBoxColumn col = new DataGridViewComboBoxColumn();
+            col.Name = "colStatus";
+            col.HeaderText = "Status";
+            col.Items.Add("Pending");
+            col.Items.Add("Enrolled");
+            col.Items.Add("Drop");
+            col.FlatStyle = FlatStyle.Flat;
+            col.DisplayStyleForCurrentCellOnly = true;   // arrow only on the clicked cell
+            Studentlistdgv.Columns.Add(col);
+        }
+
+        // When a value is picked in the Status drop-down, save it right away
+        // (without this the change only counts after leaving the cell)
+        private void Studentlistdgv_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (Studentlistdgv.IsCurrentCellDirty)
+            {
+                Studentlistdgv.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        // If a Status cell ever holds a value that is not in the drop-down,
+        // do nothing instead of showing the error window
+        private void Studentlistdgv_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            e.ThrowException = false;
+        }
+
+        // Runs after the Status of a student was changed in the table
+        private void Studentlistdgv_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (isLoading || isFillingStudents) return;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            if (Studentlistdgv.Columns[e.ColumnIndex].Name != "colStatus") return;
+
+            string studentNo = CellText(Studentlistdgv.Rows[e.RowIndex], 0);
+            string newStatus = CellText(Studentlistdgv.Rows[e.RowIndex], e.ColumnIndex);
+
+            string[] student = FindStudent(studentNo);
+            if (student == null || newStatus == "") return;
+
+            // Save the new status on the student's record
+            student[S_STATUS] = newStatus;
+
+            // Update the Dashboard: a student set to "Drop" disappears from
+            // Recent enrollments (and the Enrolled card)
+            LoadDashboardPage();
+            LoadGradesGrid();   // a dropped student also leaves the Grades table
+        }
+
+        // Runs when the user clicks View / Edit in the student table
         private void Studentlistdgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;   // user clicked the header row
@@ -570,25 +796,8 @@ namespace Student_Information_and_AcademicRecords_System
             }
             else if (columnName == "colEdit")
             {
-                // Archived students are locked
-                if (IsArchived(student))
-                {
-                    MessageBox.Show("Archived students cannot be edited.", "Edit");
-                    return;
-                }
-
                 // Show the form filled in and unlocked
                 OpenStudentForm("edit", student);
-            }
-            else if (columnName == "colArchive")
-            {
-                DialogResult answer = MessageBox.Show("Archive " + student[S_NAME] + "?", "Archive",
-                                                      MessageBoxButtons.YesNo);
-                if (answer == DialogResult.Yes)
-                {
-                    student[S_STATUS] = "Archived";
-                    RefreshStudentScreens();
-                }
             }
         }
 
@@ -778,7 +987,7 @@ namespace Student_Information_and_AcademicRecords_System
             {
                 string[] newStudent = new string[] {
                     StudentIdTB.Text.Trim(), fullName, programCode, YearCB.Text,
-                    "Not enrolled", "0", "",
+                    "Pending", "0", "",
                     last, first, middle,
                     BirthdateTP.Value.ToString("yyyy-MM-dd"), SexCB.Text,
                     AddressTB.Text.Trim(), ContactTB.Text.Trim(),
@@ -821,12 +1030,13 @@ namespace Student_Information_and_AcademicRecords_System
         }
 
         // Re-fills every screen that shows student data.
-        // Call this after adding, editing or archiving a student.
+        // Call this after adding, editing or enrolling a student.
         private void RefreshStudentScreens()
         {
             LoadStudentsGrid();           // Students screen
             LoadDashboardPage();          // Dashboard cards + recent enrollments
             LoadAcademicRecord(students[0]);   // Academic Records screen
+            LoadGradesGrid();                  // Grades screen
             // The Enrollment search reads the students list directly,
             // so new students can already be found there.
         }
@@ -836,18 +1046,87 @@ namespace Student_Information_and_AcademicRecords_System
         // =====================================================================
         private void LoadProgramsGrid()
         {
-            SetupGrid(Programsdgv, new string[] { "Code", "Name", "Status" });
+            isFillingPrograms = true;   // pause the "status changed" event while the table is rebuilt
+
+            SetupGrid(Programsdgv, new string[] { "Code", "Name" });
+            AddProgramStatusColumn();   // Status = drop-down (Active / Inactive)
+
+            // The table is locked, except the Status column which can be changed
+            Programsdgv.ReadOnly = false;
+            Programsdgv.ThemeStyle.ReadOnly = false;   // Guna setting that can lock the whole table
+            Programsdgv.EditMode = DataGridViewEditMode.EditOnEnter;   // one click opens the drop-down
+            foreach (DataGridViewColumn col in Programsdgv.Columns)
+            {
+                col.ReadOnly = (col.Name != "colProgStatus");
+            }
 
             foreach (string[] p in programs)
             {
-                Programsdgv.Rows.Add(p[0], p[1], p[2]);
+                // The drop-down only knows Active / Inactive
+                string status = p[2];
+                if (status != "Active" && status != "Inactive")
+                {
+                    status = "Active";
+                }
+
+                Programsdgv.Rows.Add(p[0], p[1], status);
             }
 
             FitColumns(Programsdgv);
+
+            isFillingPrograms = false;
+        }
+
+        // Creates the Status column of the Programs table as a drop-down list
+        private void AddProgramStatusColumn()
+        {
+            DataGridViewComboBoxColumn col = new DataGridViewComboBoxColumn();
+            col.Name = "colProgStatus";
+            col.HeaderText = "Status";
+            col.Items.Add("Active");
+            col.Items.Add("Inactive");
+            col.FlatStyle = FlatStyle.Flat;
+            col.DisplayStyleForCurrentCellOnly = true;   // arrow only on the clicked cell
+            Programsdgv.Columns.Add(col);
+        }
+
+        // When a value is picked in the Status drop-down, save it right away
+        private void Programsdgv_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (Programsdgv.IsCurrentCellDirty)
+            {
+                Programsdgv.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        // Runs after the Status of a program was changed in the table
+        private void Programsdgv_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (isLoading || isFillingPrograms) return;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            if (Programsdgv.Columns[e.ColumnIndex].Name != "colProgStatus") return;
+
+            string code = CellText(Programsdgv.Rows[e.RowIndex], 0);
+            string newStatus = CellText(Programsdgv.Rows[e.RowIndex], e.ColumnIndex);
+
+            string[] program = FindProgramByCode(code);
+            if (program == null || newStatus == "") return;
+
+            // Save the new status on the program's record
+            program[2] = newStatus;
+        }
+
+        // Do nothing (instead of showing the error window) if a Status cell
+        // ever holds a value that is not in the drop-down
+        private void Programsdgv_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            e.ThrowException = false;
         }
 
         private void LoadSubjectsGrid()
         {
+            isReloadingSubjects = true;   // pause the "table changed" events
+
             // The last column (Program) says which program the subject belongs to.
             // "ALL" means the subject is offered to every program.
             SetupGrid(Subjectsdgv, new string[] { "Code", "Title", "Units", "Year", "Sem", "Program" });
@@ -858,6 +1137,8 @@ namespace Student_Information_and_AcademicRecords_System
             }
 
             FitColumns(Subjectsdgv);
+
+            isReloadingSubjects = false;
         }
 
         // Call this after the subjects list changes (for example when a
@@ -867,7 +1148,55 @@ namespace Student_Information_and_AcademicRecords_System
         {
             LoadSubjectsGrid();          // Programs & Subjects screen
             LoadAvailableSubjects();     // Enrollment screen (reads Subjectsdgv)
+            FillGradesCombo();           // Grades screen (subject list)
             LoadDashboardPage();         // "Subjects offered" card
+        }
+
+        // These three events run when the Subjects table changes. They all do
+        // the same thing: update the Available Subjects table.
+        private void Subjectsdgv_RowsAdded(object sender, DataGridViewRowsAddedEventArgs e)
+        {
+            SyncAvailableSubjects();
+        }
+
+        private void Subjectsdgv_RowsRemoved(object sender, DataGridViewRowsRemovedEventArgs e)
+        {
+            SyncAvailableSubjects();
+        }
+
+        private void Subjectsdgv_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            SyncAvailableSubjects();
+        }
+
+        // Updates everything that depends on the Subjects table
+        private void SyncAvailableSubjects()
+        {
+            // Ignore changes made while the form or the table is still being built
+            if (isLoading || isReloadingSubjects)
+            {
+                return;
+            }
+
+            LoadAvailableSubjects();
+            FillGradesCombo();
+            numberofsubjectsofferedindashboard.Text = Subjectsdgv.Rows.Count.ToString();
+        }
+
+        // Makes year/semester text comparable:
+        //   "1st Year", "1st Semester", " 1ST ", "1"  ->  "1st"
+        private string NormalizeLevel(string text)
+        {
+            string result = text.Trim().ToLower();
+            result = result.Replace(" year", "").Replace(" semester", "").Replace(" sem", "");
+            result = result.Trim();
+
+            if (result == "1") return "1st";
+            if (result == "2") return "2nd";
+            if (result == "3") return "3rd";
+            if (result == "4") return "4th";
+
+            return result;
         }
 
         // Reads the text of one cell in a grid row. Returns "" if the cell is empty.
@@ -881,6 +1210,267 @@ namespace Student_Information_and_AcademicRecords_System
             }
 
             return value.ToString();
+        }
+
+        // =====================================================================
+        //  PART 7B: ADD PROGRAM AND ADD SUBJECT
+        //  "Add Program" opens APpanel. Saving adds a row to the Programs table
+        //  AND makes the new program appear in every program drop-down
+        //  (including the Program box of the Add Subject form, ASpanel).
+        //  "Add Subject" opens ASpanel. Saving adds a row to the Subjects table,
+        //  which also makes it available on the Enrollment screen.
+        // =====================================================================
+
+        // Fills the drop-downs of the Add Program / Add Subject forms
+        private void FillAddFormCombos()
+        {
+            // Add Program: status
+            APstatusDB.Items.Clear();
+            APstatusDB.Items.Add("Active");
+            APstatusDB.Items.Add("Inactive");
+            APstatusDB.SelectedIndex = 0;
+
+            // Add Subject: year level
+            ASyearlevelCB.Items.Clear();
+            ASyearlevelCB.Items.Add("1st Year");
+            ASyearlevelCB.Items.Add("2nd Year");
+            ASyearlevelCB.Items.Add("3rd Year");
+            ASyearlevelCB.Items.Add("4th Year");
+            ASyearlevelCB.SelectedIndex = 0;
+
+            // Add Subject: semester
+            ASsemesterCB.Items.Clear();
+            ASsemesterCB.Items.Add("1st Semester");
+            ASsemesterCB.Items.Add("2nd Semester");
+            ASsemesterCB.SelectedIndex = 0;
+
+            // Add Subject: program
+            FillSubjectProgramCombo();
+        }
+
+        // Add Subject: program drop-down = "ALL" + every program in the Programs table
+        private void FillSubjectProgramCombo()
+        {
+            string oldChoice = ASprogramCB.Text;   // remember what was selected
+
+            ASprogramCB.Items.Clear();
+            ASprogramCB.Items.Add("ALL");          // ALL = the subject is for every program
+            foreach (string[] p in programs)
+            {
+                ASprogramCB.Items.Add(p[0]);
+            }
+
+            if (oldChoice != "" && ASprogramCB.Items.Contains(oldChoice))
+            {
+                ASprogramCB.SelectedItem = oldChoice;
+            }
+            else
+            {
+                ASprogramCB.SelectedIndex = -1;    // nothing selected
+            }
+        }
+
+        // Refills every drop-down that lists programs. Called after a new
+        // program is added so it shows up everywhere. The current selections
+        // are kept.
+        private void RefillProgramLists()
+        {
+            bool wasLoading = isLoading;
+            isLoading = true;   // pause the combo box events while we refill
+
+            // Remember what is selected now
+            string filterOld = Programfiltercb.Text;
+            string termOld = StudenttermProgramCB.Text;
+            string formOld = ProgramTB.Text;
+
+            // Students screen: program filter
+            Programfiltercb.Items.Clear();
+            Programfiltercb.Items.Add("All programs");
+            foreach (string[] p in programs)
+            {
+                Programfiltercb.Items.Add(p[0]);
+            }
+            if (Programfiltercb.Items.Contains(filterOld)) Programfiltercb.SelectedItem = filterOld;
+            else Programfiltercb.SelectedIndex = 0;
+
+            // Enrollment screen: program
+            StudenttermProgramCB.Items.Clear();
+            foreach (string[] p in programs)
+            {
+                StudenttermProgramCB.Items.Add(p[0]);
+            }
+            if (StudenttermProgramCB.Items.Contains(termOld)) StudenttermProgramCB.SelectedItem = termOld;
+            else StudenttermProgramCB.SelectedIndex = 0;
+
+            // Student form: program name
+            ProgramTB.Items.Clear();
+            foreach (string[] p in programs)
+            {
+                ProgramTB.Items.Add(p[1]);
+            }
+            if (ProgramTB.Items.Contains(formOld)) ProgramTB.SelectedItem = formOld;
+            else ProgramTB.SelectedIndex = -1;
+
+            // Add Subject form: program
+            FillSubjectProgramCombo();
+
+            isLoading = wasLoading;
+
+            LoadAvailableSubjects();
+        }
+
+        // Finds a program row by its code (not case sensitive). Returns null if none.
+        private string[] FindProgramByCode(string code)
+        {
+            foreach (string[] p in programs)
+            {
+                if (p[0].ToUpper() == code.ToUpper())
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
+
+        // Finds a subject row by its code (not case sensitive). Returns null if none.
+        private string[] FindSubjectByCode(string code)
+        {
+            foreach (string[] s in subjects)
+            {
+                if (s[0].ToUpper() == code.ToUpper())
+                {
+                    return s;
+                }
+            }
+            return null;
+        }
+
+        // ----- ADD PROGRAM -----
+
+        // "Add Program" button (Programs & Subjects screen): open the empty form
+        private void ProgramsAddButton_Click(object sender, EventArgs e)
+        {
+            APcodeTB.Text = "";
+            APnameTB.Text = "";
+            APstatusDB.SelectedIndex = 0;   // Active
+
+            ShowPanel(APpanel);
+        }
+
+        // Save button of the Add Program form
+        private void APbtn_Click(object sender, EventArgs e)
+        {
+            string code = APcodeTB.Text.Trim().ToUpper();   // BSIT, BSCS ...
+            string name = APnameTB.Text.Trim();
+
+            // 1. Check the form
+            string error = "";
+
+            if (code == "")
+                error = "Program code is required.";
+            else if (code.Contains(" "))
+                error = "Program code cannot contain spaces (example: BSIT).";
+            else if (FindProgramByCode(code) != null)
+                error = "A program with the code " + code + " already exists.";
+            else if (name == "")
+                error = "Program name is required.";
+            else if (APstatusDB.SelectedIndex < 0)
+                error = "Please choose the status.";
+
+            // The name must also be new
+            if (error == "")
+            {
+                foreach (string[] p in programs)
+                {
+                    if (p[1].ToLower() == name.ToLower())
+                    {
+                        error = "A program named \"" + p[1] + "\" already exists.";
+                    }
+                }
+            }
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Please check", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. Save it
+            programs.Add(new string[] { code, name, APstatusDB.Text });
+
+            // 3. Show it everywhere: Programs table + all program drop-downs
+            LoadProgramsGrid();
+            RefillProgramLists();
+
+            MessageBox.Show(code + " was added.", "Saved");
+
+            // 4. Go back to the Programs & Subjects screen
+            ShowPanel(ProgramsSubjectpanel);
+        }
+
+        // ----- ADD SUBJECT -----
+
+        // "Add Subject" button (Programs & Subjects screen): open the empty form
+        private void AddSubProgramSubButton_Click(object sender, EventArgs e)
+        {
+            AScodeTB.Text = "";
+            AStitleTB.Text = "";
+            ASunits.Value = 3;                 // most subjects are 3 units
+            ASyearlevelCB.SelectedIndex = 0;   // 1st Year
+            ASsemesterCB.SelectedIndex = 0;    // 1st Semester
+            ASprogramCB.SelectedIndex = -1;    // the user must choose
+
+            // Make sure the program list is up to date
+            FillSubjectProgramCombo();
+
+            ShowPanel(ASpanel);
+        }
+
+        // Save button of the Add Subject form
+        private void ASbtn_Click(object sender, EventArgs e)
+        {
+            string code = AScodeTB.Text.Trim().ToUpper();   // IT 103
+            string title = AStitleTB.Text.Trim();
+            int units = Convert.ToInt32(ASunits.Value);
+
+            // 1. Check the form
+            string error = "";
+
+            if (code == "")
+                error = "Subject code is required.";
+            else if (FindSubjectByCode(code) != null)
+                error = "A subject with the code " + code + " already exists.";
+            else if (title == "")
+                error = "Subject title is required.";
+            else if (units < 1 || units > 9)
+                error = "Units must be from 1 to 9.";
+            else if (ASprogramCB.SelectedIndex < 0)
+                error = "Please choose the program (or ALL).";
+            else if (ASyearlevelCB.SelectedIndex < 0)
+                error = "Please choose the year level.";
+            else if (ASsemesterCB.SelectedIndex < 0)
+                error = "Please choose the semester.";
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Please check", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. Save it. "1st Year" is stored as "1st", "1st Semester" as "1st"
+            //    (the same way as the other subjects).
+            string year = ASyearlevelCB.Text.Replace(" Year", "");
+            string sem = ASsemesterCB.Text.Replace(" Semester", "");
+
+            subjects.Add(new string[] { code, title, units.ToString(), year, sem, ASprogramCB.Text });
+
+            // 3. Show it in the Subjects table and in Enrollment's Available Subjects
+            RefreshSubjectScreens();
+
+            MessageBox.Show(code + " was added.", "Saved");
+
+            // 4. Go back to the Programs & Subjects screen
+            ShowPanel(ProgramsSubjectpanel);
         }
 
         // =====================================================================
@@ -928,10 +1518,21 @@ namespace Student_Information_and_AcademicRecords_System
                     continue;
                 }
 
-                string subjectProgram = CellText(row, 5);
-                bool sameProgram = (subjectProgram == "ALL" || subjectProgram == program);
+                // Program: blank or "ALL" fits every program. The Program column
+                // may hold the code (BSIT) or the full name.
+                string subjectProgram = CellText(row, 5).Trim().ToLower();
+                bool sameProgram = (subjectProgram == "" || subjectProgram == "all" ||
+                                    subjectProgram == program.ToLower() ||
+                                    subjectProgram == GetProgramName(program).ToLower());
 
-                if (sameProgram && CellText(row, 3) == year && CellText(row, 4) == sem)
+                // Year level and semester: blank fits every term
+                string subjectYear = NormalizeLevel(CellText(row, 3));
+                string subjectSem = NormalizeLevel(CellText(row, 4));
+                bool sameYear = (subjectYear == "" || subjectYear == NormalizeLevel(year));
+                bool sameSem = (subjectSem == "" || subjectSem == NormalizeLevel(sem));
+
+                // FilterByTerm = false shows every subject of the Subjects table
+                if (!FilterByTerm || (sameProgram && sameYear && sameSem))
                 {
                     // true = checkbox starts ticked
                     AvailableSubjectsDGV.Rows.Add(true, CellText(row, 0), CellText(row, 1), CellText(row, 2));
@@ -959,13 +1560,33 @@ namespace Student_Information_and_AcademicRecords_System
                 object tickValue = row.Cells[0].Value;
                 bool isTicked = (tickValue != null && (bool)tickValue);
 
-                if (isTicked)
+                int units;
+                if (isTicked && int.TryParse(Convert.ToString(row.Cells[3].Value), out units))
                 {
-                    total = total + Convert.ToInt32(row.Cells[3].Value);
+                    total = total + units;
                 }
             }
 
             return total;
+        }
+
+        // Returns the codes of the subjects that have a tick in the checkbox
+        private List<string> GetTickedSubjectCodes()
+        {
+            List<string> codes = new List<string>();
+
+            foreach (DataGridViewRow row in AvailableSubjectsDGV.Rows)
+            {
+                object tickValue = row.Cells[0].Value;
+                bool isTicked = (tickValue != null && (bool)tickValue);
+
+                if (isTicked)
+                {
+                    codes.Add(CellText(row, 1));   // column 1 = Code
+                }
+            }
+
+            return codes;
         }
 
         // Clicking a checkbox: save the tick, then recount the units
@@ -998,12 +1619,6 @@ namespace Student_Information_and_AcademicRecords_System
 
             foreach (string[] s in students)
             {
-                // Archived students cannot be enrolled
-                if (IsArchived(s))
-                {
-                    continue;
-                }
-
                 // An exact name or student number wins right away
                 if (s[S_NAME].ToLower() == text || s[S_NO].ToLower() == text)
                 {
@@ -1083,8 +1698,16 @@ namespace Student_Information_and_AcademicRecords_System
                 return;
             }
 
-            // 3. A student can only be enrolled once per term
-            if (Convert.ToInt32(student[S_UNITS]) > 0)
+            // 3a. A dropped student must be changed back first
+            if (IsDropped(student))
+            {
+                MessageBox.Show(student[S_NAME] + " is dropped.\nChange the status in the Students screen first.",
+                                "Enrollment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 3b. A student can only be enrolled once per term
+            if (student[S_STATUS] == "Enrolled" && Convert.ToInt32(student[S_UNITS]) > 0)
             {
                 MessageBox.Show(student[S_NAME] + " is already enrolled this term.", "Enrollment",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1127,7 +1750,11 @@ namespace Student_Information_and_AcademicRecords_System
             student[S_STATUS] = "Enrolled";
 
             // Put the student at the TOP of the recent enrollments list
+            recentEnrollNos.Remove(student[S_NO]);      // no double entries
             recentEnrollNos.Insert(0, student[S_NO]);
+
+            // Remember WHICH subjects were ticked (the Grades screen uses this)
+            enrolledSubjects[student[S_NO]] = GetTickedSubjectCodes();
 
             // 8. Clear the box and update every screen
             txtEnrollSearch.Text = "";
@@ -1212,6 +1839,111 @@ namespace Student_Information_and_AcademicRecords_System
         }
 
         // =====================================================================
+        //  PART 9B: GRADES SCREEN
+        //  The drop-down lists the subjects of the Programs & Subjects screen.
+        //  Choosing a subject shows the students enrolled in it.
+        // =====================================================================
+
+        // Fills the subject drop-down from the Subjects table (Subjectsdgv).
+        // Each item looks like:  IT 101 - Introduction to Computing
+        private void FillGradesCombo()
+        {
+            bool wasLoading = isLoading;
+            isLoading = true;   // pause the combo box event while we refill
+
+            string oldChoice = GassignsubjectCB.Text;   // remember the current choice
+
+            GassignsubjectCB.Items.Clear();
+            foreach (DataGridViewRow row in Subjectsdgv.Rows)
+            {
+                if (row.IsNewRow)
+                {
+                    continue;
+                }
+
+                GassignsubjectCB.Items.Add(CellText(row, 0) + " - " + CellText(row, 1));
+            }
+
+            if (oldChoice != "" && GassignsubjectCB.Items.Contains(oldChoice))
+            {
+                GassignsubjectCB.SelectedItem = oldChoice;
+            }
+            else
+            {
+                GassignsubjectCB.SelectedIndex = -1;    // nothing chosen yet
+            }
+
+            isLoading = wasLoading;
+
+            LoadGradesGrid();
+        }
+
+        // Shows the students enrolled in the chosen subject
+        private void LoadGradesGrid()
+        {
+            SetupGrid(gradesdgv, new string[] { "Student no.", "Name", "Program", "Year", "Grade", "Remark" });
+
+            string chosen = GassignsubjectCB.Text;
+
+            if (chosen != "")
+            {
+                // "IT 101 - Introduction to Computing"  ->  "IT 101"
+                string subjectCode = chosen.Split(new string[] { " - " }, StringSplitOptions.None)[0].Trim();
+
+                foreach (string[] s in students)
+                {
+                    // A dropped student is not listed
+                    if (IsDropped(s))
+                    {
+                        continue;
+                    }
+
+                    // Skip students that are not enrolled in this subject
+                    if (!enrolledSubjects.ContainsKey(s[S_NO]) ||
+                        !enrolledSubjects[s[S_NO]].Contains(subjectCode))
+                    {
+                        continue;
+                    }
+
+                    // Grade and remark (only Juan has grades in this sample)
+                    string grade = "";
+                    string remark = "";
+
+                    if (s[S_NO] == "2026-0001")
+                    {
+                        for (int i = 0; i < recCodes.Length; i++)
+                        {
+                            if (recCodes[i] == subjectCode)
+                            {
+                                grade = recGrades[i].ToString("0.00");
+
+                                if (recGrades[i] <= 3.00)
+                                {
+                                    remark = "Passed";
+                                }
+                                else
+                                {
+                                    remark = "Failed";
+                                }
+                            }
+                        }
+                    }
+
+                    gradesdgv.Rows.Add(s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], grade, remark);
+                }
+            }
+
+            FitColumns(gradesdgv);
+        }
+
+        // Choosing a subject in the drop-down shows its students
+        private void GassignsubjectCB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (isLoading) return;
+            LoadGradesGrid();
+        }
+
+        // =====================================================================
         //  PART 10: REPORTS SCREEN
         //  A list of reports, each with Preview / Print / CSV / PDF links.
         // =====================================================================
@@ -1253,8 +1985,23 @@ namespace Student_Information_and_AcademicRecords_System
         // =====================================================================
         private void ShowPanel(Control panelToShow)
         {
+            // APpanel and ASpanel only appear when they are asked for.
+            // Showing any other screen hides them.
+            if (panelToShow != APpanel)
+            {
+                APpanel.Visible = false;
+            }
+
+            if (panelToShow != ASpanel)
+            {
+                ASpanel.Visible = false;
+            }
+
             panelToShow.Visible = true;
             panelToShow.BringToFront();
+
+            // The tables of the screen that just opened start with no row selected
+            this.BeginInvoke(new MethodInvoker(ClearAllGridSelections));
         }
 
         private void DashboardBTN_Click(object sender, EventArgs e)
@@ -1338,59 +2085,36 @@ namespace Student_Information_and_AcademicRecords_System
         private void YearCB_SelectedIndexChanged(object sender, EventArgs e) { }
         private void AddStudentDetailspanel_Paint(object sender, PaintEventArgs e) { }
 
-        private void APcodeTB_TextChanged(object sender, EventArgs e)
-        {
+        // Add Program / Add Subject form fields (the Designer needs these names)
+        private void APcodeTB_TextChanged(object sender, EventArgs e) { }
+        private void APnameTB_TextChanged(object sender, EventArgs e) { }
+        private void APstatusDB_SelectedIndexChanged(object sender, EventArgs e) { }
+        private void AScodeTB_TextChanged(object sender, EventArgs e) { }
+        private void AStitleTB_TextChanged(object sender, EventArgs e) { }
+        private void ASunits_ValueChanged(object sender, EventArgs e) { }
+        private void ASyearlevelCB_SelectedIndexChanged(object sender, EventArgs e) { }
+        private void ASprogramCB_SelectedIndexChanged(object sender, EventArgs e) { }
+        private void ASsemesterCB_SelectedIndexChanged(object sender, EventArgs e) { }
 
+        // Grades screen (not built yet - the Designer needs these names)
+        private void gradesdgv_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
+
+        // Grades buttons: show the Grades screen
+        // NOTE: Gradespanel is assumed to be the panel's name in the Designer.
+        private void gradebtn_Click(object sender, EventArgs e)
+        {
+            LoadGradesGrid();
+            ShowPanel(Gradespanel);
+        }
+        private void GradesBTN_Click(object sender, EventArgs e)
+        {
+            LoadGradesGrid();
+            ShowPanel(Gradespanel);
         }
 
-        private void APnameTB_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void APstatusDB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void APbtn_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void AScodeTB_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void AStitleTB_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ASbtn_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ASunits_ValueChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ASyearlevelCB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ASprogramCB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ASsemesterCB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
+        // Visual Studio made a second copy of this event (the "_1" one) when the
+        // label was double-clicked again. Only one of the two is used by the Designer.
+        // Both are empty, so it is safe to keep both.
+        private void AvailSubResultUnitlabel_Click_1(object sender, EventArgs e) { }
     }
 }
