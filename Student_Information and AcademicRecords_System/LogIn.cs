@@ -19,5 +19,25 @@ namespace Student_Information_and_AcademicRecords_System
         {
 
         }
+
+        private void PasswordTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void UsernameTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void LoginButton_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Forgotaccountlabel_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

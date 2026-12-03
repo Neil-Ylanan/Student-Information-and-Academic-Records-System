@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
+using System.Globalization;
+using System.IO;
 using System.Text;
 using System.Windows.Forms;
 
@@ -44,11 +47,19 @@ namespace Student_Information_and_AcademicRecords_System
         //           [5]=Program it belongs to ("ALL" means every program)
         List<string[]> subjects = new List<string[]>();
 
-        // Academic record of Juan Dela Cruz (parallel arrays: same index = same subject)
-        string[] recCodes = { "IT 101", "IT 102", "GE 101" };
-        string[] recTitles = { "Introduction to Computing", "Computer Programming 1", "Understanding the Self" };
-        int[] recUnits = { 3, 3, 3 };
-        double[] recGrades = { 1.50, 2.00, 1.75 };
+        // Grades of every student.
+        //   Key   = student number + "|" + subject code   (example: "2026-0001|IT 101")
+        //   Value = "1.75", "INC" or "Dropped"
+        // A subject with no key here has no grade yet (it is "pending").
+        Dictionary<string, string> grades = new Dictionary<string, string>();
+
+        // Student number shown on the Academic Records screen. The Reports
+        // screen (student profile / academic record) uses the same student.
+        string currentRecordNo = "";
+
+        // Highest number of units a student may enroll in per term.
+        // Change this number to match your school's rule.
+        const int MaxUnitLoad = 30;
 
         // Text shown in the "A.Y." label
         string schoolYearText = "A.Y. 2026-2027 \u00B7 1st Semester";
@@ -145,6 +156,10 @@ namespace Student_Information_and_AcademicRecords_System
             Programsdgv.CellValueChanged += Programsdgv_CellValueChanged;
             Programsdgv.DataError += Programsdgv_DataError;
 
+            // Grades screen: the Grade column can be typed in. When the user
+            // finishes typing a grade, CellEndEdit checks and saves it.
+            gradesdgv.CellEndEdit += gradesdgv_CellEndEdit;
+
             // Rows are only selected when the user clicks them.
             // The selection is removed again by clicking the empty part of a
             // table, or anywhere outside the tables.
@@ -161,7 +176,13 @@ namespace Student_Information_and_AcademicRecords_System
         {
             isLoading = true;
 
-            CreateSampleData();
+            // Read everything from PostgreSQL (the code is in Dashboard.Data.cs)
+            if (!LoadFromDatabase())
+            {
+                isLoading = false;
+                this.BeginInvoke(new MethodInvoker(this.Close));   // the reason was already shown
+                return;
+            }
             FillComboBoxes();
 
             LoadSubjectsGrid();          // first: the Dashboard, Enrollment and Grades read from it
@@ -170,7 +191,7 @@ namespace Student_Information_and_AcademicRecords_System
             LoadStudentsGrid();
             LoadProgramsGrid();
             LoadAvailableSubjects();
-            LoadAcademicRecord(students[0]);
+            LoadAcademicRecord(CurrentRecordStudent());   // the first student (empty screen if there are none)
             LoadReportsGrid();
 
             SchoolYearlabel.Text = schoolYearText;
@@ -256,6 +277,12 @@ namespace Student_Information_and_AcademicRecords_System
             enrolledSubjects.Add("2026-0001", new List<string> { "IT 101", "IT 102", "GE 101" });
             enrolledSubjects.Add("2026-0002", new List<string> { "CS 201", "GE 101" });
             enrolledSubjects.Add("2026-0003", new List<string> { "BA 301", "GE 101" });
+
+            // Sample grades (Juan has all three, Ana has one, Mark has none yet)
+            grades["2026-0001|IT 101"] = "1.50";
+            grades["2026-0001|IT 102"] = "2.00";
+            grades["2026-0001|GE 101"] = "1.75";
+            grades["2026-0002|CS 201"] = "INC";
         }
 
         // Fills every combo box (drop-down list) with its choices
@@ -298,7 +325,7 @@ namespace Student_Information_and_AcademicRecords_System
             {
                 StudenttermProgramCB.Items.Add(p[0]);
             }
-            StudenttermProgramCB.SelectedIndex = 0;
+            if (StudenttermProgramCB.Items.Count > 0) StudenttermProgramCB.SelectedIndex = 0;
 
             // Enrollment screen: year level
             StudenttermYearlabelCB.Items.Clear();
@@ -573,7 +600,7 @@ namespace Student_Information_and_AcademicRecords_System
             numberofstudentsindashboard.Text = studentCount.ToString();
             numberofenrolledindashboard.Text = enrolledCount.ToString();
             numberofsubjectsofferedindashboard.Text = Subjectsdgv.Rows.Count.ToString();
-            numberofgradespendingindashboard.Text = "0";   // no grade data yet
+            UpdatePendingCard();   // subjects of enrolled students that still have no grade
 
             LoadRecentEnrollments();
         }
@@ -769,6 +796,13 @@ namespace Student_Information_and_AcademicRecords_System
             string[] student = FindStudent(studentNo);
             if (student == null || newStatus == "") return;
 
+            // Save the new status in the database first
+            if (!UpdateStudentStatusInDb(studentNo, newStatus))
+            {
+                this.BeginInvoke(new MethodInvoker(LoadStudentsGrid));   // show the old status again
+                return;
+            }
+
             // Save the new status on the student's record
             student[S_STATUS] = newStatus;
 
@@ -930,9 +964,6 @@ namespace Student_Information_and_AcademicRecords_System
             if (FirstnameTB.Text.Trim() == "")
                 return "First name is required.";
 
-            if (middlenametb.Text.Trim() == "")
-                return "Middle name is required.";
-
             if (BirthdateTP.Value.Date > DateTime.Today)
                 return "Birth date cannot be in the future.";
 
@@ -993,13 +1024,17 @@ namespace Student_Information_and_AcademicRecords_System
                     AddressTB.Text.Trim(), ContactTB.Text.Trim(),
                     GuardiannameTB.Text.Trim(), GuardianContactTB.Text.Trim(), StatusCB.Text };
 
+                if (!InsertStudentInDb(newStudent)) { return; }   // database first; stop if it fails
                 students.Add(newStudent);
                 MessageBox.Show(fullName + " was added.", "Saved");
             }
             else if (formMode == "edit")
             {
-                string[] student = FindStudent(editingStudentNo);
-                if (student == null) return;
+                string[] original = FindStudent(editingStudentNo);
+                if (original == null) return;
+
+                // Work on a copy. The real record is only changed if the database accepts it.
+                string[] student = (string[])original.Clone();
 
                 student[S_NAME] = fullName;
                 student[S_PROGRAM] = programCode;
@@ -1014,6 +1049,9 @@ namespace Student_Information_and_AcademicRecords_System
                 student[S_GUARDIAN] = GuardiannameTB.Text.Trim();
                 student[S_GUARDIANCONTACT] = GuardianContactTB.Text.Trim();
                 student[S_CIVIL] = StatusCB.Text;
+
+                if (!UpdateStudentInDb(student)) { return; }
+                student.CopyTo(original, 0);   // now keep the changes in the list too
 
                 MessageBox.Show("Changes to " + fullName + " were saved.", "Saved");
             }
@@ -1035,7 +1073,7 @@ namespace Student_Information_and_AcademicRecords_System
         {
             LoadStudentsGrid();           // Students screen
             LoadDashboardPage();          // Dashboard cards + recent enrollments
-            LoadAcademicRecord(students[0]);   // Academic Records screen
+            LoadAcademicRecord(CurrentRecordStudent());   // Academic Records screen (same student as before)
             LoadGradesGrid();                  // Grades screen
             // The Enrollment search reads the students list directly,
             // so new students can already be found there.
@@ -1111,6 +1149,13 @@ namespace Student_Information_and_AcademicRecords_System
 
             string[] program = FindProgramByCode(code);
             if (program == null || newStatus == "") return;
+
+            // Save the new status in the database first
+            if (!UpdateProgramStatusInDb(code, newStatus))
+            {
+                this.BeginInvoke(new MethodInvoker(LoadProgramsGrid));   // show the old status again
+                return;
+            }
 
             // Save the new status on the program's record
             program[2] = newStatus;
@@ -1300,7 +1345,7 @@ namespace Student_Information_and_AcademicRecords_System
                 StudenttermProgramCB.Items.Add(p[0]);
             }
             if (StudenttermProgramCB.Items.Contains(termOld)) StudenttermProgramCB.SelectedItem = termOld;
-            else StudenttermProgramCB.SelectedIndex = 0;
+            else if (StudenttermProgramCB.Items.Count > 0) StudenttermProgramCB.SelectedIndex = 0;
 
             // Student form: program name
             ProgramTB.Items.Clear();
@@ -1396,6 +1441,7 @@ namespace Student_Information_and_AcademicRecords_System
             }
 
             // 2. Save it
+            if (!InsertProgramInDb(code, name, APstatusDB.Text)) { return; }   // database first
             programs.Add(new string[] { code, name, APstatusDB.Text });
 
             // 3. Show it everywhere: Programs table + all program drop-downs
@@ -1462,6 +1508,7 @@ namespace Student_Information_and_AcademicRecords_System
             string year = ASyearlevelCB.Text.Replace(" Year", "");
             string sem = ASsemesterCB.Text.Replace(" Semester", "");
 
+            if (!InsertSubjectInDb(code, title, units, year, sem, ASprogramCB.Text)) { return; }   // database first
             subjects.Add(new string[] { code, title, units.ToString(), year, sem, ASprogramCB.Text });
 
             // 3. Show it in the Subjects table and in Enrollment's Available Subjects
@@ -1734,6 +1781,15 @@ namespace Student_Information_and_AcademicRecords_System
                 return;
             }
 
+            // 5b. The units must not go over the maximum load
+            if (totalUnits > MaxUnitLoad)
+            {
+                MessageBox.Show("The unit load is " + totalUnits + " units, but the maximum is " +
+                                MaxUnitLoad + " units.\nPlease untick some subjects.", "Enrollment",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             // 6. Ask for a final confirmation
             DialogResult answer = MessageBox.Show(
                 "Enroll " + student[S_NAME] + " in " + totalUnits + " units?",
@@ -1744,7 +1800,10 @@ namespace Student_Information_and_AcademicRecords_System
                 return;
             }
 
-            // 7. Save the enrollment on the student's record
+            // 7a. Save the enrollment in the database first
+            if (!SaveEnrollmentInDb(student[S_NO], GetTickedSubjectCodes())) { return; }
+
+            // 7b. Save the enrollment on the student's record
             student[S_UNITS] = totalUnits.ToString();
             student[S_ENROLL] = "Confirmed";
             student[S_STATUS] = "Enrolled";
@@ -1773,41 +1832,207 @@ namespace Student_Information_and_AcademicRecords_System
         // =====================================================================
         private void LoadAcademicRecord(string[] student)
         {
+            // No student in the database yet: show an empty record
+            if (student == null)
+            {
+                SetupGrid(acadrecdgv, new string[] { "Code", "Title", "Units", "Grade", "Remark" });
+                AcadRecStudnamelabel.Text = "No student yet";
+                gwaresultlabe.Text = "GWA: 0.00";
+                return;
+            }
+
+            currentRecordNo = student[S_NO];   // remember who is shown
+
             SetupGrid(acadrecdgv, new string[] { "Code", "Title", "Units", "Grade", "Remark" });
 
-            double totalPoints = 0;   // sum of (grade x units)
-            int totalUnits = 0;       // sum of units
+            double gwa;
+            int unitsEarned;
+            List<string[]> rows = BuildRecordRows(student, out gwa, out unitsEarned);
 
-            // Only Juan (2026-0001) has grades in this sample.
-            // Every other student shows an empty record.
-            if (student[S_NO] == "2026-0001")
+            foreach (string[] row in rows)
             {
-                for (int i = 0; i < recCodes.Length; i++)
-                {
-                    // A grade of 3.00 or better (lower number) is a pass
-                    string remark = "Failed";
-                    if (recGrades[i] <= 3.00)
-                    {
-                        remark = "Passed";
-                    }
-
-                    acadrecdgv.Rows.Add(recCodes[i], recTitles[i], recUnits[i], recGrades[i].ToString("0.00"), remark);
-
-                    totalPoints = totalPoints + (recGrades[i] * recUnits[i]);
-                    totalUnits = totalUnits + recUnits[i];
-                }
+                acadrecdgv.Rows.Add(row[0], row[1], row[2], row[3], row[4]);
             }
 
             FitColumns(acadrecdgv);
 
-            double gwa = 0;
-            if (totalUnits > 0)
+            AcadRecStudnamelabel.Text = student[S_NAME];
+            gwaresultlabe.Text = "GWA: " + gwa.ToString("0.00") + "  (" + unitsEarned + " units earned)";
+        }
+
+        // The student shown on the Academic Records screen (the first student if none yet)
+        private string[] CurrentRecordStudent()
+        {
+            string[] student = FindStudent(currentRecordNo);
+            if (student == null && students.Count > 0)
             {
-                gwa = totalPoints / totalUnits;
+                student = students[0];
+            }
+            return student;   // null if there are no students at all
+        }
+
+        // Builds the rows of one student's academic record:
+        //   Code, Title, Units, Grade, Remark  (one row per enrolled subject)
+        // Also gives back the GWA and the units earned.
+        //   GWA = sum of (grade x units) / sum of units, using ONLY numeric grades
+        //   (INC, Dropped and subjects without a grade are left out).
+        //   Units earned = units of the subjects that were passed.
+        private List<string[]> BuildRecordRows(string[] student, out double gwa, out int unitsEarned)
+        {
+            List<string[]> rows = new List<string[]>();
+            double totalPoints = 0;
+            int gradedUnits = 0;
+            unitsEarned = 0;
+
+            List<string> codes = new List<string>();
+            if (enrolledSubjects.ContainsKey(student[S_NO]))
+            {
+                codes = enrolledSubjects[student[S_NO]];
             }
 
-            AcadRecStudnamelabel.Text = student[S_NAME];
-            gwaresultlabe.Text = "GWA: " + gwa.ToString("0.00");
+            foreach (string code in codes)
+            {
+                string[] subject = FindSubjectByCode(code);
+                if (subject == null)
+                {
+                    continue;
+                }
+
+                int units = Convert.ToInt32(subject[2]);
+                string grade = GetGrade(student[S_NO], code);
+
+                rows.Add(new string[] { code, subject[1], units.ToString(), grade, RemarkFor(grade) });
+
+                double number;
+                if (TryGetNumericGrade(grade, out number))
+                {
+                    totalPoints = totalPoints + (number * units);
+                    gradedUnits = gradedUnits + units;
+
+                    if (number <= 3.00)
+                    {
+                        unitsEarned = unitsEarned + units;
+                    }
+                }
+            }
+
+            gwa = 0;
+            if (gradedUnits > 0)
+            {
+                gwa = totalPoints / gradedUnits;
+            }
+
+            return rows;
+        }
+
+        // ----- Grade helpers -----
+
+        // Returns the grade text of a student in a subject ("" if there is none yet)
+        private string GetGrade(string studentNo, string subjectCode)
+        {
+            string grade;
+            if (grades.TryGetValue(studentNo + "|" + subjectCode, out grade))
+            {
+                return grade;
+            }
+            return "";
+        }
+
+        // True if the grade is a number such as "1.75" (INC / Dropped / empty are not numbers)
+        private bool TryGetNumericGrade(string grade, out double number)
+        {
+            return double.TryParse(grade, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+        }
+
+        // The remark that goes with a grade: 3.00 or better = Passed, worse = Failed
+        private string RemarkFor(string grade)
+        {
+            if (grade == "") return "";
+            if (grade == "INC") return "INC";
+            if (grade == "Dropped") return "Dropped";
+
+            double number;
+            if (TryGetNumericGrade(grade, out number))
+            {
+                if (number <= 3.00)
+                {
+                    return "Passed";
+                }
+                return "Failed";
+            }
+            return "";
+        }
+
+        // Checks a grade typed by the instructor.
+        // Returns "" if it is fine, otherwise the message to show.
+        // "normalized" is the clean version to save: "1.75", "INC", "Dropped"
+        // or "" (an empty box removes the grade).
+        private string CheckGrade(string typed, out string normalized)
+        {
+            normalized = "";
+            string text = typed.Trim();
+
+            if (text == "")
+            {
+                return "";
+            }
+
+            string lower = text.ToLower();
+            if (lower == "inc")
+            {
+                normalized = "INC";
+                return "";
+            }
+            if (lower == "dropped" || lower == "drop" || lower == "drp")
+            {
+                normalized = "Dropped";
+                return "";
+            }
+
+            string message = "Invalid grade. Enter 1.00 to 5.00, INC, or Dropped.";
+
+            double number;
+            if (!double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out number))
+            {
+                return message;
+            }
+            if (number < 1.00 || number > 5.00)
+            {
+                return message;
+            }
+
+            normalized = number.ToString("0.00", CultureInfo.InvariantCulture);
+            return "";
+        }
+
+        // Counts the subjects of enrolled (not dropped) students that have no grade yet
+        private int CountPendingGrades()
+        {
+            int pending = 0;
+
+            foreach (string[] s in students)
+            {
+                if (IsDropped(s) || !enrolledSubjects.ContainsKey(s[S_NO]))
+                {
+                    continue;
+                }
+
+                foreach (string code in enrolledSubjects[s[S_NO]])
+                {
+                    if (GetGrade(s[S_NO], code) == "")
+                    {
+                        pending++;
+                    }
+                }
+            }
+
+            return pending;
+        }
+
+        // Updates only the "Grades pending" card on the Dashboard
+        private void UpdatePendingCard()
+        {
+            numberofgradespendingindashboard.Text = CountPendingGrades().ToString();
         }
 
         // Search box: show the first student that matches the name or number
@@ -1828,14 +2053,26 @@ namespace Student_Information_and_AcademicRecords_System
             }
         }
 
+        // Print button: print the academic record of the student shown
         private void AcadRecPrintButton_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Printing academic record...", "Print");
+            RunReport("Student academic record", "Print");
         }
 
+        // Export button: asks PDF or CSV, then saves the academic record
         private void AcadRecExportbuttom_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Exporting academic record to PDF...", "Export PDF");
+            DialogResult choice = MessageBox.Show("Export the academic record as PDF?\n\nYes = PDF\nNo = CSV",
+                                                  "Export", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+
+            if (choice == DialogResult.Yes)
+            {
+                RunReport("Student academic record", "PDF");
+            }
+            else if (choice == DialogResult.No)
+            {
+                RunReport("Student academic record", "CSV");
+            }
         }
 
         // =====================================================================
@@ -1878,62 +2115,129 @@ namespace Student_Information_and_AcademicRecords_System
             LoadGradesGrid();
         }
 
-        // Shows the students enrolled in the chosen subject
+        // The code of the subject chosen in the Grades drop-down ("" if none).
+        // "IT 101 - Introduction to Computing"  ->  "IT 101"
+        private string SelectedGradesSubjectCode()
+        {
+            string chosen = GassignsubjectCB.Text;
+
+            if (chosen == "")
+            {
+                return "";
+            }
+
+            return chosen.Split(new string[] { " - " }, StringSplitOptions.None)[0].Trim();
+        }
+
+        // The students enrolled in a subject (dropped students are left out)
+        private List<string[]> GetStudentsOfSubject(string subjectCode)
+        {
+            List<string[]> result = new List<string[]>();
+
+            foreach (string[] s in students)
+            {
+                if (IsDropped(s))
+                {
+                    continue;
+                }
+
+                if (enrolledSubjects.ContainsKey(s[S_NO]) && enrolledSubjects[s[S_NO]].Contains(subjectCode))
+                {
+                    result.Add(s);
+                }
+            }
+
+            return result;
+        }
+
+        // Shows the students enrolled in the chosen subject.
+        // The Grade column can be typed in (1.00 to 5.00, INC or Dropped);
+        // the Remark fills in by itself.
         private void LoadGradesGrid()
         {
             SetupGrid(gradesdgv, new string[] { "Student no.", "Name", "Program", "Year", "Grade", "Remark" });
 
-            string chosen = GassignsubjectCB.Text;
-
-            if (chosen != "")
+            // Only the Grade column (number 4) can be changed
+            gradesdgv.ReadOnly = false;
+            Guna2DataGridView gunaGrid = gradesdgv as Guna2DataGridView;
+            if (gunaGrid != null)
             {
-                // "IT 101 - Introduction to Computing"  ->  "IT 101"
-                string subjectCode = chosen.Split(new string[] { " - " }, StringSplitOptions.None)[0].Trim();
+                gunaGrid.ThemeStyle.ReadOnly = false;   // Guna setting that can lock the whole table
+            }
+            gradesdgv.EditMode = DataGridViewEditMode.EditOnEnter;   // one click starts typing
+            foreach (DataGridViewColumn col in gradesdgv.Columns)
+            {
+                col.ReadOnly = (col.Index != 4);
+            }
 
-                foreach (string[] s in students)
+            string subjectCode = SelectedGradesSubjectCode();
+
+            if (subjectCode != "")
+            {
+                foreach (string[] s in GetStudentsOfSubject(subjectCode))
                 {
-                    // A dropped student is not listed
-                    if (IsDropped(s))
-                    {
-                        continue;
-                    }
-
-                    // Skip students that are not enrolled in this subject
-                    if (!enrolledSubjects.ContainsKey(s[S_NO]) ||
-                        !enrolledSubjects[s[S_NO]].Contains(subjectCode))
-                    {
-                        continue;
-                    }
-
-                    // Grade and remark (only Juan has grades in this sample)
-                    string grade = "";
-                    string remark = "";
-
-                    if (s[S_NO] == "2026-0001")
-                    {
-                        for (int i = 0; i < recCodes.Length; i++)
-                        {
-                            if (recCodes[i] == subjectCode)
-                            {
-                                grade = recGrades[i].ToString("0.00");
-
-                                if (recGrades[i] <= 3.00)
-                                {
-                                    remark = "Passed";
-                                }
-                                else
-                                {
-                                    remark = "Failed";
-                                }
-                            }
-                        }
-                    }
-
-                    gradesdgv.Rows.Add(s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], grade, remark);
+                    string grade = GetGrade(s[S_NO], subjectCode);
+                    gradesdgv.Rows.Add(s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], grade, RemarkFor(grade));
                 }
             }
 
             FitColumns(gradesdgv);
+        }
+
+        // Runs when the instructor finishes typing in a Grade cell.
+        // The grade is checked, saved, and the Remark, the Dashboard card and
+        // the Academic Record are updated.
+        private void gradesdgv_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            if (isLoading) return;
+            if (e.RowIndex < 0 || e.ColumnIndex != 4) return;
+
+            string subjectCode = SelectedGradesSubjectCode();
+            if (subjectCode == "") return;
+
+            DataGridViewRow row = gradesdgv.Rows[e.RowIndex];
+            string studentNo = CellText(row, 0);
+
+            string normalized;
+            string error = CheckGrade(CellText(row, 4), out normalized);
+
+            if (error != "")
+            {
+                MessageBox.Show(error + "\nStudent: " + studentNo, "Grades",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                // Put the old grade back
+                row.Cells[4].Value = GetGrade(studentNo, subjectCode);
+                return;
+            }
+
+            // Save the grade in the database first
+            if (!SaveGradeInDb(studentNo, subjectCode, normalized))
+            {
+                row.Cells[4].Value = GetGrade(studentNo, subjectCode);   // put the old grade back
+                return;
+            }
+
+            string key = studentNo + "|" + subjectCode;
+            if (normalized == "")
+            {
+                grades.Remove(key);     // empty box = no grade
+            }
+            else
+            {
+                grades[key] = normalized;
+            }
+
+            row.Cells[4].Value = normalized;
+            row.Cells[5].Value = RemarkFor(normalized);
+
+            UpdatePendingCard();
+
+            // If this student's record is on the Academic Records screen, refresh it
+            if (studentNo == currentRecordNo)
+            {
+                LoadAcademicRecord(CurrentRecordStudent());
+            }
         }
 
         // Choosing a subject in the drop-down shows its students
@@ -1965,7 +2269,8 @@ namespace Student_Information_and_AcademicRecords_System
             FitColumns(Reportdgv);
         }
 
-        // Clicking a link shows which report + action was chosen
+        // Clicking a link (Preview / Print / CSV / PDF) runs that action
+        // for that report.
         private void Reportdgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex == 0) return;
@@ -1973,7 +2278,384 @@ namespace Student_Information_and_AcademicRecords_System
             string reportName = Reportdgv.Rows[e.RowIndex].Cells[0].Value.ToString();
             string action = Reportdgv.Columns[e.ColumnIndex].HeaderText;
 
-            MessageBox.Show(action + ": " + reportName, "Reports");
+            RunReport(reportName, action);
+        }
+
+        // One report = a title, a table of rows and the column headers.
+        private class ReportData
+        {
+            public string Title = "";
+            public string Subtitle = "";
+            public string[] Headers = new string[0];
+            public List<string[]> Rows = new List<string[]>();
+        }
+
+        // Builds the report, then does the action: Preview, Print, CSV or PDF
+        private void RunReport(string reportName, string action)
+        {
+            ReportData report = BuildReport(reportName);
+            if (report == null)
+            {
+                return;   // BuildReport already told the user why
+            }
+
+            try
+            {
+                if (action == "CSV") ExportCsv(report);
+                else if (action == "Preview") PreviewReport(report);
+                else if (action == "Print") PrintReport(report);
+                else if (action == "PDF") SaveReportAsPdf(report);
+            }
+            catch (InvalidPrinterException)
+            {
+                MessageBox.Show("No printer is installed on this computer.\nCSV export still works.",
+                                "Reports", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        // Collects the data of one report. Returns null (after a message) if it can't be made.
+        private ReportData BuildReport(string reportName)
+        {
+            ReportData report = new ReportData();
+            report.Title = reportName;
+            report.Subtitle = schoolYearText;
+
+            if (reportName == "Student list")
+            {
+                report.Headers = new string[] { "Student no", "Name", "Program", "Year", "Status" };
+                foreach (string[] s in students)
+                {
+                    report.Rows.Add(new string[] { s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], s[S_STATUS] });
+                }
+            }
+            else if (reportName == "Student profile")
+            {
+                // The student shown on the Academic Records screen
+                string[] s = CurrentRecordStudent();
+                if (s == null)
+                {
+                    MessageBox.Show("There is no student yet.", "Reports", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return null;
+                }
+                report.Subtitle = s[S_NAME] + " (" + s[S_NO] + ")";
+                report.Headers = new string[] { "Field", "Details" };
+                report.Rows.Add(new string[] { "Student no", s[S_NO] });
+                report.Rows.Add(new string[] { "Name", s[S_NAME] });
+                report.Rows.Add(new string[] { "Birth date", s[S_BIRTH] });
+                report.Rows.Add(new string[] { "Sex", s[S_SEX] });
+                report.Rows.Add(new string[] { "Civil status", s[S_CIVIL] });
+                report.Rows.Add(new string[] { "Address", s[S_ADDRESS] });
+                report.Rows.Add(new string[] { "Contact number", s[S_CONTACT] });
+                report.Rows.Add(new string[] { "Guardian", s[S_GUARDIAN] });
+                report.Rows.Add(new string[] { "Guardian contact", s[S_GUARDIANCONTACT] });
+                report.Rows.Add(new string[] { "Program", GetProgramName(s[S_PROGRAM]) });
+                report.Rows.Add(new string[] { "Year level", s[S_YEAR] });
+                report.Rows.Add(new string[] { "Status", s[S_STATUS] });
+            }
+            else if (reportName == "Enrollment list")
+            {
+                report.Headers = new string[] { "Student no", "Name", "Program", "Year", "Units", "Subjects" };
+                foreach (string[] s in students)
+                {
+                    if (IsDropped(s) || !enrolledSubjects.ContainsKey(s[S_NO]) || Convert.ToInt32(s[S_UNITS]) == 0)
+                    {
+                        continue;
+                    }
+
+                    report.Rows.Add(new string[] { s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], s[S_UNITS],
+                                                   string.Join("; ", enrolledSubjects[s[S_NO]].ToArray()) });
+                }
+            }
+            else if (reportName == "Class list per subject" || reportName == "Grade report per subject")
+            {
+                // The subject chosen on the Grades screen
+                string subjectCode = SelectedGradesSubjectCode();
+                if (subjectCode == "")
+                {
+                    MessageBox.Show("Please choose a subject on the Grades screen first.", "Reports",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return null;
+                }
+
+                report.Subtitle = GassignsubjectCB.Text + "  |  " + schoolYearText;
+                bool withGrades = (reportName == "Grade report per subject");
+
+                if (withGrades)
+                    report.Headers = new string[] { "No.", "Student no", "Name", "Program", "Year", "Grade", "Remark" };
+                else
+                    report.Headers = new string[] { "No.", "Student no", "Name", "Program", "Year" };
+
+                int number = 0;
+                foreach (string[] s in GetStudentsOfSubject(subjectCode))
+                {
+                    number++;
+                    string grade = GetGrade(s[S_NO], subjectCode);
+
+                    if (withGrades)
+                        report.Rows.Add(new string[] { number.ToString(), s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], grade, RemarkFor(grade) });
+                    else
+                        report.Rows.Add(new string[] { number.ToString(), s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR] });
+                }
+            }
+            else if (reportName == "Student academic record")
+            {
+                string[] s = CurrentRecordStudent();
+                if (s == null)
+                {
+                    MessageBox.Show("There is no student yet.", "Reports", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return null;
+                }
+                double gwa;
+                int unitsEarned;
+
+                report.Subtitle = s[S_NAME] + " (" + s[S_NO] + ")";
+                report.Headers = new string[] { "Code", "Title", "Units", "Grade", "Remark" };
+                report.Rows = BuildRecordRows(s, out gwa, out unitsEarned);
+                report.Rows.Add(new string[] { "", "GWA", "", gwa.ToString("0.00"), unitsEarned + " units earned" });
+            }
+            else
+            {
+                return null;
+            }
+
+            if (report.Rows.Count == 0)
+            {
+                MessageBox.Show("There is nothing to show in this report yet.", "Reports",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return null;
+            }
+
+            return report;
+        }
+
+        // ----- CSV -----
+
+        // Puts one CSV cell in quotes when it has a comma, a quote or a new line
+        private string CsvCell(string text)
+        {
+            if (text.Contains(",") || text.Contains("\"") || text.Contains("\n"))
+            {
+                return "\"" + text.Replace("\"", "\"\"") + "\"";
+            }
+            return text;
+        }
+
+        private string CsvLine(string[] values)
+        {
+            string[] cells = new string[values.Length];
+            for (int i = 0; i < values.Length; i++)
+            {
+                cells[i] = CsvCell(values[i]);
+            }
+            return string.Join(",", cells);
+        }
+
+        // Asks where to save, then writes the report as a CSV file (opens in Excel)
+        private void ExportCsv(ReportData report)
+        {
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Filter = "CSV file (*.csv)|*.csv";
+                dialog.FileName = report.Title.Replace(" ", "_") + ".csv";
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                StringBuilder text = new StringBuilder();
+                text.AppendLine(CsvLine(report.Headers));
+                foreach (string[] row in report.Rows)
+                {
+                    text.AppendLine(CsvLine(row));
+                }
+
+                try
+                {
+                    // true = add the UTF-8 mark so Excel shows the letters correctly
+                    File.WriteAllText(dialog.FileName, text.ToString(), new UTF8Encoding(true));
+                    MessageBox.Show("Saved:\n" + dialog.FileName, "Export CSV");
+                }
+                catch (IOException ex)
+                {
+                    MessageBox.Show("The file could not be saved.\n" + ex.Message, "Export CSV",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                catch (UnauthorizedAccessException ex)
+                {
+                    MessageBox.Show("The file could not be saved.\n" + ex.Message, "Export CSV",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
+
+        // ----- Preview / Print / PDF -----
+
+        // Builds a PrintDocument that draws the report page by page
+        private PrintDocument CreatePrintDocument(ReportData report)
+        {
+            PrintDocument doc = new PrintDocument();
+            doc.DocumentName = report.Title;
+            doc.DefaultPageSettings.Landscape = (report.Headers.Length >= 6);   // wide tables need a wide page
+
+            int nextRow = 0;   // the row where the next page starts
+
+            doc.BeginPrint += delegate (object sender, PrintEventArgs e)
+            {
+                nextRow = 0;
+            };
+
+            doc.PrintPage += delegate (object sender, PrintPageEventArgs e)
+            {
+                nextRow = DrawReportPage(report, e, nextRow);
+            };
+
+            return doc;
+        }
+
+        // Draws the title and as many rows as fit on one page.
+        // Returns the number of the row where the next page must start.
+        private int DrawReportPage(ReportData report, PrintPageEventArgs e, int startRow)
+        {
+            Graphics g = e.Graphics;
+            Rectangle area = e.MarginBounds;
+            int columnCount = report.Headers.Length;
+
+            using (Font titleFont = new Font("Segoe UI", 14, FontStyle.Bold))
+            using (Font subFont = new Font("Segoe UI", 10))
+            using (Font headFont = new Font("Segoe UI", 9, FontStyle.Bold))
+            using (Font bodyFont = new Font("Segoe UI", 9))
+            using (StringFormat cellFormat = new StringFormat())
+            {
+                cellFormat.Trimming = StringTrimming.EllipsisCharacter;   // long text ends with ...
+                cellFormat.FormatFlags = StringFormatFlags.NoWrap;
+                cellFormat.LineAlignment = StringAlignment.Center;
+
+                float y = area.Top;
+
+                // Title block
+                g.DrawString("Visayas State University, Isabel Campus", subFont, Brushes.Black, area.Left, y);
+                y = y + subFont.GetHeight(g) + 4;
+                g.DrawString(report.Title, titleFont, Brushes.Black, area.Left, y);
+                y = y + titleFont.GetHeight(g) + 2;
+                g.DrawString(report.Subtitle, subFont, Brushes.Black, area.Left, y);
+                y = y + subFont.GetHeight(g) + 14;
+
+                // Column widths: as wide as the longest text, then stretched to fill the page
+                float[] widths = new float[columnCount];
+                float total = 0;
+                for (int c = 0; c < columnCount; c++)
+                {
+                    float width = g.MeasureString(report.Headers[c], headFont).Width;
+                    foreach (string[] row in report.Rows)
+                    {
+                        float w = g.MeasureString(row[c], bodyFont).Width;
+                        if (w > width) width = w;
+                    }
+                    widths[c] = width + 16;
+                    total = total + widths[c];
+                }
+                for (int c = 0; c < columnCount; c++)
+                {
+                    widths[c] = widths[c] * area.Width / total;
+                }
+
+                float rowHeight = bodyFont.GetHeight(g) + 10;
+
+                // Header row
+                float x = area.Left;
+                g.FillRectangle(Brushes.LightGray, area.Left, y, area.Width, rowHeight);
+                for (int c = 0; c < columnCount; c++)
+                {
+                    g.DrawString(report.Headers[c], headFont, Brushes.Black,
+                                 new RectangleF(x + 4, y, widths[c] - 8, rowHeight), cellFormat);
+                    x = x + widths[c];
+                }
+                y = y + rowHeight;
+
+                // Body rows
+                int i = startRow;
+                while (i < report.Rows.Count)
+                {
+                    if (y + rowHeight > area.Bottom)
+                    {
+                        e.HasMorePages = true;   // no room left: continue on the next page
+                        return i;
+                    }
+
+                    x = area.Left;
+                    for (int c = 0; c < columnCount; c++)
+                    {
+                        g.DrawString(report.Rows[i][c], bodyFont, Brushes.Black,
+                                     new RectangleF(x + 4, y, widths[c] - 8, rowHeight), cellFormat);
+                        x = x + widths[c];
+                    }
+
+                    g.DrawLine(Pens.Gray, area.Left, y + rowHeight, area.Right, y + rowHeight);
+                    y = y + rowHeight;
+                    i++;
+                }
+
+                e.HasMorePages = false;
+                return i;
+            }
+        }
+
+        // Shows the report on screen the way it will print
+        private void PreviewReport(ReportData report)
+        {
+            using (PrintDocument doc = CreatePrintDocument(report))
+            using (PrintPreviewDialog preview = new PrintPreviewDialog())
+            {
+                preview.Document = doc;
+                preview.WindowState = FormWindowState.Maximized;
+                preview.ShowDialog(this);
+            }
+        }
+
+        // Opens the Windows print window, then prints
+        private void PrintReport(ReportData report)
+        {
+            using (PrintDocument doc = CreatePrintDocument(report))
+            using (PrintDialog dialog = new PrintDialog())
+            {
+                dialog.Document = doc;
+
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    doc.Print();
+                }
+            }
+        }
+
+        // Saves the report as a PDF using the "Microsoft Print to PDF" printer
+        // that comes with Windows 10 and 11. Windows asks where to save the file.
+        private void SaveReportAsPdf(ReportData report)
+        {
+            string pdfPrinter = "Microsoft Print to PDF";
+
+            bool found = false;
+            foreach (string name in PrinterSettings.InstalledPrinters)
+            {
+                if (name == pdfPrinter)
+                {
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                MessageBox.Show("The \"" + pdfPrinter + "\" printer was not found on this computer.\n" +
+                                "Use Preview and print with another PDF printer, or use CSV.",
+                                "PDF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (PrintDocument doc = CreatePrintDocument(report))
+            {
+                doc.PrinterSettings.PrinterName = pdfPrinter;
+                doc.Print();   // Windows shows its "Save Print Output As" window
+            }
         }
 
         // =====================================================================
@@ -2041,7 +2723,13 @@ namespace Student_Information_and_AcademicRecords_System
             DialogResult answer = MessageBox.Show("Log out?", "Log Out", MessageBoxButtons.YesNo);
             if (answer == DialogResult.Yes)
             {
+                NewLogIn();
                 this.Close();
+            }
+
+            static void NewLogIn()
+            {
+                LogIn loginForm = new LogIn();
             }
         }
 
@@ -2112,9 +2800,22 @@ namespace Student_Information_and_AcademicRecords_System
             ShowPanel(Gradespanel);
         }
 
-        // Visual Studio made a second copy of this event (the "_1" one) when the
-        // label was double-clicked again. Only one of the two is used by the Designer.
-        // Both are empty, so it is safe to keep both.
+        
         private void AvailSubResultUnitlabel_Click_1(object sender, EventArgs e) { }
+
+        private void cancelAddProgramButton_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void ProgramsAddButton_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AddSubProgramSubButton_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }
