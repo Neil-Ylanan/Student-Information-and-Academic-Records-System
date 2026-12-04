@@ -227,64 +227,6 @@ namespace Student_Information_and_AcademicRecords_System
             this.BeginInvoke(new MethodInvoker(ClearAllGridSelections));
         }
 
-        // Adds the sample rows to the lists from PART 1
-        private void CreateSampleData()
-        {
-            // ----- Students (see PART 1 for what each number means) -----
-            students.Add(new string[] {
-                "2026-0001", "Dela Cruz, Juan A.", "BSIT", "1st", "Enrolled", "21", "Confirmed",
-                "Dela Cruz", "Juan", "A", "2007-05-14", "Male", "Brgy. Poblacion, Isabel, Leyte",
-                "0917-111-2222", "Maria Dela Cruz", "0917-333-4444", "Single" });
-
-            students.Add(new string[] {
-                "2026-0002", "Reyes, Ana M.", "BSCS", "2nd", "Enrolled", "18", "Confirmed",
-                "Reyes", "Ana", "M", "2006-09-02", "Female", "Brgy. San Roque, Isabel, Leyte",
-                "0918-222-3333", "Pedro Reyes", "0918-444-5555", "Single" });
-
-            students.Add(new string[] {
-                "2026-0003", "Santos, Mark L.", "BSBA", "3rd", "Enrolled", "24", "Confirmed",
-                "Santos", "Mark", "L", "2005-01-21", "Male", "Brgy. Tabunok, Merida, Leyte",
-                "0919-333-4444", "Rosa Santos", "0919-555-6666", "Single" });
-
-            students.Add(new string[] {
-                "2026-0004", "Garcia, Liza P.", "BSIT", "4th", "Pending", "0", "",
-                "Garcia", "Liza", "P", "2004-11-30", "Female", "Brgy. Libertad, Isabel, Leyte",
-                "0920-444-5555", "Jose Garcia", "0920-666-7777", "Single" });
-
-            // ----- Programs -----
-            programs.Add(new string[] { "BSIT", "BS Information Technology", "Active" });
-            programs.Add(new string[] { "BSCS", "BS Computer Science", "Active" });
-            programs.Add(new string[] { "BSBA", "BS Business Administration", "Active" });
-
-            // ----- Subjects -----
-            subjects.Add(new string[] { "IT 101", "Introduction to Computing", "3", "1st", "1st", "BSIT" });
-            subjects.Add(new string[] { "IT 102", "Computer Programming 1", "3", "1st", "1st", "BSIT" });
-            subjects.Add(new string[] { "GE 101", "Understanding the Self", "3", "1st", "1st", "ALL" });
-            // Extra 4th year BSIT subjects so you can test enrolling Garcia, Liza
-            subjects.Add(new string[] { "IT 401", "Capstone Project 1", "3", "4th", "1st", "BSIT" });
-            subjects.Add(new string[] { "IT 402", "Systems Administration", "3", "4th", "1st", "BSIT" });
-
-            // Students who are already enrolled (same order as the mockup)
-            recentEnrollNos.Add("2026-0001");
-            recentEnrollNos.Add("2026-0002");
-            recentEnrollNos.Add("2026-0003");
-
-            // Two more subjects so the other programs have subjects too
-            subjects.Add(new string[] { "CS 201", "Data Structures and Algorithms", "3", "2nd", "1st", "BSCS" });
-            subjects.Add(new string[] { "BA 301", "Strategic Management", "3", "3rd", "1st", "BSBA" });
-
-            // The subjects the enrolled students are taking
-            enrolledSubjects.Add("2026-0001", new List<string> { "IT 101", "IT 102", "GE 101" });
-            enrolledSubjects.Add("2026-0002", new List<string> { "CS 201", "GE 101" });
-            enrolledSubjects.Add("2026-0003", new List<string> { "BA 301", "GE 101" });
-
-            // Sample grades (Juan has all three, Ana has one, Mark has none yet)
-            grades["2026-0001|IT 101"] = "1.50";
-            grades["2026-0001|IT 102"] = "2.00";
-            grades["2026-0001|GE 101"] = "1.75";
-            grades["2026-0002|CS 201"] = "INC";
-        }
-
         // Fills every combo box (drop-down list) with its choices
         private void FillComboBoxes()
         {
@@ -307,16 +249,18 @@ namespace Student_Information_and_AcademicRecords_System
             yearlevelfiltercb.SelectedIndex = 0;
 
             // Enrollment screen: academic year
-            // NOTE: enrollmentacadyearCB is assumed to be the "Academic Year" box.
             enrollmentacadyearCB.Items.Clear();
             enrollmentacadyearCB.Items.Add("2026-2027");
             enrollmentacadyearCB.Items.Add("2027-2028");
+            enrollmentacadyearCB.Items.Add("2028-2029");
+            enrollmentacadyearCB.Items.Add("2029-2030");
             enrollmentacadyearCB.SelectedIndex = 0;
 
             // Enrollment screen: semester
             StudenttermSemesterCB.Items.Clear();
             StudenttermSemesterCB.Items.Add("1st Semester");
             StudenttermSemesterCB.Items.Add("2nd Semester");
+            StudenttermSemesterCB.Items.Add("Mid Year");
             StudenttermSemesterCB.SelectedIndex = 0;
 
             // Enrollment screen: program
@@ -2798,11 +2742,6 @@ namespace Student_Information_and_AcademicRecords_System
 
         private void AvailSubResultUnitlabel_Click_1(object sender, EventArgs e) { }
 
-        private void cancelAddProgramButton_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
         private void ProgramsAddButton_Click_1(object sender, EventArgs e)
         {
 
@@ -2822,5 +2761,34 @@ namespace Student_Information_and_AcademicRecords_System
                 return;
             }
         }
+        // Cancel on the Add Program form: go back without saving
+        private void CancelAddProgram()
+        {
+            bool typed = APcodeTB.Text.Trim() != "" || APnameTB.Text.Trim() != "";
+            if (typed && MessageBox.Show("Discard this new program?", "Cancel",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;                                   // the user chose to keep typing
+
+            APcodeTB.Text = "";
+            APnameTB.Text = "";
+            ShowPanel(ProgramsSubjectpanel);              // hides the Add Program form
+        }
+
+        // Cancel on the Add Subject form: go back without saving
+        private void CancelAddSubject()
+        {
+            bool typed = AScodeTB.Text.Trim() != "" || AStitleTB.Text.Trim() != "";
+            if (typed && MessageBox.Show("Discard this new subject?", "Cancel",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            AScodeTB.Text = "";
+            AStitleTB.Text = "";
+            ShowPanel(ProgramsSubjectpanel);              // hides the Add Subject form
+        }
+
+        private void cancelAddProgramButton_Click(object sender, EventArgs e) { CancelAddProgram(); }
+        private void btnCancelAP_Click(object sender, EventArgs e) { CancelAddProgram(); }
+        private void btnCancelAS_Click(object sender, EventArgs e) { CancelAddSubject(); }
     }
 }
