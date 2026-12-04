@@ -30,44 +30,46 @@
         {
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges162 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges163 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges43 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges60 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges61 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges51 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges52 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -78,12 +80,13 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges43 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges79 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges80 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges70 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges71 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges44 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges45 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges46 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -91,71 +94,68 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges48 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges49 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges50 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges51 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges52 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges53 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges54 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges55 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges56 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges57 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges58 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges59 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges57 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges78 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges79 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges64 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges65 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges60 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges61 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges62 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges63 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges76 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges77 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges64 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges65 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges66 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges67 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges68 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges69 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges70 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges71 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges72 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges73 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges74 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges75 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges90 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges91 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges80 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges77 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges78 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges76 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges97 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges98 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges83 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges84 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges81 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges82 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges82 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges83 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges84 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges95 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges96 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges85 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges86 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges87 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges88 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges89 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges109 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges110 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges90 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges91 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges92 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges93 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges94 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges95 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges96 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges97 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges98 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges109 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges110 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges99 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges101 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges102 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges100 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges107 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges108 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges101 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges102 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges103 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges104 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges105 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges106 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges107 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges108 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges115 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges116 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges111 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -239,7 +239,55 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges182 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges183 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             PanelContent = new Guna.UI2.WinForms.Guna2Panel();
+            DashboardPanel = new Guna.UI2.WinForms.Guna2Panel();
+            guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
+            lblStudentsCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofstudentsindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
+            lblEnrolledCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofenrolledindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
+            lblSubjectsCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofsubjectsofferedindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
+            lblPendingCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            numberofgradespendingindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            Profilepanel = new Guna.UI2.WinForms.Guna2Panel();
+            guna2HtmlLabel4 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2CircleButton1 = new Guna.UI2.WinForms.Guna2CircleButton();
+            guna2Panel6 = new Guna.UI2.WinForms.Guna2Panel();
+            dgvStudents = new Guna.UI2.WinForms.Guna2DataGridView();
+            StudentID = new DataGridViewTextBoxColumn();
+            StudentName = new DataGridViewTextBoxColumn();
+            Program = new DataGridViewTextBoxColumn();
+            Year = new DataGridViewTextBoxColumn();
+            GWA = new DataGridViewTextBoxColumn();
+            btnAddStudent = new Guna.UI2.WinForms.Guna2Button();
+            SearchbynameorIDTB = new Guna.UI2.WinForms.Guna2TextBox();
+            guna2HtmlLabel9 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             ProgramsSubjectpanel = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            Subjectsdgv = new Guna.UI2.WinForms.Guna2DataGridView();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            colTitle = new DataGridViewTextBoxColumn();
+            colUnits = new DataGridViewTextBoxColumn();
+            colprogYear = new DataGridViewComboBoxColumn();
+            colprogSem = new DataGridViewComboBoxColumn();
+            colactions = new DataGridViewLinkColumn();
+            AddSubProgramSubButton = new Guna.UI2.WinForms.Guna2Button();
+            Sublabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            ProgramPanel = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            Programsdgv = new Guna.UI2.WinForms.Guna2DataGridView();
+            colprogcode = new DataGridViewTextBoxColumn();
+            colprogname = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            dataGridViewLinkColumn1 = new DataGridViewLinkColumn();
+            ProgramsAddButton = new Guna.UI2.WinForms.Guna2Button();
+            programslabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            ProgramSubjectlabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
             cancelAddProgramButton = new Guna.UI2.WinForms.Guna2Button();
             guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
@@ -251,26 +299,6 @@
             guna2HtmlLabel17 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2PictureBox4 = new Guna.UI2.WinForms.Guna2PictureBox();
             guna2HtmlLabel18 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            ProgramPanel = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            Programsdgv = new Guna.UI2.WinForms.Guna2DataGridView();
-            colprogcode = new DataGridViewTextBoxColumn();
-            colprogname = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
-            dataGridViewLinkColumn1 = new DataGridViewLinkColumn();
-            ProgramsAddButton = new Guna.UI2.WinForms.Guna2Button();
-            programslabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            Subjectsdgv = new Guna.UI2.WinForms.Guna2DataGridView();
-            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
-            colTitle = new DataGridViewTextBoxColumn();
-            colUnits = new DataGridViewTextBoxColumn();
-            colprogYear = new DataGridViewComboBoxColumn();
-            colprogSem = new DataGridViewComboBoxColumn();
-            colactions = new DataGridViewLinkColumn();
-            AddSubProgramSubButton = new Guna.UI2.WinForms.Guna2Button();
-            Sublabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            ProgramSubjectlabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
             AddStudentDetailspanel = new Guna.UI2.WinForms.Guna2Panel();
             StudentProfileDetailspanel = new Guna.UI2.WinForms.Guna2Panel();
             YearCB = new Guna.UI2.WinForms.Guna2ComboBox();
@@ -344,34 +372,6 @@
             AcadRecPrintButton = new Guna.UI2.WinForms.Guna2Button();
             AcadRecSearchTB = new Guna.UI2.WinForms.Guna2TextBox();
             Academicrecordlabel = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            DashboardPanel = new Guna.UI2.WinForms.Guna2Panel();
-            guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
-            lblStudentsCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            numberofstudentsindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
-            lblEnrolledCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            numberofenrolledindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
-            lblSubjectsCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            numberofsubjectsofferedindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2Panel5 = new Guna.UI2.WinForms.Guna2Panel();
-            lblPendingCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            numberofgradespendingindashboard = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            Profilepanel = new Guna.UI2.WinForms.Guna2Panel();
-            guna2HtmlLabel4 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2CircleButton1 = new Guna.UI2.WinForms.Guna2CircleButton();
-            guna2Panel6 = new Guna.UI2.WinForms.Guna2Panel();
-            dgvStudents = new Guna.UI2.WinForms.Guna2DataGridView();
-            StudentID = new DataGridViewTextBoxColumn();
-            StudentName = new DataGridViewTextBoxColumn();
-            Program = new DataGridViewTextBoxColumn();
-            Year = new DataGridViewTextBoxColumn();
-            GWA = new DataGridViewTextBoxColumn();
-            btnAddStudent = new Guna.UI2.WinForms.Guna2Button();
-            SearchbynameorIDTB = new Guna.UI2.WinForms.Guna2TextBox();
-            guna2HtmlLabel9 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             Gradespanel = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             label3 = new Label();
             GassignsubjectCB = new Guna.UI2.WinForms.Guna2ComboBox();
@@ -446,13 +446,21 @@
             GradesBTN = new Guna.UI2.WinForms.Guna2Button();
             guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             PanelContent.SuspendLayout();
+            DashboardPanel.SuspendLayout();
+            guna2Panel2.SuspendLayout();
+            guna2Panel3.SuspendLayout();
+            guna2Panel4.SuspendLayout();
+            guna2Panel5.SuspendLayout();
+            Profilepanel.SuspendLayout();
+            guna2Panel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
             ProgramsSubjectpanel.SuspendLayout();
-            guna2Panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)guna2PictureBox4).BeginInit();
-            ProgramPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Programsdgv).BeginInit();
             guna2CustomGradientPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Subjectsdgv).BeginInit();
+            ProgramPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)Programsdgv).BeginInit();
+            guna2Panel7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)guna2PictureBox4).BeginInit();
             AddStudentDetailspanel.SuspendLayout();
             StudentProfileDetailspanel.SuspendLayout();
             guna2Panel1.SuspendLayout();
@@ -464,14 +472,6 @@
             Acaddgvpanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)acadrecdgv).BeginInit();
             AcadRecStudNamepanel.SuspendLayout();
-            DashboardPanel.SuspendLayout();
-            guna2Panel2.SuspendLayout();
-            guna2Panel3.SuspendLayout();
-            guna2Panel4.SuspendLayout();
-            guna2Panel5.SuspendLayout();
-            Profilepanel.SuspendLayout();
-            guna2Panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
             Gradespanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gradesdgv).BeginInit();
             Studentpanel.SuspendLayout();
@@ -492,11 +492,11 @@
             // PanelContent
             // 
             PanelContent.BackColor = Color.FromArgb(243, 240, 232);
+            PanelContent.Controls.Add(DashboardPanel);
             PanelContent.Controls.Add(ProgramsSubjectpanel);
             PanelContent.Controls.Add(AddStudentDetailspanel);
             PanelContent.Controls.Add(Enrollmentpanel);
             PanelContent.Controls.Add(AcademicRecordspanel);
-            PanelContent.Controls.Add(DashboardPanel);
             PanelContent.Controls.Add(Gradespanel);
             PanelContent.Controls.Add(Studentpanel);
             PanelContent.Controls.Add(Reportpanel);
@@ -511,13 +511,403 @@
             PanelContent.Size = new Size(958, 549);
             PanelContent.TabIndex = 1;
             // 
+            // DashboardPanel
+            // 
+            DashboardPanel.BackColor = Color.FromArgb(243, 240, 232);
+            DashboardPanel.Controls.Add(guna2Panel2);
+            DashboardPanel.Controls.Add(guna2Panel3);
+            DashboardPanel.Controls.Add(guna2Panel4);
+            DashboardPanel.Controls.Add(guna2Panel5);
+            DashboardPanel.Controls.Add(Profilepanel);
+            DashboardPanel.Controls.Add(guna2Panel6);
+            DashboardPanel.Controls.Add(guna2HtmlLabel2);
+            DashboardPanel.Controls.Add(guna2HtmlLabel3);
+            DashboardPanel.CustomizableEdges = customizableEdges18;
+            DashboardPanel.Dock = DockStyle.Fill;
+            DashboardPanel.FillColor = Color.FromArgb(243, 240, 232);
+            DashboardPanel.Location = new Point(0, 0);
+            DashboardPanel.Margin = new Padding(3, 2, 3, 2);
+            DashboardPanel.Name = "DashboardPanel";
+            DashboardPanel.ShadowDecoration.CustomizableEdges = customizableEdges19;
+            DashboardPanel.Size = new Size(958, 549);
+            DashboardPanel.TabIndex = 2;
+            // 
+            // guna2Panel2
+            // 
+            guna2Panel2.BorderRadius = 15;
+            guna2Panel2.Controls.Add(lblStudentsCount);
+            guna2Panel2.Controls.Add(numberofstudentsindashboard);
+            guna2Panel2.CustomBorderColor = Color.FromArgb(27, 46, 27);
+            guna2Panel2.CustomBorderThickness = new Padding(0, 4, 0, 0);
+            guna2Panel2.CustomizableEdges = customizableEdges1;
+            guna2Panel2.FillColor = Color.White;
+            guna2Panel2.Location = new Point(60, 96);
+            guna2Panel2.Margin = new Padding(3, 2, 3, 2);
+            guna2Panel2.Name = "guna2Panel2";
+            guna2Panel2.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            guna2Panel2.Size = new Size(200, 74);
+            guna2Panel2.TabIndex = 3;
+            guna2Panel2.Paint += guna2Panel2_Paint;
+            // 
+            // lblStudentsCount
+            // 
+            lblStudentsCount.BackColor = Color.Transparent;
+            lblStudentsCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblStudentsCount.Location = new Point(18, 8);
+            lblStudentsCount.Margin = new Padding(3, 2, 3, 2);
+            lblStudentsCount.Name = "lblStudentsCount";
+            lblStudentsCount.Size = new Size(57, 19);
+            lblStudentsCount.TabIndex = 1;
+            lblStudentsCount.Text = "Students";
+            // 
+            // numberofstudentsindashboard
+            // 
+            numberofstudentsindashboard.BackColor = Color.Transparent;
+            numberofstudentsindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofstudentsindashboard.Location = new Point(24, 30);
+            numberofstudentsindashboard.Margin = new Padding(3, 2, 3, 2);
+            numberofstudentsindashboard.Name = "numberofstudentsindashboard";
+            numberofstudentsindashboard.Size = new Size(32, 42);
+            numberofstudentsindashboard.TabIndex = 0;
+            numberofstudentsindashboard.Text = "—";
+            numberofstudentsindashboard.Click += guna2HtmlLabel5_Click;
+            // 
+            // guna2Panel3
+            // 
+            guna2Panel3.BorderRadius = 15;
+            guna2Panel3.Controls.Add(lblEnrolledCount);
+            guna2Panel3.Controls.Add(numberofenrolledindashboard);
+            guna2Panel3.CustomBorderColor = Color.Gold;
+            guna2Panel3.CustomBorderThickness = new Padding(0, 4, 0, 0);
+            guna2Panel3.CustomizableEdges = customizableEdges3;
+            guna2Panel3.FillColor = Color.White;
+            guna2Panel3.Location = new Point(288, 96);
+            guna2Panel3.Margin = new Padding(3, 2, 3, 2);
+            guna2Panel3.Name = "guna2Panel3";
+            guna2Panel3.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            guna2Panel3.Size = new Size(200, 74);
+            guna2Panel3.TabIndex = 4;
+            // 
+            // lblEnrolledCount
+            // 
+            lblEnrolledCount.BackColor = Color.Transparent;
+            lblEnrolledCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblEnrolledCount.Location = new Point(22, 8);
+            lblEnrolledCount.Margin = new Padding(3, 2, 3, 2);
+            lblEnrolledCount.Name = "lblEnrolledCount";
+            lblEnrolledCount.Size = new Size(54, 19);
+            lblEnrolledCount.TabIndex = 2;
+            lblEnrolledCount.Text = "Enrolled";
+            // 
+            // numberofenrolledindashboard
+            // 
+            numberofenrolledindashboard.BackColor = Color.Transparent;
+            numberofenrolledindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofenrolledindashboard.Location = new Point(22, 30);
+            numberofenrolledindashboard.Margin = new Padding(3, 2, 3, 2);
+            numberofenrolledindashboard.Name = "numberofenrolledindashboard";
+            numberofenrolledindashboard.Size = new Size(32, 42);
+            numberofenrolledindashboard.TabIndex = 1;
+            numberofenrolledindashboard.Text = "—";
+            numberofenrolledindashboard.Click += numberofenrolledindashboard_Click;
+            // 
+            // guna2Panel4
+            // 
+            guna2Panel4.BorderRadius = 15;
+            guna2Panel4.Controls.Add(lblSubjectsCount);
+            guna2Panel4.Controls.Add(numberofsubjectsofferedindashboard);
+            guna2Panel4.CustomBorderColor = Color.FromArgb(27, 46, 27);
+            guna2Panel4.CustomBorderThickness = new Padding(0, 4, 0, 0);
+            guna2Panel4.CustomizableEdges = customizableEdges5;
+            guna2Panel4.FillColor = Color.White;
+            guna2Panel4.Location = new Point(512, 96);
+            guna2Panel4.Margin = new Padding(3, 2, 3, 2);
+            guna2Panel4.Name = "guna2Panel4";
+            guna2Panel4.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            guna2Panel4.Size = new Size(200, 74);
+            guna2Panel4.TabIndex = 4;
+            // 
+            // lblSubjectsCount
+            // 
+            lblSubjectsCount.BackColor = Color.Transparent;
+            lblSubjectsCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblSubjectsCount.Location = new Point(22, 8);
+            lblSubjectsCount.Margin = new Padding(3, 2, 3, 2);
+            lblSubjectsCount.Name = "lblSubjectsCount";
+            lblSubjectsCount.Size = new Size(105, 19);
+            lblSubjectsCount.TabIndex = 3;
+            lblSubjectsCount.Text = "Subjects Offered";
+            // 
+            // numberofsubjectsofferedindashboard
+            // 
+            numberofsubjectsofferedindashboard.BackColor = Color.Transparent;
+            numberofsubjectsofferedindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofsubjectsofferedindashboard.Location = new Point(22, 30);
+            numberofsubjectsofferedindashboard.Margin = new Padding(3, 2, 3, 2);
+            numberofsubjectsofferedindashboard.Name = "numberofsubjectsofferedindashboard";
+            numberofsubjectsofferedindashboard.Size = new Size(32, 42);
+            numberofsubjectsofferedindashboard.TabIndex = 2;
+            numberofsubjectsofferedindashboard.Text = "—";
+            numberofsubjectsofferedindashboard.Click += numberofsubjectsofferedindashboard_Click;
+            // 
+            // guna2Panel5
+            // 
+            guna2Panel5.BorderRadius = 15;
+            guna2Panel5.Controls.Add(lblPendingCount);
+            guna2Panel5.Controls.Add(numberofgradespendingindashboard);
+            guna2Panel5.CustomBorderColor = Color.Gold;
+            guna2Panel5.CustomBorderThickness = new Padding(0, 4, 0, 0);
+            guna2Panel5.CustomizableEdges = customizableEdges7;
+            guna2Panel5.FillColor = Color.White;
+            guna2Panel5.Location = new Point(740, 96);
+            guna2Panel5.Margin = new Padding(3, 2, 3, 2);
+            guna2Panel5.Name = "guna2Panel5";
+            guna2Panel5.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            guna2Panel5.Size = new Size(200, 74);
+            guna2Panel5.TabIndex = 4;
+            // 
+            // lblPendingCount
+            // 
+            lblPendingCount.BackColor = Color.Transparent;
+            lblPendingCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPendingCount.Location = new Point(21, 8);
+            lblPendingCount.Margin = new Padding(3, 2, 3, 2);
+            lblPendingCount.Name = "lblPendingCount";
+            lblPendingCount.Size = new Size(100, 19);
+            lblPendingCount.TabIndex = 4;
+            lblPendingCount.Text = "Grades Pending";
+            lblPendingCount.Click += guna2HtmlLabel12_Click;
+            // 
+            // numberofgradespendingindashboard
+            // 
+            numberofgradespendingindashboard.BackColor = Color.Transparent;
+            numberofgradespendingindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            numberofgradespendingindashboard.Location = new Point(21, 30);
+            numberofgradespendingindashboard.Margin = new Padding(3, 2, 3, 2);
+            numberofgradespendingindashboard.Name = "numberofgradespendingindashboard";
+            numberofgradespendingindashboard.Size = new Size(32, 42);
+            numberofgradespendingindashboard.TabIndex = 3;
+            numberofgradespendingindashboard.Text = "—";
+            numberofgradespendingindashboard.Click += numberofgradespendingindashboard_Click;
+            // 
+            // Profilepanel
+            // 
+            Profilepanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Profilepanel.BorderRadius = 24;
+            Profilepanel.Controls.Add(guna2HtmlLabel4);
+            Profilepanel.Controls.Add(guna2CircleButton1);
+            Profilepanel.CustomizableEdges = customizableEdges10;
+            Profilepanel.FillColor = Color.White;
+            Profilepanel.Location = new Point(823, 36);
+            Profilepanel.Margin = new Padding(3, 2, 3, 2);
+            Profilepanel.Name = "Profilepanel";
+            Profilepanel.ShadowDecoration.CustomizableEdges = customizableEdges11;
+            Profilepanel.Size = new Size(120, 40);
+            Profilepanel.TabIndex = 2;
+            // 
+            // guna2HtmlLabel4
+            // 
+            guna2HtmlLabel4.BackColor = Color.Transparent;
+            guna2HtmlLabel4.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            guna2HtmlLabel4.Location = new Point(43, 9);
+            guna2HtmlLabel4.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel4.Name = "guna2HtmlLabel4";
+            guna2HtmlLabel4.Size = new Size(58, 19);
+            guna2HtmlLabel4.TabIndex = 3;
+            guna2HtmlLabel4.Text = "Registrar";
+            // 
+            // guna2CircleButton1
+            // 
+            guna2CircleButton1.DisabledState.BorderColor = Color.DarkGray;
+            guna2CircleButton1.DisabledState.CustomBorderColor = Color.DarkGray;
+            guna2CircleButton1.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            guna2CircleButton1.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            guna2CircleButton1.FillColor = Color.FromArgb(27, 46, 27);
+            guna2CircleButton1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2CircleButton1.ForeColor = Color.Yellow;
+            guna2CircleButton1.Location = new Point(8, 5);
+            guna2CircleButton1.Margin = new Padding(3, 2, 3, 2);
+            guna2CircleButton1.Name = "guna2CircleButton1";
+            guna2CircleButton1.ShadowDecoration.CustomizableEdges = customizableEdges9;
+            guna2CircleButton1.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            guna2CircleButton1.Size = new Size(32, 27);
+            guna2CircleButton1.TabIndex = 3;
+            guna2CircleButton1.Text = "R";
+            // 
+            // guna2Panel6
+            // 
+            guna2Panel6.BorderRadius = 15;
+            guna2Panel6.Controls.Add(dgvStudents);
+            guna2Panel6.Controls.Add(btnAddStudent);
+            guna2Panel6.Controls.Add(SearchbynameorIDTB);
+            guna2Panel6.Controls.Add(guna2HtmlLabel9);
+            guna2Panel6.CustomizableEdges = customizableEdges16;
+            guna2Panel6.FillColor = Color.White;
+            guna2Panel6.Location = new Point(60, 188);
+            guna2Panel6.Margin = new Padding(3, 2, 3, 2);
+            guna2Panel6.Name = "guna2Panel6";
+            guna2Panel6.ShadowDecoration.CustomizableEdges = customizableEdges17;
+            guna2Panel6.Size = new Size(878, 352);
+            guna2Panel6.TabIndex = 5;
+            // 
+            // dgvStudents
+            // 
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dgvStudents.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(237, 240, 232);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(60, 60, 60);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(237, 240, 232);
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvStudents.ColumnHeadersHeight = 40;
+            dgvStudents.Columns.AddRange(new DataGridViewColumn[] { StudentID, StudentName, Program, Year, GWA });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(255, 244, 190);
+            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvStudents.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvStudents.GridColor = Color.FromArgb(230, 230, 230);
+            dgvStudents.Location = new Point(34, 63);
+            dgvStudents.Margin = new Padding(3, 2, 3, 2);
+            dgvStudents.Name = "dgvStudents";
+            dgvStudents.RowHeadersVisible = false;
+            dgvStudents.RowHeadersWidth = 51;
+            dgvStudents.RowTemplate.Height = 29;
+            dgvStudents.Size = new Size(827, 278);
+            dgvStudents.TabIndex = 3;
+            dgvStudents.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
+            dgvStudents.ThemeStyle.GridColor = Color.FromArgb(230, 230, 230);
+            dgvStudents.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(237, 240, 232);
+            dgvStudents.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
+            dgvStudents.ThemeStyle.HeaderStyle.ForeColor = Color.FromArgb(60, 60, 60);
+            dgvStudents.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvStudents.ThemeStyle.HeaderStyle.Height = 40;
+            dgvStudents.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
+            dgvStudents.ThemeStyle.RowsStyle.Height = 29;
+            dgvStudents.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(255, 244, 190);
+            dgvStudents.ThemeStyle.RowsStyle.SelectionForeColor = Color.Black;
+            dgvStudents.CellContentClick += dgvStudents_CellContentClick;
+            // 
+            // StudentID
+            // 
+            StudentID.HeaderText = "Student no";
+            StudentID.MinimumWidth = 6;
+            StudentID.Name = "StudentID";
+            // 
+            // StudentName
+            // 
+            StudentName.HeaderText = "Name";
+            StudentName.MinimumWidth = 6;
+            StudentName.Name = "StudentName";
+            // 
+            // Program
+            // 
+            Program.HeaderText = "Program";
+            Program.MinimumWidth = 6;
+            Program.Name = "Program";
+            // 
+            // Year
+            // 
+            Year.HeaderText = "Units";
+            Year.MinimumWidth = 6;
+            Year.Name = "Year";
+            // 
+            // GWA
+            // 
+            GWA.HeaderText = "status";
+            GWA.MinimumWidth = 6;
+            GWA.Name = "GWA";
+            // 
+            // btnAddStudent
+            // 
+            btnAddStudent.BorderRadius = 8;
+            btnAddStudent.CustomizableEdges = customizableEdges12;
+            btnAddStudent.DisabledState.BorderColor = Color.DarkGray;
+            btnAddStudent.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnAddStudent.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnAddStudent.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnAddStudent.FillColor = Color.Gold;
+            btnAddStudent.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAddStudent.ForeColor = Color.FromArgb(27, 46, 27);
+            btnAddStudent.Location = new Point(744, 18);
+            btnAddStudent.Margin = new Padding(3, 2, 3, 2);
+            btnAddStudent.Name = "btnAddStudent";
+            btnAddStudent.ShadowDecoration.CustomizableEdges = customizableEdges13;
+            btnAddStudent.Size = new Size(117, 30);
+            btnAddStudent.TabIndex = 2;
+            btnAddStudent.Text = "+ Add Student";
+            btnAddStudent.Click += btnAddStudent_Click;
+            // 
+            // SearchbynameorIDTB
+            // 
+            SearchbynameorIDTB.BorderColor = SystemColors.WindowFrame;
+            SearchbynameorIDTB.BorderRadius = 8;
+            SearchbynameorIDTB.CustomizableEdges = customizableEdges14;
+            SearchbynameorIDTB.DefaultText = "";
+            SearchbynameorIDTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
+            SearchbynameorIDTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
+            SearchbynameorIDTB.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
+            SearchbynameorIDTB.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
+            SearchbynameorIDTB.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            SearchbynameorIDTB.Font = new Font("Segoe UI", 9F);
+            SearchbynameorIDTB.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
+            SearchbynameorIDTB.Location = new Point(240, 18);
+            SearchbynameorIDTB.Name = "SearchbynameorIDTB";
+            SearchbynameorIDTB.PlaceholderText = "Search by name or ID";
+            SearchbynameorIDTB.SelectedText = "";
+            SearchbynameorIDTB.ShadowDecoration.CustomizableEdges = customizableEdges15;
+            SearchbynameorIDTB.Size = new Size(443, 30);
+            SearchbynameorIDTB.TabIndex = 1;
+            SearchbynameorIDTB.TextChanged += SearchbynameorIDTB_TextChanged;
+            // 
+            // guna2HtmlLabel9
+            // 
+            guna2HtmlLabel9.BackColor = Color.Transparent;
+            guna2HtmlLabel9.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel9.Location = new Point(34, 20);
+            guna2HtmlLabel9.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel9.Name = "guna2HtmlLabel9";
+            guna2HtmlLabel9.Size = new Size(168, 27);
+            guna2HtmlLabel9.TabIndex = 0;
+            guna2HtmlLabel9.Text = "Recent enrollments";
+            // 
+            // guna2HtmlLabel2
+            // 
+            guna2HtmlLabel2.BackColor = Color.Transparent;
+            guna2HtmlLabel2.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel2.ForeColor = Color.FromArgb(27, 46, 27);
+            guna2HtmlLabel2.Location = new Point(22, 28);
+            guna2HtmlLabel2.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
+            guna2HtmlLabel2.Size = new Size(293, 43);
+            guna2HtmlLabel2.TabIndex = 0;
+            guna2HtmlLabel2.Text = "Registrar Dashboard";
+            // 
+            // guna2HtmlLabel3
+            // 
+            guna2HtmlLabel3.BackColor = Color.Transparent;
+            guna2HtmlLabel3.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel3.ForeColor = Color.DarkGreen;
+            guna2HtmlLabel3.Location = new Point(22, 64);
+            guna2HtmlLabel3.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel3.Name = "guna2HtmlLabel3";
+            guna2HtmlLabel3.Size = new Size(249, 21);
+            guna2HtmlLabel3.TabIndex = 1;
+            guna2HtmlLabel3.Text = "Visayas State University, Isabel Campus";
+            // 
             // ProgramsSubjectpanel
             // 
             ProgramsSubjectpanel.Controls.Add(guna2CustomGradientPanel1);
             ProgramsSubjectpanel.Controls.Add(ProgramPanel);
             ProgramsSubjectpanel.Controls.Add(ProgramSubjectlabel);
             ProgramsSubjectpanel.Controls.Add(guna2Panel7);
-            ProgramsSubjectpanel.CustomizableEdges = customizableEdges23;
+            ProgramsSubjectpanel.CustomizableEdges = customizableEdges42;
             ProgramsSubjectpanel.Dock = DockStyle.Fill;
             ProgramsSubjectpanel.FillColor = Color.FromArgb(243, 240, 232);
             ProgramsSubjectpanel.FillColor2 = Color.FromArgb(243, 240, 232);
@@ -526,340 +916,9 @@
             ProgramsSubjectpanel.Location = new Point(0, 0);
             ProgramsSubjectpanel.Margin = new Padding(3, 2, 3, 2);
             ProgramsSubjectpanel.Name = "ProgramsSubjectpanel";
-            ProgramsSubjectpanel.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            ProgramsSubjectpanel.ShadowDecoration.CustomizableEdges = customizableEdges43;
             ProgramsSubjectpanel.Size = new Size(958, 549);
             ProgramsSubjectpanel.TabIndex = 31;
-            // 
-            // guna2Panel7
-            // 
-            guna2Panel7.BackColor = Color.Transparent;
-            guna2Panel7.BorderColor = Color.Gray;
-            guna2Panel7.BorderRadius = 15;
-            guna2Panel7.BorderThickness = 1;
-            guna2Panel7.Controls.Add(cancelAddProgramButton);
-            guna2Panel7.Controls.Add(guna2Button1);
-            guna2Panel7.Controls.Add(guna2ComboBox1);
-            guna2Panel7.Controls.Add(guna2TextBox1);
-            guna2Panel7.Controls.Add(guna2TextBox2);
-            guna2Panel7.Controls.Add(guna2HtmlLabel10);
-            guna2Panel7.Controls.Add(guna2HtmlLabel16);
-            guna2Panel7.Controls.Add(guna2HtmlLabel17);
-            guna2Panel7.Controls.Add(guna2PictureBox4);
-            guna2Panel7.Controls.Add(guna2HtmlLabel18);
-            guna2Panel7.CustomizableEdges = customizableEdges21;
-            guna2Panel7.Location = new Point(241, 147);
-            guna2Panel7.Margin = new Padding(3, 2, 3, 2);
-            guna2Panel7.Name = "guna2Panel7";
-            guna2Panel7.ShadowDecoration.CustomizableEdges = customizableEdges22;
-            guna2Panel7.Size = new Size(476, 256);
-            guna2Panel7.TabIndex = 36;
-            // 
-            // cancelAddProgramButton
-            // 
-            cancelAddProgramButton.BackColor = Color.Transparent;
-            cancelAddProgramButton.BorderColor = Color.Gray;
-            cancelAddProgramButton.BorderRadius = 10;
-            cancelAddProgramButton.BorderThickness = 1;
-            cancelAddProgramButton.CustomizableEdges = customizableEdges9;
-            cancelAddProgramButton.DisabledState.BorderColor = Color.DarkGray;
-            cancelAddProgramButton.DisabledState.CustomBorderColor = Color.DarkGray;
-            cancelAddProgramButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            cancelAddProgramButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            cancelAddProgramButton.FillColor = Color.FromArgb(27, 46, 27);
-            cancelAddProgramButton.Font = new Font("Segoe UI", 10F);
-            cancelAddProgramButton.ForeColor = Color.White;
-            cancelAddProgramButton.HoverState.FillColor = Color.Gold;
-            cancelAddProgramButton.HoverState.ForeColor = Color.FromArgb(27, 46, 27);
-            cancelAddProgramButton.Location = new Point(251, 199);
-            cancelAddProgramButton.Margin = new Padding(3, 2, 3, 2);
-            cancelAddProgramButton.Name = "cancelAddProgramButton";
-            cancelAddProgramButton.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            cancelAddProgramButton.Size = new Size(138, 33);
-            cancelAddProgramButton.TabIndex = 10;
-            cancelAddProgramButton.Text = "Cancel";
-            cancelAddProgramButton.Click += cancelAddProgramButton_Click;
-            // 
-            // guna2Button1
-            // 
-            guna2Button1.BackColor = Color.Transparent;
-            guna2Button1.BorderColor = Color.Gray;
-            guna2Button1.BorderRadius = 10;
-            guna2Button1.BorderThickness = 1;
-            guna2Button1.CustomizableEdges = customizableEdges11;
-            guna2Button1.DisabledState.BorderColor = Color.DarkGray;
-            guna2Button1.DisabledState.CustomBorderColor = Color.DarkGray;
-            guna2Button1.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            guna2Button1.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            guna2Button1.FillColor = Color.FromArgb(27, 46, 27);
-            guna2Button1.Font = new Font("Segoe UI", 10F);
-            guna2Button1.ForeColor = Color.White;
-            guna2Button1.HoverState.FillColor = Color.Gold;
-            guna2Button1.HoverState.ForeColor = Color.FromArgb(27, 46, 27);
-            guna2Button1.Location = new Point(88, 199);
-            guna2Button1.Margin = new Padding(3, 2, 3, 2);
-            guna2Button1.Name = "guna2Button1";
-            guna2Button1.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            guna2Button1.Size = new Size(138, 33);
-            guna2Button1.TabIndex = 9;
-            guna2Button1.Text = "Add Program";
-            // 
-            // guna2ComboBox1
-            // 
-            guna2ComboBox1.BackColor = Color.Transparent;
-            guna2ComboBox1.BorderColor = Color.Gray;
-            guna2ComboBox1.BorderRadius = 12;
-            guna2ComboBox1.CustomizableEdges = customizableEdges13;
-            guna2ComboBox1.DrawMode = DrawMode.OwnerDrawFixed;
-            guna2ComboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
-            guna2ComboBox1.FocusedColor = Color.FromArgb(94, 148, 255);
-            guna2ComboBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2ComboBox1.Font = new Font("Segoe UI", 10F);
-            guna2ComboBox1.ForeColor = Color.FromArgb(68, 88, 112);
-            guna2ComboBox1.ItemHeight = 30;
-            guna2ComboBox1.Items.AddRange(new object[] { "Active", "InActive" });
-            guna2ComboBox1.Location = new Point(173, 146);
-            guna2ComboBox1.Margin = new Padding(3, 2, 3, 2);
-            guna2ComboBox1.Name = "guna2ComboBox1";
-            guna2ComboBox1.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            guna2ComboBox1.Size = new Size(252, 36);
-            guna2ComboBox1.TabIndex = 8;
-            // 
-            // guna2TextBox1
-            // 
-            guna2TextBox1.BorderColor = Color.Gray;
-            guna2TextBox1.BorderRadius = 12;
-            guna2TextBox1.CustomizableEdges = customizableEdges15;
-            guna2TextBox1.DefaultText = "";
-            guna2TextBox1.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
-            guna2TextBox1.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
-            guna2TextBox1.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
-            guna2TextBox1.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
-            guna2TextBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2TextBox1.Font = new Font("Segoe UI", 9F);
-            guna2TextBox1.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2TextBox1.Location = new Point(173, 104);
-            guna2TextBox1.Name = "guna2TextBox1";
-            guna2TextBox1.PlaceholderText = "Bachelor of Science in Information Technology";
-            guna2TextBox1.SelectedText = "";
-            guna2TextBox1.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            guna2TextBox1.Size = new Size(252, 30);
-            guna2TextBox1.TabIndex = 7;
-            // 
-            // guna2TextBox2
-            // 
-            guna2TextBox2.BorderColor = Color.Gray;
-            guna2TextBox2.BorderRadius = 12;
-            guna2TextBox2.CustomizableEdges = customizableEdges17;
-            guna2TextBox2.DefaultText = "";
-            guna2TextBox2.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
-            guna2TextBox2.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
-            guna2TextBox2.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
-            guna2TextBox2.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
-            guna2TextBox2.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2TextBox2.Font = new Font("Segoe UI", 9F);
-            guna2TextBox2.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2TextBox2.Location = new Point(173, 62);
-            guna2TextBox2.Name = "guna2TextBox2";
-            guna2TextBox2.PlaceholderText = "BSIT";
-            guna2TextBox2.SelectedText = "";
-            guna2TextBox2.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            guna2TextBox2.Size = new Size(252, 30);
-            guna2TextBox2.TabIndex = 6;
-            // 
-            // guna2HtmlLabel10
-            // 
-            guna2HtmlLabel10.BackColor = Color.Transparent;
-            guna2HtmlLabel10.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel10.ForeColor = Color.FromArgb(27, 57, 27);
-            guna2HtmlLabel10.Location = new Point(36, 152);
-            guna2HtmlLabel10.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel10.Name = "guna2HtmlLabel10";
-            guna2HtmlLabel10.Size = new Size(45, 21);
-            guna2HtmlLabel10.TabIndex = 5;
-            guna2HtmlLabel10.Text = "Status:";
-            // 
-            // guna2HtmlLabel16
-            // 
-            guna2HtmlLabel16.BackColor = Color.Transparent;
-            guna2HtmlLabel16.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel16.ForeColor = Color.FromArgb(27, 57, 27);
-            guna2HtmlLabel16.Location = new Point(34, 110);
-            guna2HtmlLabel16.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel16.Name = "guna2HtmlLabel16";
-            guna2HtmlLabel16.Size = new Size(106, 21);
-            guna2HtmlLabel16.TabIndex = 4;
-            guna2HtmlLabel16.Text = "Programs Name:";
-            // 
-            // guna2HtmlLabel17
-            // 
-            guna2HtmlLabel17.BackColor = Color.Transparent;
-            guna2HtmlLabel17.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel17.ForeColor = Color.FromArgb(27, 57, 27);
-            guna2HtmlLabel17.Location = new Point(36, 70);
-            guna2HtmlLabel17.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel17.Name = "guna2HtmlLabel17";
-            guna2HtmlLabel17.Size = new Size(101, 21);
-            guna2HtmlLabel17.TabIndex = 3;
-            guna2HtmlLabel17.Text = "Programs Code:";
-            // 
-            // guna2PictureBox4
-            // 
-            guna2PictureBox4.BackgroundImage = (Image)resources.GetObject("guna2PictureBox4.BackgroundImage");
-            guna2PictureBox4.BackgroundImageLayout = ImageLayout.Stretch;
-            guna2PictureBox4.CustomizableEdges = customizableEdges19;
-            guna2PictureBox4.FillColor = Color.Transparent;
-            guna2PictureBox4.ImageRotate = 0F;
-            guna2PictureBox4.Location = new Point(34, 11);
-            guna2PictureBox4.Margin = new Padding(3, 2, 3, 2);
-            guna2PictureBox4.Name = "guna2PictureBox4";
-            guna2PictureBox4.ShadowDecoration.CustomizableEdges = customizableEdges20;
-            guna2PictureBox4.Size = new Size(51, 38);
-            guna2PictureBox4.TabIndex = 2;
-            guna2PictureBox4.TabStop = false;
-            // 
-            // guna2HtmlLabel18
-            // 
-            guna2HtmlLabel18.BackColor = Color.Transparent;
-            guna2HtmlLabel18.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            guna2HtmlLabel18.ForeColor = Color.FromArgb(27, 57, 27);
-            guna2HtmlLabel18.Location = new Point(100, 22);
-            guna2HtmlLabel18.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel18.Name = "guna2HtmlLabel18";
-            guna2HtmlLabel18.Size = new Size(104, 23);
-            guna2HtmlLabel18.TabIndex = 1;
-            guna2HtmlLabel18.Text = "Add Program";
-            // 
-            // ProgramPanel
-            // 
-            ProgramPanel.BorderRadius = 12;
-            ProgramPanel.Controls.Add(Programsdgv);
-            ProgramPanel.Controls.Add(ProgramsAddButton);
-            ProgramPanel.Controls.Add(programslabel);
-            ProgramPanel.CustomizableEdges = customizableEdges7;
-            ProgramPanel.Location = new Point(54, 99);
-            ProgramPanel.Margin = new Padding(3, 2, 3, 2);
-            ProgramPanel.Name = "ProgramPanel";
-            ProgramPanel.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            ProgramPanel.Size = new Size(430, 416);
-            ProgramPanel.TabIndex = 1;
-            // 
-            // Programsdgv
-            // 
-            Programsdgv.AllowUserToAddRows = false;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            Programsdgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle5.ForeColor = Color.FromArgb(27, 46, 27);
-            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            Programsdgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-            Programsdgv.ColumnHeadersHeight = 46;
-            Programsdgv.Columns.AddRange(new DataGridViewColumn[] { colprogcode, colprogname, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn5, dataGridViewLinkColumn1 });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(240, 247, 238);
-            dataGridViewCellStyle6.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            Programsdgv.DefaultCellStyle = dataGridViewCellStyle6;
-            Programsdgv.GridColor = Color.FromArgb(230, 230, 230);
-            Programsdgv.Location = new Point(8, 48);
-            Programsdgv.Margin = new Padding(3, 2, 3, 2);
-            Programsdgv.Name = "Programsdgv";
-            Programsdgv.ReadOnly = true;
-            Programsdgv.RowHeadersVisible = false;
-            Programsdgv.RowHeadersWidth = 51;
-            Programsdgv.RowTemplate.Height = 56;
-            Programsdgv.Size = new Size(416, 346);
-            Programsdgv.TabIndex = 10;
-            Programsdgv.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            Programsdgv.ThemeStyle.GridColor = Color.FromArgb(230, 230, 230);
-            Programsdgv.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(232, 240, 228);
-            Programsdgv.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Programsdgv.ThemeStyle.HeaderStyle.ForeColor = Color.FromArgb(27, 46, 27);
-            Programsdgv.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            Programsdgv.ThemeStyle.HeaderStyle.Height = 46;
-            Programsdgv.ThemeStyle.ReadOnly = true;
-            Programsdgv.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
-            Programsdgv.ThemeStyle.RowsStyle.Height = 56;
-            Programsdgv.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(240, 247, 238);
-            Programsdgv.ThemeStyle.RowsStyle.SelectionForeColor = Color.Black;
-            Programsdgv.CellContentClick += Programsdgv_CellContentClick;
-            // 
-            // colprogcode
-            // 
-            colprogcode.HeaderText = "Code";
-            colprogcode.MinimumWidth = 6;
-            colprogcode.Name = "colprogcode";
-            colprogcode.ReadOnly = true;
-            // 
-            // colprogname
-            // 
-            colprogname.HeaderText = "Name";
-            colprogname.MinimumWidth = 6;
-            colprogname.Name = "colprogname";
-            colprogname.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            dataGridViewTextBoxColumn3.HeaderText = "Program";
-            dataGridViewTextBoxColumn3.MinimumWidth = 6;
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            dataGridViewTextBoxColumn3.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn5
-            // 
-            dataGridViewTextBoxColumn5.HeaderText = "Status";
-            dataGridViewTextBoxColumn5.MinimumWidth = 6;
-            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            dataGridViewTextBoxColumn5.ReadOnly = true;
-            // 
-            // dataGridViewLinkColumn1
-            // 
-            dataGridViewLinkColumn1.HeaderText = "Actions";
-            dataGridViewLinkColumn1.MinimumWidth = 6;
-            dataGridViewLinkColumn1.Name = "dataGridViewLinkColumn1";
-            dataGridViewLinkColumn1.ReadOnly = true;
-            dataGridViewLinkColumn1.Text = "View";
-            dataGridViewLinkColumn1.UseColumnTextForLinkValue = true;
-            // 
-            // ProgramsAddButton
-            // 
-            ProgramsAddButton.BackColor = Color.Transparent;
-            ProgramsAddButton.BorderRadius = 10;
-            ProgramsAddButton.CustomizableEdges = customizableEdges5;
-            ProgramsAddButton.DisabledState.BorderColor = Color.DarkGray;
-            ProgramsAddButton.DisabledState.CustomBorderColor = Color.DarkGray;
-            ProgramsAddButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            ProgramsAddButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            ProgramsAddButton.FillColor = Color.FromArgb(27, 46, 27);
-            ProgramsAddButton.Font = new Font("Segoe UI", 9F);
-            ProgramsAddButton.ForeColor = Color.White;
-            ProgramsAddButton.HoverState.FillColor = Color.Gold;
-            ProgramsAddButton.HoverState.ForeColor = Color.FromArgb(27, 46, 27);
-            ProgramsAddButton.Location = new Point(296, 11);
-            ProgramsAddButton.Margin = new Padding(3, 2, 3, 2);
-            ProgramsAddButton.Name = "ProgramsAddButton";
-            ProgramsAddButton.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            ProgramsAddButton.Size = new Size(110, 26);
-            ProgramsAddButton.TabIndex = 1;
-            ProgramsAddButton.Text = "Add Program";
-            ProgramsAddButton.Click += ProgramsAddButton_Click_1;
-            // 
-            // programslabel
-            // 
-            programslabel.BackColor = Color.Transparent;
-            programslabel.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            programslabel.Location = new Point(22, 11);
-            programslabel.Margin = new Padding(3, 2, 3, 2);
-            programslabel.Name = "programslabel";
-            programslabel.Size = new Size(62, 21);
-            programslabel.TabIndex = 0;
-            programslabel.Text = "Programs";
             // 
             // guna2CustomGradientPanel1
             // 
@@ -867,37 +926,37 @@
             guna2CustomGradientPanel1.Controls.Add(Subjectsdgv);
             guna2CustomGradientPanel1.Controls.Add(AddSubProgramSubButton);
             guna2CustomGradientPanel1.Controls.Add(Sublabel);
-            guna2CustomGradientPanel1.CustomizableEdges = customizableEdges3;
+            guna2CustomGradientPanel1.CustomizableEdges = customizableEdges22;
             guna2CustomGradientPanel1.Location = new Point(484, 98);
             guna2CustomGradientPanel1.Margin = new Padding(3, 2, 3, 2);
             guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
-            guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges23;
             guna2CustomGradientPanel1.Size = new Size(447, 416);
             guna2CustomGradientPanel1.TabIndex = 11;
             // 
             // Subjectsdgv
             // 
             Subjectsdgv.AllowUserToAddRows = false;
-            dataGridViewCellStyle1.BackColor = Color.White;
-            Subjectsdgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(27, 46, 27);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            Subjectsdgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            Subjectsdgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(27, 46, 27);
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            Subjectsdgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             Subjectsdgv.ColumnHeadersHeight = 46;
             Subjectsdgv.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, colTitle, colUnits, colprogYear, colprogSem, colactions });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(240, 247, 238);
-            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            Subjectsdgv.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(240, 247, 238);
+            dataGridViewCellStyle6.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            Subjectsdgv.DefaultCellStyle = dataGridViewCellStyle6;
             Subjectsdgv.GridColor = Color.FromArgb(230, 230, 230);
             Subjectsdgv.Location = new Point(8, 48);
             Subjectsdgv.Margin = new Padding(3, 2, 3, 2);
@@ -970,7 +1029,7 @@
             // 
             AddSubProgramSubButton.BackColor = Color.Transparent;
             AddSubProgramSubButton.BorderRadius = 10;
-            AddSubProgramSubButton.CustomizableEdges = customizableEdges1;
+            AddSubProgramSubButton.CustomizableEdges = customizableEdges20;
             AddSubProgramSubButton.DisabledState.BorderColor = Color.DarkGray;
             AddSubProgramSubButton.DisabledState.CustomBorderColor = Color.DarkGray;
             AddSubProgramSubButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -983,7 +1042,7 @@
             AddSubProgramSubButton.Location = new Point(296, 11);
             AddSubProgramSubButton.Margin = new Padding(3, 2, 3, 2);
             AddSubProgramSubButton.Name = "AddSubProgramSubButton";
-            AddSubProgramSubButton.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            AddSubProgramSubButton.ShadowDecoration.CustomizableEdges = customizableEdges21;
             AddSubProgramSubButton.Size = new Size(110, 26);
             AddSubProgramSubButton.TabIndex = 1;
             AddSubProgramSubButton.Text = "Add Subject";
@@ -1000,6 +1059,138 @@
             Sublabel.TabIndex = 0;
             Sublabel.Text = "Subjects";
             // 
+            // ProgramPanel
+            // 
+            ProgramPanel.BorderRadius = 12;
+            ProgramPanel.Controls.Add(Programsdgv);
+            ProgramPanel.Controls.Add(ProgramsAddButton);
+            ProgramPanel.Controls.Add(programslabel);
+            ProgramPanel.CustomizableEdges = customizableEdges26;
+            ProgramPanel.Location = new Point(54, 99);
+            ProgramPanel.Margin = new Padding(3, 2, 3, 2);
+            ProgramPanel.Name = "ProgramPanel";
+            ProgramPanel.ShadowDecoration.CustomizableEdges = customizableEdges27;
+            ProgramPanel.Size = new Size(430, 416);
+            ProgramPanel.TabIndex = 1;
+            // 
+            // Programsdgv
+            // 
+            Programsdgv.AllowUserToAddRows = false;
+            dataGridViewCellStyle7.BackColor = Color.White;
+            Programsdgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle8.ForeColor = Color.FromArgb(27, 46, 27);
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.True;
+            Programsdgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            Programsdgv.ColumnHeadersHeight = 46;
+            Programsdgv.Columns.AddRange(new DataGridViewColumn[] { colprogcode, colprogname, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn5, dataGridViewLinkColumn1 });
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(240, 247, 238);
+            dataGridViewCellStyle9.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            Programsdgv.DefaultCellStyle = dataGridViewCellStyle9;
+            Programsdgv.GridColor = Color.FromArgb(230, 230, 230);
+            Programsdgv.Location = new Point(8, 48);
+            Programsdgv.Margin = new Padding(3, 2, 3, 2);
+            Programsdgv.Name = "Programsdgv";
+            Programsdgv.ReadOnly = true;
+            Programsdgv.RowHeadersVisible = false;
+            Programsdgv.RowHeadersWidth = 51;
+            Programsdgv.RowTemplate.Height = 56;
+            Programsdgv.Size = new Size(416, 346);
+            Programsdgv.TabIndex = 10;
+            Programsdgv.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
+            Programsdgv.ThemeStyle.GridColor = Color.FromArgb(230, 230, 230);
+            Programsdgv.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(232, 240, 228);
+            Programsdgv.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Programsdgv.ThemeStyle.HeaderStyle.ForeColor = Color.FromArgb(27, 46, 27);
+            Programsdgv.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            Programsdgv.ThemeStyle.HeaderStyle.Height = 46;
+            Programsdgv.ThemeStyle.ReadOnly = true;
+            Programsdgv.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
+            Programsdgv.ThemeStyle.RowsStyle.Height = 56;
+            Programsdgv.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(240, 247, 238);
+            Programsdgv.ThemeStyle.RowsStyle.SelectionForeColor = Color.Black;
+            Programsdgv.CellContentClick += Programsdgv_CellContentClick;
+            // 
+            // colprogcode
+            // 
+            colprogcode.HeaderText = "Code";
+            colprogcode.MinimumWidth = 6;
+            colprogcode.Name = "colprogcode";
+            colprogcode.ReadOnly = true;
+            // 
+            // colprogname
+            // 
+            colprogname.HeaderText = "Name";
+            colprogname.MinimumWidth = 6;
+            colprogname.Name = "colprogname";
+            colprogname.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Program";
+            dataGridViewTextBoxColumn3.MinimumWidth = 6;
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            dataGridViewTextBoxColumn5.HeaderText = "Status";
+            dataGridViewTextBoxColumn5.MinimumWidth = 6;
+            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            dataGridViewTextBoxColumn5.ReadOnly = true;
+            // 
+            // dataGridViewLinkColumn1
+            // 
+            dataGridViewLinkColumn1.HeaderText = "Actions";
+            dataGridViewLinkColumn1.MinimumWidth = 6;
+            dataGridViewLinkColumn1.Name = "dataGridViewLinkColumn1";
+            dataGridViewLinkColumn1.ReadOnly = true;
+            dataGridViewLinkColumn1.Text = "View";
+            dataGridViewLinkColumn1.UseColumnTextForLinkValue = true;
+            // 
+            // ProgramsAddButton
+            // 
+            ProgramsAddButton.BackColor = Color.Transparent;
+            ProgramsAddButton.BorderRadius = 10;
+            ProgramsAddButton.CustomizableEdges = customizableEdges24;
+            ProgramsAddButton.DisabledState.BorderColor = Color.DarkGray;
+            ProgramsAddButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            ProgramsAddButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            ProgramsAddButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            ProgramsAddButton.FillColor = Color.FromArgb(27, 46, 27);
+            ProgramsAddButton.Font = new Font("Segoe UI", 9F);
+            ProgramsAddButton.ForeColor = Color.White;
+            ProgramsAddButton.HoverState.FillColor = Color.Gold;
+            ProgramsAddButton.HoverState.ForeColor = Color.FromArgb(27, 46, 27);
+            ProgramsAddButton.Location = new Point(296, 11);
+            ProgramsAddButton.Margin = new Padding(3, 2, 3, 2);
+            ProgramsAddButton.Name = "ProgramsAddButton";
+            ProgramsAddButton.ShadowDecoration.CustomizableEdges = customizableEdges25;
+            ProgramsAddButton.Size = new Size(110, 26);
+            ProgramsAddButton.TabIndex = 1;
+            ProgramsAddButton.Text = "Add Program";
+            ProgramsAddButton.Click += ProgramsAddButton_Click_1;
+            // 
+            // programslabel
+            // 
+            programslabel.BackColor = Color.Transparent;
+            programslabel.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            programslabel.Location = new Point(22, 11);
+            programslabel.Margin = new Padding(3, 2, 3, 2);
+            programslabel.Name = "programslabel";
+            programslabel.Size = new Size(62, 21);
+            programslabel.TabIndex = 0;
+            programslabel.Text = "Programs";
+            // 
             // ProgramSubjectlabel
             // 
             ProgramSubjectlabel.BackColor = Color.Transparent;
@@ -1012,6 +1203,205 @@
             ProgramSubjectlabel.TabIndex = 0;
             ProgramSubjectlabel.Text = "Programs & Subjects";
             // 
+            // guna2Panel7
+            // 
+            guna2Panel7.BackColor = Color.Transparent;
+            guna2Panel7.BorderColor = Color.Gray;
+            guna2Panel7.BorderRadius = 15;
+            guna2Panel7.BorderThickness = 1;
+            guna2Panel7.Controls.Add(cancelAddProgramButton);
+            guna2Panel7.Controls.Add(guna2Button1);
+            guna2Panel7.Controls.Add(guna2ComboBox1);
+            guna2Panel7.Controls.Add(guna2TextBox1);
+            guna2Panel7.Controls.Add(guna2TextBox2);
+            guna2Panel7.Controls.Add(guna2HtmlLabel10);
+            guna2Panel7.Controls.Add(guna2HtmlLabel16);
+            guna2Panel7.Controls.Add(guna2HtmlLabel17);
+            guna2Panel7.Controls.Add(guna2PictureBox4);
+            guna2Panel7.Controls.Add(guna2HtmlLabel18);
+            guna2Panel7.CustomizableEdges = customizableEdges40;
+            guna2Panel7.Location = new Point(241, 147);
+            guna2Panel7.Margin = new Padding(3, 2, 3, 2);
+            guna2Panel7.Name = "guna2Panel7";
+            guna2Panel7.ShadowDecoration.CustomizableEdges = customizableEdges41;
+            guna2Panel7.Size = new Size(476, 256);
+            guna2Panel7.TabIndex = 36;
+            // 
+            // cancelAddProgramButton
+            // 
+            cancelAddProgramButton.BackColor = Color.Transparent;
+            cancelAddProgramButton.BorderColor = Color.Gray;
+            cancelAddProgramButton.BorderRadius = 10;
+            cancelAddProgramButton.BorderThickness = 1;
+            cancelAddProgramButton.CustomizableEdges = customizableEdges28;
+            cancelAddProgramButton.DisabledState.BorderColor = Color.DarkGray;
+            cancelAddProgramButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            cancelAddProgramButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            cancelAddProgramButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            cancelAddProgramButton.FillColor = Color.FromArgb(27, 46, 27);
+            cancelAddProgramButton.Font = new Font("Segoe UI", 10F);
+            cancelAddProgramButton.ForeColor = Color.White;
+            cancelAddProgramButton.HoverState.FillColor = Color.Gold;
+            cancelAddProgramButton.HoverState.ForeColor = Color.FromArgb(27, 46, 27);
+            cancelAddProgramButton.Location = new Point(251, 199);
+            cancelAddProgramButton.Margin = new Padding(3, 2, 3, 2);
+            cancelAddProgramButton.Name = "cancelAddProgramButton";
+            cancelAddProgramButton.ShadowDecoration.CustomizableEdges = customizableEdges29;
+            cancelAddProgramButton.Size = new Size(138, 33);
+            cancelAddProgramButton.TabIndex = 10;
+            cancelAddProgramButton.Text = "Cancel";
+            cancelAddProgramButton.Click += cancelAddProgramButton_Click;
+            // 
+            // guna2Button1
+            // 
+            guna2Button1.BackColor = Color.Transparent;
+            guna2Button1.BorderColor = Color.Gray;
+            guna2Button1.BorderRadius = 10;
+            guna2Button1.BorderThickness = 1;
+            guna2Button1.CustomizableEdges = customizableEdges30;
+            guna2Button1.DisabledState.BorderColor = Color.DarkGray;
+            guna2Button1.DisabledState.CustomBorderColor = Color.DarkGray;
+            guna2Button1.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            guna2Button1.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            guna2Button1.FillColor = Color.FromArgb(27, 46, 27);
+            guna2Button1.Font = new Font("Segoe UI", 10F);
+            guna2Button1.ForeColor = Color.White;
+            guna2Button1.HoverState.FillColor = Color.Gold;
+            guna2Button1.HoverState.ForeColor = Color.FromArgb(27, 46, 27);
+            guna2Button1.Location = new Point(88, 199);
+            guna2Button1.Margin = new Padding(3, 2, 3, 2);
+            guna2Button1.Name = "guna2Button1";
+            guna2Button1.ShadowDecoration.CustomizableEdges = customizableEdges31;
+            guna2Button1.Size = new Size(138, 33);
+            guna2Button1.TabIndex = 9;
+            guna2Button1.Text = "Add Program";
+            // 
+            // guna2ComboBox1
+            // 
+            guna2ComboBox1.BackColor = Color.Transparent;
+            guna2ComboBox1.BorderColor = Color.Gray;
+            guna2ComboBox1.BorderRadius = 12;
+            guna2ComboBox1.CustomizableEdges = customizableEdges32;
+            guna2ComboBox1.DrawMode = DrawMode.OwnerDrawFixed;
+            guna2ComboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+            guna2ComboBox1.FocusedColor = Color.FromArgb(94, 148, 255);
+            guna2ComboBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2ComboBox1.Font = new Font("Segoe UI", 10F);
+            guna2ComboBox1.ForeColor = Color.FromArgb(68, 88, 112);
+            guna2ComboBox1.ItemHeight = 30;
+            guna2ComboBox1.Items.AddRange(new object[] { "Active", "InActive" });
+            guna2ComboBox1.Location = new Point(173, 146);
+            guna2ComboBox1.Margin = new Padding(3, 2, 3, 2);
+            guna2ComboBox1.Name = "guna2ComboBox1";
+            guna2ComboBox1.ShadowDecoration.CustomizableEdges = customizableEdges33;
+            guna2ComboBox1.Size = new Size(252, 36);
+            guna2ComboBox1.TabIndex = 8;
+            // 
+            // guna2TextBox1
+            // 
+            guna2TextBox1.BorderColor = Color.Gray;
+            guna2TextBox1.BorderRadius = 12;
+            guna2TextBox1.CustomizableEdges = customizableEdges34;
+            guna2TextBox1.DefaultText = "";
+            guna2TextBox1.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
+            guna2TextBox1.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
+            guna2TextBox1.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
+            guna2TextBox1.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
+            guna2TextBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2TextBox1.Font = new Font("Segoe UI", 9F);
+            guna2TextBox1.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2TextBox1.Location = new Point(173, 104);
+            guna2TextBox1.Name = "guna2TextBox1";
+            guna2TextBox1.PlaceholderText = "Bachelor of Science in Information Technology";
+            guna2TextBox1.SelectedText = "";
+            guna2TextBox1.ShadowDecoration.CustomizableEdges = customizableEdges35;
+            guna2TextBox1.Size = new Size(252, 30);
+            guna2TextBox1.TabIndex = 7;
+            // 
+            // guna2TextBox2
+            // 
+            guna2TextBox2.BorderColor = Color.Gray;
+            guna2TextBox2.BorderRadius = 12;
+            guna2TextBox2.CustomizableEdges = customizableEdges36;
+            guna2TextBox2.DefaultText = "";
+            guna2TextBox2.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
+            guna2TextBox2.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
+            guna2TextBox2.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
+            guna2TextBox2.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
+            guna2TextBox2.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2TextBox2.Font = new Font("Segoe UI", 9F);
+            guna2TextBox2.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2TextBox2.Location = new Point(173, 62);
+            guna2TextBox2.Name = "guna2TextBox2";
+            guna2TextBox2.PlaceholderText = "BSIT";
+            guna2TextBox2.SelectedText = "";
+            guna2TextBox2.ShadowDecoration.CustomizableEdges = customizableEdges37;
+            guna2TextBox2.Size = new Size(252, 30);
+            guna2TextBox2.TabIndex = 6;
+            // 
+            // guna2HtmlLabel10
+            // 
+            guna2HtmlLabel10.BackColor = Color.Transparent;
+            guna2HtmlLabel10.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel10.ForeColor = Color.FromArgb(27, 57, 27);
+            guna2HtmlLabel10.Location = new Point(36, 152);
+            guna2HtmlLabel10.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel10.Name = "guna2HtmlLabel10";
+            guna2HtmlLabel10.Size = new Size(45, 21);
+            guna2HtmlLabel10.TabIndex = 5;
+            guna2HtmlLabel10.Text = "Status:";
+            // 
+            // guna2HtmlLabel16
+            // 
+            guna2HtmlLabel16.BackColor = Color.Transparent;
+            guna2HtmlLabel16.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel16.ForeColor = Color.FromArgb(27, 57, 27);
+            guna2HtmlLabel16.Location = new Point(34, 110);
+            guna2HtmlLabel16.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel16.Name = "guna2HtmlLabel16";
+            guna2HtmlLabel16.Size = new Size(106, 21);
+            guna2HtmlLabel16.TabIndex = 4;
+            guna2HtmlLabel16.Text = "Programs Name:";
+            // 
+            // guna2HtmlLabel17
+            // 
+            guna2HtmlLabel17.BackColor = Color.Transparent;
+            guna2HtmlLabel17.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel17.ForeColor = Color.FromArgb(27, 57, 27);
+            guna2HtmlLabel17.Location = new Point(36, 70);
+            guna2HtmlLabel17.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel17.Name = "guna2HtmlLabel17";
+            guna2HtmlLabel17.Size = new Size(101, 21);
+            guna2HtmlLabel17.TabIndex = 3;
+            guna2HtmlLabel17.Text = "Programs Code:";
+            // 
+            // guna2PictureBox4
+            // 
+            guna2PictureBox4.BackgroundImage = (Image)resources.GetObject("guna2PictureBox4.BackgroundImage");
+            guna2PictureBox4.BackgroundImageLayout = ImageLayout.Stretch;
+            guna2PictureBox4.CustomizableEdges = customizableEdges38;
+            guna2PictureBox4.FillColor = Color.Transparent;
+            guna2PictureBox4.ImageRotate = 0F;
+            guna2PictureBox4.Location = new Point(34, 11);
+            guna2PictureBox4.Margin = new Padding(3, 2, 3, 2);
+            guna2PictureBox4.Name = "guna2PictureBox4";
+            guna2PictureBox4.ShadowDecoration.CustomizableEdges = customizableEdges39;
+            guna2PictureBox4.Size = new Size(51, 38);
+            guna2PictureBox4.TabIndex = 2;
+            guna2PictureBox4.TabStop = false;
+            // 
+            // guna2HtmlLabel18
+            // 
+            guna2HtmlLabel18.BackColor = Color.Transparent;
+            guna2HtmlLabel18.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            guna2HtmlLabel18.ForeColor = Color.FromArgb(27, 57, 27);
+            guna2HtmlLabel18.Location = new Point(100, 22);
+            guna2HtmlLabel18.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel18.Name = "guna2HtmlLabel18";
+            guna2HtmlLabel18.Size = new Size(104, 23);
+            guna2HtmlLabel18.TabIndex = 1;
+            guna2HtmlLabel18.Text = "Add Program";
+            // 
             // AddStudentDetailspanel
             // 
             AddStudentDetailspanel.Controls.Add(StudentProfileDetailspanel);
@@ -1019,12 +1409,12 @@
             AddStudentDetailspanel.Controls.Add(SaveButton);
             AddStudentDetailspanel.Controls.Add(guna2Panel1);
             AddStudentDetailspanel.Controls.Add(StudentProfilelabelHeader);
-            AddStudentDetailspanel.CustomizableEdges = customizableEdges60;
+            AddStudentDetailspanel.CustomizableEdges = customizableEdges79;
             AddStudentDetailspanel.Dock = DockStyle.Fill;
             AddStudentDetailspanel.Location = new Point(0, 0);
             AddStudentDetailspanel.Margin = new Padding(3, 2, 3, 2);
             AddStudentDetailspanel.Name = "AddStudentDetailspanel";
-            AddStudentDetailspanel.ShadowDecoration.CustomizableEdges = customizableEdges61;
+            AddStudentDetailspanel.ShadowDecoration.CustomizableEdges = customizableEdges80;
             AddStudentDetailspanel.Size = new Size(958, 549);
             AddStudentDetailspanel.TabIndex = 11;
             AddStudentDetailspanel.Paint += AddStudentDetailspanel_Paint;
@@ -1058,12 +1448,12 @@
             StudentProfileDetailspanel.Controls.Add(Firstnamelabel);
             StudentProfileDetailspanel.Controls.Add(Lastnamelabel);
             StudentProfileDetailspanel.Controls.Add(StudentIdlbl);
-            StudentProfileDetailspanel.CustomizableEdges = customizableEdges51;
+            StudentProfileDetailspanel.CustomizableEdges = customizableEdges70;
             StudentProfileDetailspanel.FillColor = Color.White;
             StudentProfileDetailspanel.Location = new Point(51, 88);
             StudentProfileDetailspanel.Margin = new Padding(3, 2, 3, 2);
             StudentProfileDetailspanel.Name = "StudentProfileDetailspanel";
-            StudentProfileDetailspanel.ShadowDecoration.CustomizableEdges = customizableEdges52;
+            StudentProfileDetailspanel.ShadowDecoration.CustomizableEdges = customizableEdges71;
             StudentProfileDetailspanel.Size = new Size(831, 380);
             StudentProfileDetailspanel.TabIndex = 3;
             // 
@@ -1071,7 +1461,7 @@
             // 
             YearCB.BackColor = Color.Transparent;
             YearCB.BorderRadius = 10;
-            YearCB.CustomizableEdges = customizableEdges25;
+            YearCB.CustomizableEdges = customizableEdges44;
             YearCB.DrawMode = DrawMode.OwnerDrawFixed;
             YearCB.DropDownStyle = ComboBoxStyle.DropDownList;
             YearCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1083,7 +1473,7 @@
             YearCB.Location = new Point(582, 325);
             YearCB.Margin = new Padding(3, 2, 3, 2);
             YearCB.Name = "YearCB";
-            YearCB.ShadowDecoration.CustomizableEdges = customizableEdges26;
+            YearCB.ShadowDecoration.CustomizableEdges = customizableEdges45;
             YearCB.Size = new Size(193, 36);
             YearCB.TabIndex = 27;
             YearCB.SelectedIndexChanged += YearCB_SelectedIndexChanged;
@@ -1092,7 +1482,7 @@
             // 
             ProgramTB.BackColor = Color.Transparent;
             ProgramTB.BorderRadius = 10;
-            ProgramTB.CustomizableEdges = customizableEdges27;
+            ProgramTB.CustomizableEdges = customizableEdges46;
             ProgramTB.DrawMode = DrawMode.OwnerDrawFixed;
             ProgramTB.DropDownStyle = ComboBoxStyle.DropDownList;
             ProgramTB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1104,7 +1494,7 @@
             ProgramTB.Location = new Point(32, 325);
             ProgramTB.Margin = new Padding(3, 2, 3, 2);
             ProgramTB.Name = "ProgramTB";
-            ProgramTB.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            ProgramTB.ShadowDecoration.CustomizableEdges = customizableEdges47;
             ProgramTB.Size = new Size(476, 36);
             ProgramTB.TabIndex = 26;
             ProgramTB.SelectedIndexChanged += ProgramTB_SelectedIndexChanged;
@@ -1138,7 +1528,7 @@
             GuardiannameTB.BackColor = Color.Transparent;
             GuardiannameTB.BorderColor = Color.Silver;
             GuardiannameTB.BorderRadius = 12;
-            GuardiannameTB.CustomizableEdges = customizableEdges29;
+            GuardiannameTB.CustomizableEdges = customizableEdges48;
             GuardiannameTB.DefaultText = "";
             GuardiannameTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             GuardiannameTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1151,7 +1541,7 @@
             GuardiannameTB.Name = "GuardiannameTB";
             GuardiannameTB.PlaceholderText = "Full Name";
             GuardiannameTB.SelectedText = "";
-            GuardiannameTB.ShadowDecoration.CustomizableEdges = customizableEdges30;
+            GuardiannameTB.ShadowDecoration.CustomizableEdges = customizableEdges49;
             GuardiannameTB.Size = new Size(272, 28);
             GuardiannameTB.TabIndex = 23;
             GuardiannameTB.TextChanged += GuardiannameTB_TextChanged;
@@ -1160,7 +1550,7 @@
             // 
             StatusCB.BackColor = Color.Transparent;
             StatusCB.BorderRadius = 10;
-            StatusCB.CustomizableEdges = customizableEdges31;
+            StatusCB.CustomizableEdges = customizableEdges50;
             StatusCB.DrawMode = DrawMode.OwnerDrawFixed;
             StatusCB.DropDownStyle = ComboBoxStyle.DropDownList;
             StatusCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1172,7 +1562,7 @@
             StatusCB.Location = new Point(582, 257);
             StatusCB.Margin = new Padding(3, 2, 3, 2);
             StatusCB.Name = "StatusCB";
-            StatusCB.ShadowDecoration.CustomizableEdges = customizableEdges32;
+            StatusCB.ShadowDecoration.CustomizableEdges = customizableEdges51;
             StatusCB.Size = new Size(193, 36);
             StatusCB.TabIndex = 22;
             StatusCB.SelectedIndexChanged += StatusCB_SelectedIndexChanged;
@@ -1182,7 +1572,7 @@
             GuardianContactTB.BackColor = Color.Transparent;
             GuardianContactTB.BorderColor = Color.Silver;
             GuardianContactTB.BorderRadius = 12;
-            GuardianContactTB.CustomizableEdges = customizableEdges33;
+            GuardianContactTB.CustomizableEdges = customizableEdges52;
             GuardianContactTB.DefaultText = "";
             GuardianContactTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             GuardianContactTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1195,7 +1585,7 @@
             GuardianContactTB.Name = "GuardianContactTB";
             GuardianContactTB.PlaceholderText = "09XX-XXX-XXXX";
             GuardianContactTB.SelectedText = "";
-            GuardianContactTB.ShadowDecoration.CustomizableEdges = customizableEdges34;
+            GuardianContactTB.ShadowDecoration.CustomizableEdges = customizableEdges53;
             GuardianContactTB.Size = new Size(192, 28);
             GuardianContactTB.TabIndex = 21;
             GuardianContactTB.TextChanged += GuardianContactTB_TextChanged;
@@ -1241,7 +1631,7 @@
             ContactTB.BackColor = Color.Transparent;
             ContactTB.BorderColor = Color.Silver;
             ContactTB.BorderRadius = 12;
-            ContactTB.CustomizableEdges = customizableEdges35;
+            ContactTB.CustomizableEdges = customizableEdges54;
             ContactTB.DefaultText = "";
             ContactTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             ContactTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1254,7 +1644,7 @@
             ContactTB.Name = "ContactTB";
             ContactTB.PlaceholderText = "09XX-XXX-XXXX";
             ContactTB.SelectedText = "";
-            ContactTB.ShadowDecoration.CustomizableEdges = customizableEdges36;
+            ContactTB.ShadowDecoration.CustomizableEdges = customizableEdges55;
             ContactTB.Size = new Size(192, 28);
             ContactTB.TabIndex = 17;
             ContactTB.TextChanged += ContactTB_TextChanged;
@@ -1264,7 +1654,7 @@
             AddressTB.BackColor = Color.Transparent;
             AddressTB.BorderColor = Color.Silver;
             AddressTB.BorderRadius = 12;
-            AddressTB.CustomizableEdges = customizableEdges37;
+            AddressTB.CustomizableEdges = customizableEdges56;
             AddressTB.DefaultText = "";
             AddressTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             AddressTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1277,7 +1667,7 @@
             AddressTB.Name = "AddressTB";
             AddressTB.PlaceholderText = "Barangay, Municipality, Province";
             AddressTB.SelectedText = "";
-            AddressTB.ShadowDecoration.CustomizableEdges = customizableEdges38;
+            AddressTB.ShadowDecoration.CustomizableEdges = customizableEdges57;
             AddressTB.Size = new Size(475, 28);
             AddressTB.TabIndex = 16;
             AddressTB.TextChanged += AddressTB_TextChanged;
@@ -1310,7 +1700,7 @@
             // 
             SexCB.BackColor = Color.Transparent;
             SexCB.BorderRadius = 10;
-            SexCB.CustomizableEdges = customizableEdges39;
+            SexCB.CustomizableEdges = customizableEdges58;
             SexCB.DrawMode = DrawMode.OwnerDrawFixed;
             SexCB.DropDownStyle = ComboBoxStyle.DropDownList;
             SexCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1322,7 +1712,7 @@
             SexCB.Location = new Point(582, 124);
             SexCB.Margin = new Padding(3, 2, 3, 2);
             SexCB.Name = "SexCB";
-            SexCB.ShadowDecoration.CustomizableEdges = customizableEdges40;
+            SexCB.ShadowDecoration.CustomizableEdges = customizableEdges59;
             SexCB.Size = new Size(193, 36);
             SexCB.TabIndex = 13;
             SexCB.SelectedIndexChanged += SexCB_SelectedIndexChanged;
@@ -1334,7 +1724,7 @@
             BirthdateTP.BorderColor = Color.LightGray;
             BirthdateTP.BorderRadius = 10;
             BirthdateTP.Checked = true;
-            BirthdateTP.CustomizableEdges = customizableEdges41;
+            BirthdateTP.CustomizableEdges = customizableEdges60;
             BirthdateTP.FillColor = Color.Transparent;
             BirthdateTP.Font = new Font("Segoe UI", 9F);
             BirthdateTP.ForeColor = Color.Black;
@@ -1344,7 +1734,7 @@
             BirthdateTP.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
             BirthdateTP.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
             BirthdateTP.Name = "BirthdateTP";
-            BirthdateTP.ShadowDecoration.CustomizableEdges = customizableEdges42;
+            BirthdateTP.ShadowDecoration.CustomizableEdges = customizableEdges61;
             BirthdateTP.Size = new Size(192, 28);
             BirthdateTP.TabIndex = 12;
             BirthdateTP.Value = new DateTime(2026, 11, 27, 20, 53, 54, 0);
@@ -1355,7 +1745,7 @@
             middlenametb.BackColor = Color.Transparent;
             middlenametb.BorderColor = Color.Silver;
             middlenametb.BorderRadius = 12;
-            middlenametb.CustomizableEdges = customizableEdges43;
+            middlenametb.CustomizableEdges = customizableEdges62;
             middlenametb.DefaultText = "";
             middlenametb.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             middlenametb.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1368,7 +1758,7 @@
             middlenametb.Name = "middlenametb";
             middlenametb.PlaceholderText = "Middle Name";
             middlenametb.SelectedText = "";
-            middlenametb.ShadowDecoration.CustomizableEdges = customizableEdges44;
+            middlenametb.ShadowDecoration.CustomizableEdges = customizableEdges63;
             middlenametb.Size = new Size(192, 28);
             middlenametb.TabIndex = 9;
             middlenametb.TextChanged += guna2TextBox2_TextChanged;
@@ -1414,7 +1804,7 @@
             FirstnameTB.BackColor = Color.Transparent;
             FirstnameTB.BorderColor = Color.Silver;
             FirstnameTB.BorderRadius = 12;
-            FirstnameTB.CustomizableEdges = customizableEdges45;
+            FirstnameTB.CustomizableEdges = customizableEdges64;
             FirstnameTB.DefaultText = "";
             FirstnameTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             FirstnameTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1427,7 +1817,7 @@
             FirstnameTB.Name = "FirstnameTB";
             FirstnameTB.PlaceholderText = "First Name";
             FirstnameTB.SelectedText = "";
-            FirstnameTB.ShadowDecoration.CustomizableEdges = customizableEdges46;
+            FirstnameTB.ShadowDecoration.CustomizableEdges = customizableEdges65;
             FirstnameTB.Size = new Size(192, 28);
             FirstnameTB.TabIndex = 5;
             FirstnameTB.TextChanged += FirstnameTB_TextChanged;
@@ -1437,7 +1827,7 @@
             LastnameTB.BackColor = Color.Transparent;
             LastnameTB.BorderColor = Color.Silver;
             LastnameTB.BorderRadius = 12;
-            LastnameTB.CustomizableEdges = customizableEdges47;
+            LastnameTB.CustomizableEdges = customizableEdges66;
             LastnameTB.DefaultText = "";
             LastnameTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             LastnameTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1450,7 +1840,7 @@
             LastnameTB.Name = "LastnameTB";
             LastnameTB.PlaceholderText = "Last Name";
             LastnameTB.SelectedText = "";
-            LastnameTB.ShadowDecoration.CustomizableEdges = customizableEdges48;
+            LastnameTB.ShadowDecoration.CustomizableEdges = customizableEdges67;
             LastnameTB.Size = new Size(192, 28);
             LastnameTB.TabIndex = 4;
             LastnameTB.TextChanged += LastnameTB_TextChanged;
@@ -1460,7 +1850,7 @@
             StudentIdTB.BackColor = Color.Transparent;
             StudentIdTB.BorderColor = Color.Silver;
             StudentIdTB.BorderRadius = 12;
-            StudentIdTB.CustomizableEdges = customizableEdges49;
+            StudentIdTB.CustomizableEdges = customizableEdges68;
             StudentIdTB.DefaultText = "";
             StudentIdTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             StudentIdTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1473,7 +1863,7 @@
             StudentIdTB.Name = "StudentIdTB";
             StudentIdTB.PlaceholderText = "24-0-1111";
             StudentIdTB.SelectedText = "";
-            StudentIdTB.ShadowDecoration.CustomizableEdges = customizableEdges50;
+            StudentIdTB.ShadowDecoration.CustomizableEdges = customizableEdges69;
             StudentIdTB.Size = new Size(249, 28);
             StudentIdTB.TabIndex = 3;
             StudentIdTB.TextChanged += StudentIdTB_TextChanged;
@@ -1519,7 +1909,7 @@
             CancelButton.BackColor = Color.Transparent;
             CancelButton.BorderColor = Color.BlanchedAlmond;
             CancelButton.BorderRadius = 15;
-            CancelButton.CustomizableEdges = customizableEdges53;
+            CancelButton.CustomizableEdges = customizableEdges72;
             CancelButton.DisabledState.BorderColor = Color.DarkGray;
             CancelButton.DisabledState.CustomBorderColor = Color.DarkGray;
             CancelButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -1532,7 +1922,7 @@
             CancelButton.Location = new Point(217, 480);
             CancelButton.Margin = new Padding(3, 2, 3, 2);
             CancelButton.Name = "CancelButton";
-            CancelButton.ShadowDecoration.CustomizableEdges = customizableEdges54;
+            CancelButton.ShadowDecoration.CustomizableEdges = customizableEdges73;
             CancelButton.Size = new Size(120, 35);
             CancelButton.TabIndex = 29;
             CancelButton.Text = "Cancel";
@@ -1543,7 +1933,7 @@
             SaveButton.BackColor = Color.Transparent;
             SaveButton.BorderColor = Color.BlanchedAlmond;
             SaveButton.BorderRadius = 15;
-            SaveButton.CustomizableEdges = customizableEdges55;
+            SaveButton.CustomizableEdges = customizableEdges74;
             SaveButton.DisabledState.BorderColor = Color.DarkGray;
             SaveButton.DisabledState.CustomBorderColor = Color.DarkGray;
             SaveButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -1556,7 +1946,7 @@
             SaveButton.Location = new Point(73, 480);
             SaveButton.Margin = new Padding(3, 2, 3, 2);
             SaveButton.Name = "SaveButton";
-            SaveButton.ShadowDecoration.CustomizableEdges = customizableEdges56;
+            SaveButton.ShadowDecoration.CustomizableEdges = customizableEdges75;
             SaveButton.Size = new Size(120, 35);
             SaveButton.TabIndex = 28;
             SaveButton.Text = "Save Record";
@@ -1568,12 +1958,12 @@
             guna2Panel1.BorderRadius = 24;
             guna2Panel1.Controls.Add(guna2HtmlLabel13);
             guna2Panel1.Controls.Add(guna2CircleButton3);
-            guna2Panel1.CustomizableEdges = customizableEdges58;
+            guna2Panel1.CustomizableEdges = customizableEdges77;
             guna2Panel1.FillColor = Color.White;
             guna2Panel1.Location = new Point(762, 22);
             guna2Panel1.Margin = new Padding(3, 2, 3, 2);
             guna2Panel1.Name = "guna2Panel1";
-            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges59;
+            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges78;
             guna2Panel1.Size = new Size(117, 36);
             guna2Panel1.TabIndex = 28;
             guna2Panel1.Paint += guna2Panel1_Paint;
@@ -1601,7 +1991,7 @@
             guna2CircleButton3.Location = new Point(8, 4);
             guna2CircleButton3.Margin = new Padding(3, 2, 3, 2);
             guna2CircleButton3.Name = "guna2CircleButton3";
-            guna2CircleButton3.ShadowDecoration.CustomizableEdges = customizableEdges57;
+            guna2CircleButton3.ShadowDecoration.CustomizableEdges = customizableEdges76;
             guna2CircleButton3.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             guna2CircleButton3.Size = new Size(32, 27);
             guna2CircleButton3.TabIndex = 3;
@@ -1624,13 +2014,13 @@
             Enrollmentpanel.Controls.Add(EnrollmentAvailablesubjectsPanel);
             Enrollmentpanel.Controls.Add(studenttermpanel);
             Enrollmentpanel.Controls.Add(Enrollmentlabel);
-            Enrollmentpanel.CustomizableEdges = customizableEdges78;
+            Enrollmentpanel.CustomizableEdges = customizableEdges97;
             Enrollmentpanel.Dock = DockStyle.Fill;
             Enrollmentpanel.FillColor = Color.FromArgb(243, 240, 232);
             Enrollmentpanel.Location = new Point(0, 0);
             Enrollmentpanel.Margin = new Padding(3, 2, 3, 2);
             Enrollmentpanel.Name = "Enrollmentpanel";
-            Enrollmentpanel.ShadowDecoration.CustomizableEdges = customizableEdges79;
+            Enrollmentpanel.ShadowDecoration.CustomizableEdges = customizableEdges98;
             Enrollmentpanel.Size = new Size(958, 549);
             Enrollmentpanel.TabIndex = 32;
             // 
@@ -1642,12 +2032,12 @@
             EnrollmentAvailablesubjectsPanel.Controls.Add(AvailSubConfirmEnrollment);
             EnrollmentAvailablesubjectsPanel.Controls.Add(AvailableSubjectsDGV);
             EnrollmentAvailablesubjectsPanel.Controls.Add(EnrollmentAvailablesubjectlabel);
-            EnrollmentAvailablesubjectsPanel.CustomizableEdges = customizableEdges64;
+            EnrollmentAvailablesubjectsPanel.CustomizableEdges = customizableEdges83;
             EnrollmentAvailablesubjectsPanel.FillColor = Color.White;
             EnrollmentAvailablesubjectsPanel.Location = new Point(360, 111);
             EnrollmentAvailablesubjectsPanel.Margin = new Padding(3, 2, 3, 2);
             EnrollmentAvailablesubjectsPanel.Name = "EnrollmentAvailablesubjectsPanel";
-            EnrollmentAvailablesubjectsPanel.ShadowDecoration.CustomizableEdges = customizableEdges65;
+            EnrollmentAvailablesubjectsPanel.ShadowDecoration.CustomizableEdges = customizableEdges84;
             EnrollmentAvailablesubjectsPanel.Size = new Size(567, 376);
             EnrollmentAvailablesubjectsPanel.TabIndex = 16;
             // 
@@ -1667,7 +2057,7 @@
             // 
             AvailSubConfirmEnrollment.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             AvailSubConfirmEnrollment.BorderRadius = 10;
-            AvailSubConfirmEnrollment.CustomizableEdges = customizableEdges62;
+            AvailSubConfirmEnrollment.CustomizableEdges = customizableEdges81;
             AvailSubConfirmEnrollment.DisabledState.BorderColor = Color.DarkGray;
             AvailSubConfirmEnrollment.DisabledState.CustomBorderColor = Color.DarkGray;
             AvailSubConfirmEnrollment.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -1680,7 +2070,7 @@
             AvailSubConfirmEnrollment.Location = new Point(20, 325);
             AvailSubConfirmEnrollment.Margin = new Padding(3, 2, 3, 2);
             AvailSubConfirmEnrollment.Name = "AvailSubConfirmEnrollment";
-            AvailSubConfirmEnrollment.ShadowDecoration.CustomizableEdges = customizableEdges63;
+            AvailSubConfirmEnrollment.ShadowDecoration.CustomizableEdges = customizableEdges82;
             AvailSubConfirmEnrollment.Size = new Size(149, 32);
             AvailSubConfirmEnrollment.TabIndex = 12;
             AvailSubConfirmEnrollment.Text = "Confirm Enrollment";
@@ -1691,26 +2081,26 @@
             // AvailableSubjectsDGV
             // 
             AvailableSubjectsDGV.AllowUserToAddRows = false;
-            dataGridViewCellStyle7.BackColor = Color.White;
-            AvailableSubjectsDGV.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle8.ForeColor = Color.FromArgb(27, 46, 27);
-            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.True;
-            AvailableSubjectsDGV.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle10.BackColor = Color.White;
+            AvailableSubjectsDGV.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle11.ForeColor = Color.FromArgb(27, 46, 27);
+            dataGridViewCellStyle11.SelectionBackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.True;
+            AvailableSubjectsDGV.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
             AvailableSubjectsDGV.ColumnHeadersHeight = 46;
             AvailableSubjectsDGV.Columns.AddRange(new DataGridViewColumn[] { EnrollmentcolAdd, Enrollmentcolcode, EnrollmentcolTitle, EnrollmentcolUnit });
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle9.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(240, 247, 238);
-            dataGridViewCellStyle9.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
-            AvailableSubjectsDGV.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = Color.White;
+            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle12.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(240, 247, 238);
+            dataGridViewCellStyle12.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
+            AvailableSubjectsDGV.DefaultCellStyle = dataGridViewCellStyle12;
             AvailableSubjectsDGV.GridColor = Color.FromArgb(230, 230, 230);
             AvailableSubjectsDGV.Location = new Point(14, 47);
             AvailableSubjectsDGV.Margin = new Padding(3, 2, 3, 2);
@@ -1790,12 +2180,12 @@
             studenttermpanel.Controls.Add(txtEnrollSearch);
             studenttermpanel.Controls.Add(Studenttermstudentlabel);
             studenttermpanel.Controls.Add(guna2HtmlLabel14);
-            studenttermpanel.CustomizableEdges = customizableEdges76;
+            studenttermpanel.CustomizableEdges = customizableEdges95;
             studenttermpanel.FillColor = Color.White;
             studenttermpanel.Location = new Point(28, 111);
             studenttermpanel.Margin = new Padding(3, 2, 3, 2);
             studenttermpanel.Name = "studenttermpanel";
-            studenttermpanel.ShadowDecoration.CustomizableEdges = customizableEdges77;
+            studenttermpanel.ShadowDecoration.CustomizableEdges = customizableEdges96;
             studenttermpanel.Size = new Size(298, 376);
             studenttermpanel.TabIndex = 1;
             // 
@@ -1803,7 +2193,7 @@
             // 
             StudenttermYearlabelCB.BackColor = Color.Transparent;
             StudenttermYearlabelCB.BorderRadius = 12;
-            StudenttermYearlabelCB.CustomizableEdges = customizableEdges66;
+            StudenttermYearlabelCB.CustomizableEdges = customizableEdges85;
             StudenttermYearlabelCB.DrawMode = DrawMode.OwnerDrawFixed;
             StudenttermYearlabelCB.DropDownStyle = ComboBoxStyle.DropDownList;
             StudenttermYearlabelCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1815,7 +2205,7 @@
             StudenttermYearlabelCB.Location = new Point(20, 310);
             StudenttermYearlabelCB.Margin = new Padding(3, 2, 3, 2);
             StudenttermYearlabelCB.Name = "StudenttermYearlabelCB";
-            StudenttermYearlabelCB.ShadowDecoration.CustomizableEdges = customizableEdges67;
+            StudenttermYearlabelCB.ShadowDecoration.CustomizableEdges = customizableEdges86;
             StudenttermYearlabelCB.Size = new Size(247, 36);
             StudenttermYearlabelCB.TabIndex = 15;
             StudenttermYearlabelCB.SelectedIndexChanged += StudenttermYearlabelCB_SelectedIndexChanged;
@@ -1835,7 +2225,7 @@
             // 
             StudenttermProgramCB.BackColor = Color.Transparent;
             StudenttermProgramCB.BorderRadius = 12;
-            StudenttermProgramCB.CustomizableEdges = customizableEdges68;
+            StudenttermProgramCB.CustomizableEdges = customizableEdges87;
             StudenttermProgramCB.DrawMode = DrawMode.OwnerDrawFixed;
             StudenttermProgramCB.DropDownStyle = ComboBoxStyle.DropDownList;
             StudenttermProgramCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1847,7 +2237,7 @@
             StudenttermProgramCB.Location = new Point(23, 249);
             StudenttermProgramCB.Margin = new Padding(3, 2, 3, 2);
             StudenttermProgramCB.Name = "StudenttermProgramCB";
-            StudenttermProgramCB.ShadowDecoration.CustomizableEdges = customizableEdges69;
+            StudenttermProgramCB.ShadowDecoration.CustomizableEdges = customizableEdges88;
             StudenttermProgramCB.Size = new Size(247, 36);
             StudenttermProgramCB.TabIndex = 13;
             StudenttermProgramCB.SelectedIndexChanged += StudenttermProgramCB_SelectedIndexChanged;
@@ -1867,7 +2257,7 @@
             // 
             StudenttermSemesterCB.BackColor = Color.Transparent;
             StudenttermSemesterCB.BorderRadius = 12;
-            StudenttermSemesterCB.CustomizableEdges = customizableEdges70;
+            StudenttermSemesterCB.CustomizableEdges = customizableEdges89;
             StudenttermSemesterCB.DrawMode = DrawMode.OwnerDrawFixed;
             StudenttermSemesterCB.DropDownStyle = ComboBoxStyle.DropDownList;
             StudenttermSemesterCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1879,7 +2269,7 @@
             StudenttermSemesterCB.Location = new Point(20, 189);
             StudenttermSemesterCB.Margin = new Padding(3, 2, 3, 2);
             StudenttermSemesterCB.Name = "StudenttermSemesterCB";
-            StudenttermSemesterCB.ShadowDecoration.CustomizableEdges = customizableEdges71;
+            StudenttermSemesterCB.ShadowDecoration.CustomizableEdges = customizableEdges90;
             StudenttermSemesterCB.Size = new Size(247, 36);
             StudenttermSemesterCB.TabIndex = 10;
             StudenttermSemesterCB.SelectedIndexChanged += StudenttermSemesterCB_SelectedIndexChanged;
@@ -1899,7 +2289,7 @@
             // 
             enrollmentacadyearCB.BackColor = Color.Transparent;
             enrollmentacadyearCB.BorderRadius = 12;
-            enrollmentacadyearCB.CustomizableEdges = customizableEdges72;
+            enrollmentacadyearCB.CustomizableEdges = customizableEdges91;
             enrollmentacadyearCB.DrawMode = DrawMode.OwnerDrawFixed;
             enrollmentacadyearCB.DropDownStyle = ComboBoxStyle.DropDownList;
             enrollmentacadyearCB.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -1910,7 +2300,7 @@
             enrollmentacadyearCB.Location = new Point(19, 131);
             enrollmentacadyearCB.Margin = new Padding(3, 2, 3, 2);
             enrollmentacadyearCB.Name = "enrollmentacadyearCB";
-            enrollmentacadyearCB.ShadowDecoration.CustomizableEdges = customizableEdges73;
+            enrollmentacadyearCB.ShadowDecoration.CustomizableEdges = customizableEdges92;
             enrollmentacadyearCB.Size = new Size(247, 36);
             enrollmentacadyearCB.TabIndex = 8;
             enrollmentacadyearCB.SelectedIndexChanged += guna2ComboBox1_SelectedIndexChanged;
@@ -1930,7 +2320,7 @@
             // 
             txtEnrollSearch.BorderColor = Color.FromArgb(122, 154, 122);
             txtEnrollSearch.BorderRadius = 12;
-            txtEnrollSearch.CustomizableEdges = customizableEdges74;
+            txtEnrollSearch.CustomizableEdges = customizableEdges93;
             txtEnrollSearch.DefaultText = "";
             txtEnrollSearch.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtEnrollSearch.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1943,7 +2333,7 @@
             txtEnrollSearch.Name = "txtEnrollSearch";
             txtEnrollSearch.PlaceholderText = "Search Student name or ID";
             txtEnrollSearch.SelectedText = "";
-            txtEnrollSearch.ShadowDecoration.CustomizableEdges = customizableEdges75;
+            txtEnrollSearch.ShadowDecoration.CustomizableEdges = customizableEdges94;
             txtEnrollSearch.Size = new Size(247, 33);
             txtEnrollSearch.TabIndex = 6;
             txtEnrollSearch.TextChanged += txtEnrollSearch_TextChanged;
@@ -1991,13 +2381,13 @@
             AcademicRecordspanel.Controls.Add(AcadRecPrintButton);
             AcademicRecordspanel.Controls.Add(AcadRecSearchTB);
             AcademicRecordspanel.Controls.Add(Academicrecordlabel);
-            AcademicRecordspanel.CustomizableEdges = customizableEdges90;
+            AcademicRecordspanel.CustomizableEdges = customizableEdges109;
             AcademicRecordspanel.Dock = DockStyle.Fill;
             AcademicRecordspanel.FillColor = Color.FromArgb(243, 240, 232);
             AcademicRecordspanel.Location = new Point(0, 0);
             AcademicRecordspanel.Margin = new Padding(3, 2, 3, 2);
             AcademicRecordspanel.Name = "AcademicRecordspanel";
-            AcademicRecordspanel.ShadowDecoration.CustomizableEdges = customizableEdges91;
+            AcademicRecordspanel.ShadowDecoration.CustomizableEdges = customizableEdges110;
             AcademicRecordspanel.Size = new Size(958, 549);
             AcademicRecordspanel.TabIndex = 33;
             // 
@@ -2008,12 +2398,12 @@
             Acaddgvpanel.BorderThickness = 1;
             Acaddgvpanel.Controls.Add(gwaresultlabe);
             Acaddgvpanel.Controls.Add(acadrecdgv);
-            Acaddgvpanel.CustomizableEdges = customizableEdges80;
+            Acaddgvpanel.CustomizableEdges = customizableEdges99;
             Acaddgvpanel.FillColor = Color.White;
             Acaddgvpanel.Location = new Point(51, 223);
             Acaddgvpanel.Margin = new Padding(3, 2, 3, 2);
             Acaddgvpanel.Name = "Acaddgvpanel";
-            Acaddgvpanel.ShadowDecoration.CustomizableEdges = customizableEdges81;
+            Acaddgvpanel.ShadowDecoration.CustomizableEdges = customizableEdges100;
             Acaddgvpanel.Size = new Size(862, 305);
             Acaddgvpanel.TabIndex = 14;
             // 
@@ -2033,26 +2423,26 @@
             // acadrecdgv
             // 
             acadrecdgv.AllowUserToAddRows = false;
-            dataGridViewCellStyle10.BackColor = Color.White;
-            acadrecdgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
-            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle11.ForeColor = Color.FromArgb(27, 46, 27);
-            dataGridViewCellStyle11.SelectionBackColor = Color.FromArgb(232, 240, 228);
-            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.True;
-            acadrecdgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle13.BackColor = Color.White;
+            acadrecdgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle14.ForeColor = Color.FromArgb(27, 46, 27);
+            dataGridViewCellStyle14.SelectionBackColor = Color.FromArgb(232, 240, 228);
+            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.True;
+            acadrecdgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
             acadrecdgv.ColumnHeadersHeight = 46;
             acadrecdgv.Columns.AddRange(new DataGridViewColumn[] { colacadreccode, colacadrectitle, colacadrecunits, colacadrecgrade, colacadrecremarks });
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = Color.White;
-            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle12.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(240, 247, 238);
-            dataGridViewCellStyle12.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
-            acadrecdgv.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = Color.White;
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle15.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle15.SelectionBackColor = Color.FromArgb(240, 247, 238);
+            dataGridViewCellStyle15.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.False;
+            acadrecdgv.DefaultCellStyle = dataGridViewCellStyle15;
             acadrecdgv.GridColor = Color.FromArgb(230, 230, 230);
             acadrecdgv.Location = new Point(35, 16);
             acadrecdgv.Margin = new Padding(3, 2, 3, 2);
@@ -2120,12 +2510,12 @@
             AcadRecStudNamepanel.BorderThickness = 1;
             AcadRecStudNamepanel.Controls.Add(SchoolYearlabel);
             AcadRecStudNamepanel.Controls.Add(AcadRecStudnamelabel);
-            AcadRecStudNamepanel.CustomizableEdges = customizableEdges82;
+            AcadRecStudNamepanel.CustomizableEdges = customizableEdges101;
             AcadRecStudNamepanel.FillColor = Color.White;
             AcadRecStudNamepanel.Location = new Point(51, 145);
             AcadRecStudNamepanel.Margin = new Padding(3, 2, 3, 2);
             AcadRecStudNamepanel.Name = "AcadRecStudNamepanel";
-            AcadRecStudNamepanel.ShadowDecoration.CustomizableEdges = customizableEdges83;
+            AcadRecStudNamepanel.ShadowDecoration.CustomizableEdges = customizableEdges102;
             AcadRecStudNamepanel.Size = new Size(862, 58);
             AcadRecStudNamepanel.TabIndex = 13;
             // 
@@ -2159,7 +2549,7 @@
             // 
             AcadRecExportPDFbutton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             AcadRecExportPDFbutton.BorderRadius = 10;
-            AcadRecExportPDFbutton.CustomizableEdges = customizableEdges84;
+            AcadRecExportPDFbutton.CustomizableEdges = customizableEdges103;
             AcadRecExportPDFbutton.DisabledState.BorderColor = Color.DarkGray;
             AcadRecExportPDFbutton.DisabledState.CustomBorderColor = Color.DarkGray;
             AcadRecExportPDFbutton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -2172,7 +2562,7 @@
             AcadRecExportPDFbutton.Location = new Point(812, 88);
             AcadRecExportPDFbutton.Margin = new Padding(3, 2, 3, 2);
             AcadRecExportPDFbutton.Name = "AcadRecExportPDFbutton";
-            AcadRecExportPDFbutton.ShadowDecoration.CustomizableEdges = customizableEdges85;
+            AcadRecExportPDFbutton.ShadowDecoration.CustomizableEdges = customizableEdges104;
             AcadRecExportPDFbutton.Size = new Size(101, 32);
             AcadRecExportPDFbutton.TabIndex = 12;
             AcadRecExportPDFbutton.Text = "Export PDF";
@@ -2187,7 +2577,7 @@
             AcadRecPrintButton.BorderColor = Color.Gray;
             AcadRecPrintButton.BorderRadius = 10;
             AcadRecPrintButton.BorderThickness = 1;
-            AcadRecPrintButton.CustomizableEdges = customizableEdges86;
+            AcadRecPrintButton.CustomizableEdges = customizableEdges105;
             AcadRecPrintButton.DisabledState.BorderColor = Color.DarkGray;
             AcadRecPrintButton.DisabledState.CustomBorderColor = Color.DarkGray;
             AcadRecPrintButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -2200,7 +2590,7 @@
             AcadRecPrintButton.Location = new Point(723, 88);
             AcadRecPrintButton.Margin = new Padding(3, 2, 3, 2);
             AcadRecPrintButton.Name = "AcadRecPrintButton";
-            AcadRecPrintButton.ShadowDecoration.CustomizableEdges = customizableEdges87;
+            AcadRecPrintButton.ShadowDecoration.CustomizableEdges = customizableEdges106;
             AcadRecPrintButton.Size = new Size(74, 32);
             AcadRecPrintButton.TabIndex = 12;
             AcadRecPrintButton.Text = "Print";
@@ -2212,7 +2602,7 @@
             // 
             AcadRecSearchTB.BorderColor = Color.FromArgb(122, 154, 122);
             AcadRecSearchTB.BorderRadius = 8;
-            AcadRecSearchTB.CustomizableEdges = customizableEdges88;
+            AcadRecSearchTB.CustomizableEdges = customizableEdges107;
             AcadRecSearchTB.DefaultText = "";
             AcadRecSearchTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             AcadRecSearchTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -2225,7 +2615,7 @@
             AcadRecSearchTB.Name = "AcadRecSearchTB";
             AcadRecSearchTB.PlaceholderText = "Search Student";
             AcadRecSearchTB.SelectedText = "";
-            AcadRecSearchTB.ShadowDecoration.CustomizableEdges = customizableEdges89;
+            AcadRecSearchTB.ShadowDecoration.CustomizableEdges = customizableEdges108;
             AcadRecSearchTB.Size = new Size(641, 33);
             AcadRecSearchTB.TabIndex = 6;
             AcadRecSearchTB.TextChanged += AcadRecSearchTB_TextChanged;
@@ -2241,396 +2631,6 @@
             Academicrecordlabel.Size = new Size(259, 43);
             Academicrecordlabel.TabIndex = 0;
             Academicrecordlabel.Text = "Academic Records";
-            // 
-            // DashboardPanel
-            // 
-            DashboardPanel.BackColor = Color.FromArgb(243, 240, 232);
-            DashboardPanel.Controls.Add(guna2Panel2);
-            DashboardPanel.Controls.Add(guna2Panel3);
-            DashboardPanel.Controls.Add(guna2Panel4);
-            DashboardPanel.Controls.Add(guna2Panel5);
-            DashboardPanel.Controls.Add(Profilepanel);
-            DashboardPanel.Controls.Add(guna2Panel6);
-            DashboardPanel.Controls.Add(guna2HtmlLabel2);
-            DashboardPanel.Controls.Add(guna2HtmlLabel3);
-            DashboardPanel.CustomizableEdges = customizableEdges109;
-            DashboardPanel.Dock = DockStyle.Fill;
-            DashboardPanel.FillColor = Color.FromArgb(243, 240, 232);
-            DashboardPanel.Location = new Point(0, 0);
-            DashboardPanel.Margin = new Padding(3, 2, 3, 2);
-            DashboardPanel.Name = "DashboardPanel";
-            DashboardPanel.ShadowDecoration.CustomizableEdges = customizableEdges110;
-            DashboardPanel.Size = new Size(958, 549);
-            DashboardPanel.TabIndex = 2;
-            // 
-            // guna2Panel2
-            // 
-            guna2Panel2.BorderRadius = 15;
-            guna2Panel2.Controls.Add(lblStudentsCount);
-            guna2Panel2.Controls.Add(numberofstudentsindashboard);
-            guna2Panel2.CustomBorderColor = Color.FromArgb(27, 46, 27);
-            guna2Panel2.CustomBorderThickness = new Padding(0, 4, 0, 0);
-            guna2Panel2.CustomizableEdges = customizableEdges92;
-            guna2Panel2.FillColor = Color.White;
-            guna2Panel2.Location = new Point(60, 96);
-            guna2Panel2.Margin = new Padding(3, 2, 3, 2);
-            guna2Panel2.Name = "guna2Panel2";
-            guna2Panel2.ShadowDecoration.CustomizableEdges = customizableEdges93;
-            guna2Panel2.Size = new Size(200, 74);
-            guna2Panel2.TabIndex = 3;
-            guna2Panel2.Paint += guna2Panel2_Paint;
-            // 
-            // lblStudentsCount
-            // 
-            lblStudentsCount.BackColor = Color.Transparent;
-            lblStudentsCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblStudentsCount.Location = new Point(18, 8);
-            lblStudentsCount.Margin = new Padding(3, 2, 3, 2);
-            lblStudentsCount.Name = "lblStudentsCount";
-            lblStudentsCount.Size = new Size(57, 19);
-            lblStudentsCount.TabIndex = 1;
-            lblStudentsCount.Text = "Students";
-            // 
-            // numberofstudentsindashboard
-            // 
-            numberofstudentsindashboard.BackColor = Color.Transparent;
-            numberofstudentsindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            numberofstudentsindashboard.Location = new Point(24, 30);
-            numberofstudentsindashboard.Margin = new Padding(3, 2, 3, 2);
-            numberofstudentsindashboard.Name = "numberofstudentsindashboard";
-            numberofstudentsindashboard.Size = new Size(32, 42);
-            numberofstudentsindashboard.TabIndex = 0;
-            numberofstudentsindashboard.Text = "—";
-            numberofstudentsindashboard.Click += guna2HtmlLabel5_Click;
-            // 
-            // guna2Panel3
-            // 
-            guna2Panel3.BorderRadius = 15;
-            guna2Panel3.Controls.Add(lblEnrolledCount);
-            guna2Panel3.Controls.Add(numberofenrolledindashboard);
-            guna2Panel3.CustomBorderColor = Color.Gold;
-            guna2Panel3.CustomBorderThickness = new Padding(0, 4, 0, 0);
-            guna2Panel3.CustomizableEdges = customizableEdges94;
-            guna2Panel3.FillColor = Color.White;
-            guna2Panel3.Location = new Point(288, 96);
-            guna2Panel3.Margin = new Padding(3, 2, 3, 2);
-            guna2Panel3.Name = "guna2Panel3";
-            guna2Panel3.ShadowDecoration.CustomizableEdges = customizableEdges95;
-            guna2Panel3.Size = new Size(200, 74);
-            guna2Panel3.TabIndex = 4;
-            // 
-            // lblEnrolledCount
-            // 
-            lblEnrolledCount.BackColor = Color.Transparent;
-            lblEnrolledCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblEnrolledCount.Location = new Point(22, 8);
-            lblEnrolledCount.Margin = new Padding(3, 2, 3, 2);
-            lblEnrolledCount.Name = "lblEnrolledCount";
-            lblEnrolledCount.Size = new Size(54, 19);
-            lblEnrolledCount.TabIndex = 2;
-            lblEnrolledCount.Text = "Enrolled";
-            // 
-            // numberofenrolledindashboard
-            // 
-            numberofenrolledindashboard.BackColor = Color.Transparent;
-            numberofenrolledindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            numberofenrolledindashboard.Location = new Point(22, 30);
-            numberofenrolledindashboard.Margin = new Padding(3, 2, 3, 2);
-            numberofenrolledindashboard.Name = "numberofenrolledindashboard";
-            numberofenrolledindashboard.Size = new Size(32, 42);
-            numberofenrolledindashboard.TabIndex = 1;
-            numberofenrolledindashboard.Text = "—";
-            numberofenrolledindashboard.Click += numberofenrolledindashboard_Click;
-            // 
-            // guna2Panel4
-            // 
-            guna2Panel4.BorderRadius = 15;
-            guna2Panel4.Controls.Add(lblSubjectsCount);
-            guna2Panel4.Controls.Add(numberofsubjectsofferedindashboard);
-            guna2Panel4.CustomBorderColor = Color.FromArgb(27, 46, 27);
-            guna2Panel4.CustomBorderThickness = new Padding(0, 4, 0, 0);
-            guna2Panel4.CustomizableEdges = customizableEdges96;
-            guna2Panel4.FillColor = Color.White;
-            guna2Panel4.Location = new Point(512, 96);
-            guna2Panel4.Margin = new Padding(3, 2, 3, 2);
-            guna2Panel4.Name = "guna2Panel4";
-            guna2Panel4.ShadowDecoration.CustomizableEdges = customizableEdges97;
-            guna2Panel4.Size = new Size(200, 74);
-            guna2Panel4.TabIndex = 4;
-            // 
-            // lblSubjectsCount
-            // 
-            lblSubjectsCount.BackColor = Color.Transparent;
-            lblSubjectsCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblSubjectsCount.Location = new Point(22, 8);
-            lblSubjectsCount.Margin = new Padding(3, 2, 3, 2);
-            lblSubjectsCount.Name = "lblSubjectsCount";
-            lblSubjectsCount.Size = new Size(105, 19);
-            lblSubjectsCount.TabIndex = 3;
-            lblSubjectsCount.Text = "Subjects Offered";
-            // 
-            // numberofsubjectsofferedindashboard
-            // 
-            numberofsubjectsofferedindashboard.BackColor = Color.Transparent;
-            numberofsubjectsofferedindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            numberofsubjectsofferedindashboard.Location = new Point(22, 30);
-            numberofsubjectsofferedindashboard.Margin = new Padding(3, 2, 3, 2);
-            numberofsubjectsofferedindashboard.Name = "numberofsubjectsofferedindashboard";
-            numberofsubjectsofferedindashboard.Size = new Size(32, 42);
-            numberofsubjectsofferedindashboard.TabIndex = 2;
-            numberofsubjectsofferedindashboard.Text = "—";
-            numberofsubjectsofferedindashboard.Click += numberofsubjectsofferedindashboard_Click;
-            // 
-            // guna2Panel5
-            // 
-            guna2Panel5.BorderRadius = 15;
-            guna2Panel5.Controls.Add(lblPendingCount);
-            guna2Panel5.Controls.Add(numberofgradespendingindashboard);
-            guna2Panel5.CustomBorderColor = Color.Gold;
-            guna2Panel5.CustomBorderThickness = new Padding(0, 4, 0, 0);
-            guna2Panel5.CustomizableEdges = customizableEdges98;
-            guna2Panel5.FillColor = Color.White;
-            guna2Panel5.Location = new Point(740, 96);
-            guna2Panel5.Margin = new Padding(3, 2, 3, 2);
-            guna2Panel5.Name = "guna2Panel5";
-            guna2Panel5.ShadowDecoration.CustomizableEdges = customizableEdges99;
-            guna2Panel5.Size = new Size(200, 74);
-            guna2Panel5.TabIndex = 4;
-            // 
-            // lblPendingCount
-            // 
-            lblPendingCount.BackColor = Color.Transparent;
-            lblPendingCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblPendingCount.Location = new Point(21, 8);
-            lblPendingCount.Margin = new Padding(3, 2, 3, 2);
-            lblPendingCount.Name = "lblPendingCount";
-            lblPendingCount.Size = new Size(100, 19);
-            lblPendingCount.TabIndex = 4;
-            lblPendingCount.Text = "Grades Pending";
-            lblPendingCount.Click += guna2HtmlLabel12_Click;
-            // 
-            // numberofgradespendingindashboard
-            // 
-            numberofgradespendingindashboard.BackColor = Color.Transparent;
-            numberofgradespendingindashboard.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            numberofgradespendingindashboard.Location = new Point(21, 30);
-            numberofgradespendingindashboard.Margin = new Padding(3, 2, 3, 2);
-            numberofgradespendingindashboard.Name = "numberofgradespendingindashboard";
-            numberofgradespendingindashboard.Size = new Size(32, 42);
-            numberofgradespendingindashboard.TabIndex = 3;
-            numberofgradespendingindashboard.Text = "—";
-            numberofgradespendingindashboard.Click += numberofgradespendingindashboard_Click;
-            // 
-            // Profilepanel
-            // 
-            Profilepanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Profilepanel.BorderRadius = 24;
-            Profilepanel.Controls.Add(guna2HtmlLabel4);
-            Profilepanel.Controls.Add(guna2CircleButton1);
-            Profilepanel.CustomizableEdges = customizableEdges101;
-            Profilepanel.FillColor = Color.White;
-            Profilepanel.Location = new Point(823, 36);
-            Profilepanel.Margin = new Padding(3, 2, 3, 2);
-            Profilepanel.Name = "Profilepanel";
-            Profilepanel.ShadowDecoration.CustomizableEdges = customizableEdges102;
-            Profilepanel.Size = new Size(120, 40);
-            Profilepanel.TabIndex = 2;
-            // 
-            // guna2HtmlLabel4
-            // 
-            guna2HtmlLabel4.BackColor = Color.Transparent;
-            guna2HtmlLabel4.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            guna2HtmlLabel4.Location = new Point(43, 9);
-            guna2HtmlLabel4.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel4.Name = "guna2HtmlLabel4";
-            guna2HtmlLabel4.Size = new Size(58, 19);
-            guna2HtmlLabel4.TabIndex = 3;
-            guna2HtmlLabel4.Text = "Registrar";
-            // 
-            // guna2CircleButton1
-            // 
-            guna2CircleButton1.DisabledState.BorderColor = Color.DarkGray;
-            guna2CircleButton1.DisabledState.CustomBorderColor = Color.DarkGray;
-            guna2CircleButton1.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            guna2CircleButton1.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            guna2CircleButton1.FillColor = Color.FromArgb(27, 46, 27);
-            guna2CircleButton1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2CircleButton1.ForeColor = Color.Yellow;
-            guna2CircleButton1.Location = new Point(8, 5);
-            guna2CircleButton1.Margin = new Padding(3, 2, 3, 2);
-            guna2CircleButton1.Name = "guna2CircleButton1";
-            guna2CircleButton1.ShadowDecoration.CustomizableEdges = customizableEdges100;
-            guna2CircleButton1.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            guna2CircleButton1.Size = new Size(32, 27);
-            guna2CircleButton1.TabIndex = 3;
-            guna2CircleButton1.Text = "R";
-            // 
-            // guna2Panel6
-            // 
-            guna2Panel6.BorderRadius = 15;
-            guna2Panel6.Controls.Add(dgvStudents);
-            guna2Panel6.Controls.Add(btnAddStudent);
-            guna2Panel6.Controls.Add(SearchbynameorIDTB);
-            guna2Panel6.Controls.Add(guna2HtmlLabel9);
-            guna2Panel6.CustomizableEdges = customizableEdges107;
-            guna2Panel6.FillColor = Color.White;
-            guna2Panel6.Location = new Point(60, 188);
-            guna2Panel6.Margin = new Padding(3, 2, 3, 2);
-            guna2Panel6.Name = "guna2Panel6";
-            guna2Panel6.ShadowDecoration.CustomizableEdges = customizableEdges108;
-            guna2Panel6.Size = new Size(878, 352);
-            guna2Panel6.TabIndex = 5;
-            // 
-            // dgvStudents
-            // 
-            dataGridViewCellStyle13.BackColor = Color.White;
-            dgvStudents.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = Color.FromArgb(237, 240, 232);
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle14.ForeColor = Color.FromArgb(60, 60, 60);
-            dataGridViewCellStyle14.SelectionBackColor = Color.FromArgb(237, 240, 232);
-            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.True;
-            dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
-            dgvStudents.ColumnHeadersHeight = 40;
-            dgvStudents.Columns.AddRange(new DataGridViewColumn[] { StudentID, StudentName, Program, Year, GWA });
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = Color.White;
-            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle15.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle15.SelectionBackColor = Color.FromArgb(255, 244, 190);
-            dataGridViewCellStyle15.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.False;
-            dgvStudents.DefaultCellStyle = dataGridViewCellStyle15;
-            dgvStudents.GridColor = Color.FromArgb(230, 230, 230);
-            dgvStudents.Location = new Point(34, 63);
-            dgvStudents.Margin = new Padding(3, 2, 3, 2);
-            dgvStudents.Name = "dgvStudents";
-            dgvStudents.RowHeadersVisible = false;
-            dgvStudents.RowHeadersWidth = 51;
-            dgvStudents.RowTemplate.Height = 29;
-            dgvStudents.Size = new Size(827, 278);
-            dgvStudents.TabIndex = 3;
-            dgvStudents.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            dgvStudents.ThemeStyle.GridColor = Color.FromArgb(230, 230, 230);
-            dgvStudents.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(237, 240, 232);
-            dgvStudents.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
-            dgvStudents.ThemeStyle.HeaderStyle.ForeColor = Color.FromArgb(60, 60, 60);
-            dgvStudents.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvStudents.ThemeStyle.HeaderStyle.Height = 40;
-            dgvStudents.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
-            dgvStudents.ThemeStyle.RowsStyle.Height = 29;
-            dgvStudents.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(255, 244, 190);
-            dgvStudents.ThemeStyle.RowsStyle.SelectionForeColor = Color.Black;
-            dgvStudents.CellContentClick += dgvStudents_CellContentClick;
-            // 
-            // StudentID
-            // 
-            StudentID.HeaderText = "Student no";
-            StudentID.MinimumWidth = 6;
-            StudentID.Name = "StudentID";
-            // 
-            // StudentName
-            // 
-            StudentName.HeaderText = "Name";
-            StudentName.MinimumWidth = 6;
-            StudentName.Name = "StudentName";
-            // 
-            // Program
-            // 
-            Program.HeaderText = "Program";
-            Program.MinimumWidth = 6;
-            Program.Name = "Program";
-            // 
-            // Year
-            // 
-            Year.HeaderText = "Units";
-            Year.MinimumWidth = 6;
-            Year.Name = "Year";
-            // 
-            // GWA
-            // 
-            GWA.HeaderText = "status";
-            GWA.MinimumWidth = 6;
-            GWA.Name = "GWA";
-            // 
-            // btnAddStudent
-            // 
-            btnAddStudent.BorderRadius = 8;
-            btnAddStudent.CustomizableEdges = customizableEdges103;
-            btnAddStudent.DisabledState.BorderColor = Color.DarkGray;
-            btnAddStudent.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnAddStudent.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnAddStudent.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnAddStudent.FillColor = Color.Gold;
-            btnAddStudent.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAddStudent.ForeColor = Color.FromArgb(27, 46, 27);
-            btnAddStudent.Location = new Point(744, 18);
-            btnAddStudent.Margin = new Padding(3, 2, 3, 2);
-            btnAddStudent.Name = "btnAddStudent";
-            btnAddStudent.ShadowDecoration.CustomizableEdges = customizableEdges104;
-            btnAddStudent.Size = new Size(117, 30);
-            btnAddStudent.TabIndex = 2;
-            btnAddStudent.Text = "+ Add Student";
-            btnAddStudent.Click += btnAddStudent_Click;
-            // 
-            // SearchbynameorIDTB
-            // 
-            SearchbynameorIDTB.BorderColor = SystemColors.WindowFrame;
-            SearchbynameorIDTB.BorderRadius = 8;
-            SearchbynameorIDTB.CustomizableEdges = customizableEdges105;
-            SearchbynameorIDTB.DefaultText = "";
-            SearchbynameorIDTB.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
-            SearchbynameorIDTB.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
-            SearchbynameorIDTB.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
-            SearchbynameorIDTB.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
-            SearchbynameorIDTB.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            SearchbynameorIDTB.Font = new Font("Segoe UI", 9F);
-            SearchbynameorIDTB.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            SearchbynameorIDTB.Location = new Point(240, 18);
-            SearchbynameorIDTB.Name = "SearchbynameorIDTB";
-            SearchbynameorIDTB.PlaceholderText = "Search by name or ID";
-            SearchbynameorIDTB.SelectedText = "";
-            SearchbynameorIDTB.ShadowDecoration.CustomizableEdges = customizableEdges106;
-            SearchbynameorIDTB.Size = new Size(443, 30);
-            SearchbynameorIDTB.TabIndex = 1;
-            SearchbynameorIDTB.TextChanged += SearchbynameorIDTB_TextChanged;
-            // 
-            // guna2HtmlLabel9
-            // 
-            guna2HtmlLabel9.BackColor = Color.Transparent;
-            guna2HtmlLabel9.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel9.Location = new Point(34, 20);
-            guna2HtmlLabel9.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel9.Name = "guna2HtmlLabel9";
-            guna2HtmlLabel9.Size = new Size(168, 27);
-            guna2HtmlLabel9.TabIndex = 0;
-            guna2HtmlLabel9.Text = "Recent enrollments";
-            // 
-            // guna2HtmlLabel2
-            // 
-            guna2HtmlLabel2.BackColor = Color.Transparent;
-            guna2HtmlLabel2.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel2.ForeColor = Color.FromArgb(27, 46, 27);
-            guna2HtmlLabel2.Location = new Point(22, 28);
-            guna2HtmlLabel2.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(293, 43);
-            guna2HtmlLabel2.TabIndex = 0;
-            guna2HtmlLabel2.Text = "Registrar Dashboard";
-            // 
-            // guna2HtmlLabel3
-            // 
-            guna2HtmlLabel3.BackColor = Color.Transparent;
-            guna2HtmlLabel3.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel3.ForeColor = Color.DarkGreen;
-            guna2HtmlLabel3.Location = new Point(22, 64);
-            guna2HtmlLabel3.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel3.Name = "guna2HtmlLabel3";
-            guna2HtmlLabel3.Size = new Size(249, 21);
-            guna2HtmlLabel3.TabIndex = 1;
-            guna2HtmlLabel3.Text = "Visayas State University, Isabel Campus";
             // 
             // Gradespanel
             // 
@@ -3904,18 +3904,34 @@
             Name = "Dashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Dashboard";
+            Load += Dashboard_Load_1;
             PanelContent.ResumeLayout(false);
+            DashboardPanel.ResumeLayout(false);
+            DashboardPanel.PerformLayout();
+            guna2Panel2.ResumeLayout(false);
+            guna2Panel2.PerformLayout();
+            guna2Panel3.ResumeLayout(false);
+            guna2Panel3.PerformLayout();
+            guna2Panel4.ResumeLayout(false);
+            guna2Panel4.PerformLayout();
+            guna2Panel5.ResumeLayout(false);
+            guna2Panel5.PerformLayout();
+            Profilepanel.ResumeLayout(false);
+            Profilepanel.PerformLayout();
+            guna2Panel6.ResumeLayout(false);
+            guna2Panel6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             ProgramsSubjectpanel.ResumeLayout(false);
             ProgramsSubjectpanel.PerformLayout();
-            guna2Panel7.ResumeLayout(false);
-            guna2Panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)guna2PictureBox4).EndInit();
-            ProgramPanel.ResumeLayout(false);
-            ProgramPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)Programsdgv).EndInit();
             guna2CustomGradientPanel1.ResumeLayout(false);
             guna2CustomGradientPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)Subjectsdgv).EndInit();
+            ProgramPanel.ResumeLayout(false);
+            ProgramPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)Programsdgv).EndInit();
+            guna2Panel7.ResumeLayout(false);
+            guna2Panel7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)guna2PictureBox4).EndInit();
             AddStudentDetailspanel.ResumeLayout(false);
             AddStudentDetailspanel.PerformLayout();
             StudentProfileDetailspanel.ResumeLayout(false);
@@ -3936,21 +3952,6 @@
             ((System.ComponentModel.ISupportInitialize)acadrecdgv).EndInit();
             AcadRecStudNamepanel.ResumeLayout(false);
             AcadRecStudNamepanel.PerformLayout();
-            DashboardPanel.ResumeLayout(false);
-            DashboardPanel.PerformLayout();
-            guna2Panel2.ResumeLayout(false);
-            guna2Panel2.PerformLayout();
-            guna2Panel3.ResumeLayout(false);
-            guna2Panel3.PerformLayout();
-            guna2Panel4.ResumeLayout(false);
-            guna2Panel4.PerformLayout();
-            guna2Panel5.ResumeLayout(false);
-            guna2Panel5.PerformLayout();
-            Profilepanel.ResumeLayout(false);
-            Profilepanel.PerformLayout();
-            guna2Panel6.ResumeLayout(false);
-            guna2Panel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             Gradespanel.ResumeLayout(false);
             Gradespanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)gradesdgv).EndInit();

@@ -2720,16 +2720,11 @@ namespace Student_Information_and_AcademicRecords_System
 
         private void LogoutBTN_Click(object sender, EventArgs e)
         {
-            DialogResult answer = MessageBox.Show("Log out?", "Log Out", MessageBoxButtons.YesNo);
-            if (answer == DialogResult.Yes)
+            if (MessageBox.Show("Log out of SIARS?", "Logout",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                NewLogIn();
+                this.DialogResult = DialogResult.Retry;   // this is the signal "Logout"
                 this.Close();
-            }
-
-            static void NewLogIn()
-            {
-                LogIn loginForm = new LogIn();
             }
         }
 
@@ -2800,7 +2795,7 @@ namespace Student_Information_and_AcademicRecords_System
             ShowPanel(Gradespanel);
         }
 
-        
+
         private void AvailSubResultUnitlabel_Click_1(object sender, EventArgs e) { }
 
         private void cancelAddProgramButton_Click(object sender, EventArgs e)
@@ -2816,6 +2811,16 @@ namespace Student_Information_and_AcademicRecords_System
         private void AddSubProgramSubButton_Click_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void Dashboard_Load_1(object sender, EventArgs e)
+        {
+            if (Session.Role != "Registrar")
+            {
+                MessageBox.Show("You are not allowed to open this screen.", "Access denied");
+                this.BeginInvoke(new Action(this.Close));
+                return;
+            }
         }
     }
 }
