@@ -2720,16 +2720,11 @@ namespace Student_Information_and_AcademicRecords_System
 
         private void LogoutBTN_Click(object sender, EventArgs e)
         {
-            DialogResult answer = MessageBox.Show("Log out?", "Log Out", MessageBoxButtons.YesNo);
-            if (answer == DialogResult.Yes)
+            if (MessageBox.Show("Log out of SIARS?", "Logout",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                NewLogIn();
+                this.DialogResult = DialogResult.Retry;   // this is the signal "Logout"
                 this.Close();
-            }
-
-            static void NewLogIn()
-            {
-                LogIn loginForm = new LogIn();
             }
         }
 
