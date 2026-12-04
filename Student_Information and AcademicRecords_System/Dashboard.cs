@@ -184,7 +184,7 @@ namespace Student_Information_and_AcademicRecords_System
                 return;
             }
             FillComboBoxes();
-
+            InitUserAccounts();
             LoadSubjectsGrid();          // first: the Dashboard, Enrollment and Grades read from it
             FillGradesCombo();           // Grades screen: subject list (from the Subjects table)
             LoadDashboardPage();
@@ -2101,17 +2101,17 @@ namespace Student_Information_and_AcademicRecords_System
         {
             SetupGrid(gradesdgv, new string[] { "Student no.", "Name", "Program", "Year", "Grade", "Remark" });
 
-            // Only the Grade column (number 4) can be changed
-            gradesdgv.ReadOnly = false;
+            // The Registrar can only VIEW grades. Instructors enter them (in their own form).
+            gradesdgv.ReadOnly = true;
             Guna2DataGridView gunaGrid = gradesdgv as Guna2DataGridView;
             if (gunaGrid != null)
             {
-                gunaGrid.ThemeStyle.ReadOnly = false;   // Guna setting that can lock the whole table
+                gunaGrid.ThemeStyle.ReadOnly = true;   // Guna setting: locks the whole table
             }
-            gradesdgv.EditMode = DataGridViewEditMode.EditOnEnter;   // one click starts typing
+            gradesdgv.EditMode = DataGridViewEditMode.EditProgrammatically;   // typing never starts
             foreach (DataGridViewColumn col in gradesdgv.Columns)
             {
-                col.ReadOnly = (col.Index != 4);
+                col.ReadOnly = true;
             }
 
             string subjectCode = SelectedGradesSubjectCode();
@@ -2128,11 +2128,11 @@ namespace Student_Information_and_AcademicRecords_System
             FitColumns(gradesdgv);
         }
 
-        // Runs when the instructor finishes typing in a Grade cell.
         // The grade is checked, saved, and the Remark, the Dashboard card and
         // the Academic Record are updated.
         private void gradesdgv_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
+            if (Session.Role != "Instructor") return;   // only instructors may save grades
             if (isLoading) return;
             if (e.RowIndex < 0 || e.ColumnIndex != 4) return;
 
@@ -2790,5 +2790,36 @@ namespace Student_Information_and_AcademicRecords_System
         private void cancelAddProgramButton_Click(object sender, EventArgs e) { CancelAddProgram(); }
         private void btnCancelAP_Click(object sender, EventArgs e) { CancelAddProgram(); }
         private void btnCancelAS_Click(object sender, EventArgs e) { CancelAddSubject(); }
+
+        private void txtUserOwner_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnConfirmPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbAccountStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnUserAccounts_Click_1(object sender, EventArgs e)
+        {
+            LoadUsersGrid();
+            ShowPanel(UserAccountsPanel);
+        }
     }
 }
