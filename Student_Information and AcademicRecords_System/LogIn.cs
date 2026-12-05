@@ -216,6 +216,10 @@ namespace Student_Information_and_AcademicRecords_System
             {
                 view = new Dashboard();
             }
+            else if (role == "Student")
+            {
+                view = new StudentDashboard();
+            }
             else
             {
                 MessageBox.Show("The " + role + " view is coming soon.", "Login");
