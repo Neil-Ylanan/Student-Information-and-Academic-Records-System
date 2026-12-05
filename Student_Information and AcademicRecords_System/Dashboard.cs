@@ -156,10 +156,6 @@ namespace Student_Information_and_AcademicRecords_System
             Programsdgv.CellValueChanged += Programsdgv_CellValueChanged;
             Programsdgv.DataError += Programsdgv_DataError;
 
-            // Grades screen: the Grade column can be typed in. When the user
-            // finishes typing a grade, CellEndEdit checks and saves it.
-            gradesdgv.CellEndEdit += gradesdgv_CellEndEdit;
-
             // Rows are only selected when the user clicks them.
             // The selection is removed again by clicking the empty part of a
             // table, or anywhere outside the tables.
@@ -174,6 +170,14 @@ namespace Student_Information_and_AcademicRecords_System
         // Runs once when the form opens. It fills every screen with data.
         private void Dashboard_Load(object sender, EventArgs e)
         {
+            // Only the Registrar may open this screen
+            if (Session.Role != "Registrar")
+            {
+                MessageBox.Show("You are not allowed to open this screen.", "Access denied");
+                this.BeginInvoke(new MethodInvoker(this.Close));
+                return;
+            }
+
             isLoading = true;
 
             // Read everything from PostgreSQL (the code is in Dashboard.Data.cs)
@@ -185,8 +189,8 @@ namespace Student_Information_and_AcademicRecords_System
             }
             FillComboBoxes();
             InitUserAccounts();
-            LoadSubjectsGrid();          // first: the Dashboard, Enrollment and Grades read from it
-            FillGradesCombo();           // Grades screen: subject list (from the Subjects table)
+            LoadSubjectsGrid();
+            InitInstructors();
             LoadDashboardPage();
             LoadStudentsGrid();
             LoadProgramsGrid();
@@ -217,7 +221,7 @@ namespace Student_Information_and_AcademicRecords_System
             FitColumns(AvailableSubjectsDGV);
             FitColumns(acadrecdgv);
             FitColumns(Reportdgv);
-            FitColumns(gradesdgv);
+            FitColumns(dgvInstructorsLists);
 
             // These two forms must only appear when their button is pressed
             APpanel.Visible = false;
@@ -396,7 +400,7 @@ namespace Student_Information_and_AcademicRecords_System
         private DataGridView[] GetAllGrids()
         {
             return new DataGridView[] { dgvStudents, Studentlistdgv, Programsdgv, Subjectsdgv,
-                                        AvailableSubjectsDGV, acadrecdgv, Reportdgv, gradesdgv };
+                                        AvailableSubjectsDGV, acadrecdgv, Reportdgv };
         }
 
         // Removes the selection of every table
@@ -753,7 +757,6 @@ namespace Student_Information_and_AcademicRecords_System
             // Update the Dashboard: a student set to "Drop" disappears from
             // Recent enrollments (and the Enrolled card)
             LoadDashboardPage();
-            LoadGradesGrid();   // a dropped student also leaves the Grades table
         }
 
         // Runs when the user clicks View / Edit in the student table
@@ -1018,9 +1021,6 @@ namespace Student_Information_and_AcademicRecords_System
             LoadStudentsGrid();           // Students screen
             LoadDashboardPage();          // Dashboard cards + recent enrollments
             LoadAcademicRecord(CurrentRecordStudent());   // Academic Records screen (same student as before)
-            LoadGradesGrid();                  // Grades screen
-            // The Enrollment search reads the students list directly,
-            // so new students can already be found there.
         }
 
         // =====================================================================
@@ -1137,7 +1137,7 @@ namespace Student_Information_and_AcademicRecords_System
         {
             LoadSubjectsGrid();          // Programs & Subjects screen
             LoadAvailableSubjects();     // Enrollment screen (reads Subjectsdgv)
-            FillGradesCombo();           // Grades screen (subject list)
+            FillInstructorSubjectCombo();
             LoadDashboardPage();         // "Subjects offered" card
         }
 
@@ -1168,7 +1168,7 @@ namespace Student_Information_and_AcademicRecords_System
             }
 
             LoadAvailableSubjects();
-            FillGradesCombo();
+            FillInstructorSubjectCombo();
             numberofsubjectsofferedindashboard.Text = Subjectsdgv.Rows.Count.ToString();
         }
 
@@ -2019,60 +2019,6 @@ namespace Student_Information_and_AcademicRecords_System
             }
         }
 
-        // =====================================================================
-        //  PART 9B: GRADES SCREEN
-        //  The drop-down lists the subjects of the Programs & Subjects screen.
-        //  Choosing a subject shows the students enrolled in it.
-        // =====================================================================
-
-        // Fills the subject drop-down from the Subjects table (Subjectsdgv).
-        // Each item looks like:  IT 101 - Introduction to Computing
-        private void FillGradesCombo()
-        {
-            bool wasLoading = isLoading;
-            isLoading = true;   // pause the combo box event while we refill
-
-            string oldChoice = GassignsubjectCB.Text;   // remember the current choice
-
-            GassignsubjectCB.Items.Clear();
-            foreach (DataGridViewRow row in Subjectsdgv.Rows)
-            {
-                if (row.IsNewRow)
-                {
-                    continue;
-                }
-
-                GassignsubjectCB.Items.Add(CellText(row, 0) + " - " + CellText(row, 1));
-            }
-
-            if (oldChoice != "" && GassignsubjectCB.Items.Contains(oldChoice))
-            {
-                GassignsubjectCB.SelectedItem = oldChoice;
-            }
-            else
-            {
-                GassignsubjectCB.SelectedIndex = -1;    // nothing chosen yet
-            }
-
-            isLoading = wasLoading;
-
-            LoadGradesGrid();
-        }
-
-        // The code of the subject chosen in the Grades drop-down ("" if none).
-        // "IT 101 - Introduction to Computing"  ->  "IT 101"
-        private string SelectedGradesSubjectCode()
-        {
-            string chosen = GassignsubjectCB.Text;
-
-            if (chosen == "")
-            {
-                return "";
-            }
-
-            return chosen.Split(new string[] { " - " }, StringSplitOptions.None)[0].Trim();
-        }
-
         // The students enrolled in a subject (dropped students are left out)
         private List<string[]> GetStudentsOfSubject(string subjectCode)
         {
@@ -2092,103 +2038,6 @@ namespace Student_Information_and_AcademicRecords_System
             }
 
             return result;
-        }
-
-        // Shows the students enrolled in the chosen subject.
-        // The Grade column can be typed in (1.00 to 5.00, INC or Dropped);
-        // the Remark fills in by itself.
-        private void LoadGradesGrid()
-        {
-            SetupGrid(gradesdgv, new string[] { "Student no.", "Name", "Program", "Year", "Grade", "Remark" });
-
-            // The Registrar can only VIEW grades. Instructors enter them (in their own form).
-            gradesdgv.ReadOnly = true;
-            Guna2DataGridView gunaGrid = gradesdgv as Guna2DataGridView;
-            if (gunaGrid != null)
-            {
-                gunaGrid.ThemeStyle.ReadOnly = true;   // Guna setting: locks the whole table
-            }
-            gradesdgv.EditMode = DataGridViewEditMode.EditProgrammatically;   // typing never starts
-            foreach (DataGridViewColumn col in gradesdgv.Columns)
-            {
-                col.ReadOnly = true;
-            }
-
-            string subjectCode = SelectedGradesSubjectCode();
-
-            if (subjectCode != "")
-            {
-                foreach (string[] s in GetStudentsOfSubject(subjectCode))
-                {
-                    string grade = GetGrade(s[S_NO], subjectCode);
-                    gradesdgv.Rows.Add(s[S_NO], s[S_NAME], s[S_PROGRAM], s[S_YEAR], grade, RemarkFor(grade));
-                }
-            }
-
-            FitColumns(gradesdgv);
-        }
-
-        // The grade is checked, saved, and the Remark, the Dashboard card and
-        // the Academic Record are updated.
-        private void gradesdgv_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            if (Session.Role != "Instructor") return;   // only instructors may save grades
-            if (isLoading) return;
-            if (e.RowIndex < 0 || e.ColumnIndex != 4) return;
-
-            string subjectCode = SelectedGradesSubjectCode();
-            if (subjectCode == "") return;
-
-            DataGridViewRow row = gradesdgv.Rows[e.RowIndex];
-            string studentNo = CellText(row, 0);
-
-            string normalized;
-            string error = CheckGrade(CellText(row, 4), out normalized);
-
-            if (error != "")
-            {
-                MessageBox.Show(error + "\nStudent: " + studentNo, "Grades",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-                // Put the old grade back
-                row.Cells[4].Value = GetGrade(studentNo, subjectCode);
-                return;
-            }
-
-            // Save the grade in the database first
-            if (!SaveGradeInDb(studentNo, subjectCode, normalized))
-            {
-                row.Cells[4].Value = GetGrade(studentNo, subjectCode);   // put the old grade back
-                return;
-            }
-
-            string key = studentNo + "|" + subjectCode;
-            if (normalized == "")
-            {
-                grades.Remove(key);     // empty box = no grade
-            }
-            else
-            {
-                grades[key] = normalized;
-            }
-
-            row.Cells[4].Value = normalized;
-            row.Cells[5].Value = RemarkFor(normalized);
-
-            UpdatePendingCard();
-
-            // If this student's record is on the Academic Records screen, refresh it
-            if (studentNo == currentRecordNo)
-            {
-                LoadAcademicRecord(CurrentRecordStudent());
-            }
-        }
-
-        // Choosing a subject in the drop-down shows its students
-        private void GassignsubjectCB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (isLoading) return;
-            LoadGradesGrid();
         }
 
         // =====================================================================
@@ -2312,16 +2161,14 @@ namespace Student_Information_and_AcademicRecords_System
             }
             else if (reportName == "Class list per subject" || reportName == "Grade report per subject")
             {
-                // The subject chosen on the Grades screen
-                string subjectCode = SelectedGradesSubjectCode();
-                if (subjectCode == "")
+                // The subject is chosen in a small window
+                string chosenSubject = AskReportSubject();
+                if (chosenSubject == "")
                 {
-                    MessageBox.Show("Please choose a subject on the Grades screen first.", "Reports",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return null;
+                    return null;     // cancelled
                 }
-
-                report.Subtitle = GassignsubjectCB.Text + "  |  " + schoolYearText;
+                string subjectCode = chosenSubject.Split(new string[] { " - " }, StringSplitOptions.None)[0].Trim();
+                report.Subtitle = chosenSubject + "  |  " + schoolYearText;
                 bool withGrades = (reportName == "Grade report per subject");
 
                 if (withGrades)
@@ -2730,13 +2577,11 @@ namespace Student_Information_and_AcademicRecords_System
         // NOTE: Gradespanel is assumed to be the panel's name in the Designer.
         private void gradebtn_Click(object sender, EventArgs e)
         {
-            LoadGradesGrid();
-            ShowPanel(Gradespanel);
+            OpenInstructorsPage();
         }
         private void GradesBTN_Click(object sender, EventArgs e)
         {
-            LoadGradesGrid();
-            ShowPanel(Gradespanel);
+            OpenInstructorsPage();
         }
 
 
@@ -2821,5 +2666,33 @@ namespace Student_Information_and_AcademicRecords_System
             LoadUsersGrid();
             ShowPanel(UserAccountsPanel);
         }
+
+        private void txtEmployeeID_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtLastName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtFirstName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtContactNumber_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+        private void cmbSubjects_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
     }
 }
