@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Text;
 using System.Windows.Forms;
 
@@ -50,7 +51,8 @@ namespace Student_Information_and_AcademicRecords_System
         public LogIn()
         {
             InitializeComponent();
-            loginText = LoginButton.Text;       // remember the button's original text
+            SetupPasswordEye();
+            loginText = LoginButton.Text;     
             lockTimer.Tick += LockTick;
             this.AcceptButton = LoginButton;    // pressing Enter clicks Login
         }
@@ -220,11 +222,13 @@ namespace Student_Information_and_AcademicRecords_System
             {
                 view = new StudentDashboard();
             }
+            else if (role == "Instructor")
+            {
+                view = new InstructorDashboard();
+            }
             else
             {
-                MessageBox.Show("The " + role + " view is coming soon.", "Login");
-                Session.Clear();
-                PasswordTB.Clear();
+                MessageBox.Show("Unknown role: " + role, "Login");
                 return;
             }
 
@@ -235,8 +239,65 @@ namespace Student_Information_and_AcademicRecords_System
             Session.Clear();
             UsernameTB.Clear();
             PasswordTB.Clear();
+            SetPasswordVisible(false); 
             if (result2 == DialogResult.Retry) { this.Show(); UsernameTB.Focus(); }
             else Application.Exit();
+        }
+
+        // ================= SHOW / HIDE PASSWORD =================
+
+        private Bitmap eyeOpenIcon;      // shown while the password is visible
+        private Bitmap eyeClosedIcon;    // shown while the password is hidden
+
+        // Draws an eye (and a slash across it when slashed = true). No image files needed.
+        private static Bitmap DrawEye(bool slashed)
+        {
+            Bitmap bmp = new Bitmap(48, 48);
+            using (Graphics g = Graphics.FromImage(bmp))
+            using (Pen pen = new Pen(Color.FromArgb(90, 90, 90), 3.5f))
+            using (Brush brush = new SolidBrush(Color.FromArgb(90, 90, 90)))
+            using (GraphicsPath eye = new GraphicsPath())
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                pen.StartCap = LineCap.Round;
+                pen.EndCap = LineCap.Round;
+
+                eye.AddBezier(4, 24, 14, 6, 34, 6, 44, 24);      // upper lid
+                eye.AddBezier(44, 24, 34, 42, 14, 42, 4, 24);    // lower lid
+                g.DrawPath(pen, eye);
+                g.FillEllipse(brush, 17, 17, 14, 14);            // pupil
+
+                if (slashed) g.DrawLine(pen, 9, 41, 39, 7);      // the slash
+            }
+            return bmp;
+        }
+
+        private void SetupPasswordEye()
+        {
+            eyeOpenIcon = DrawEye(false);
+            eyeClosedIcon = DrawEye(true);
+
+            PasswordTB.IconRightSize = new Size(22, 22);
+            PasswordTB.IconRightCursor = Cursors.Hand;
+            PasswordTB.IconRightClick -= PasswordEye_Click;     // -= first: connected exactly once
+            PasswordTB.IconRightClick += PasswordEye_Click;
+
+            SetPasswordVisible(false);
+        }
+
+        // true = show the typed password, false = hide it
+        private void SetPasswordVisible(bool show)
+        {
+            if (show) PasswordTB.PasswordChar = '\0';
+            PasswordTB.UseSystemPasswordChar = !show;
+            PasswordTB.IconRight = show ? eyeOpenIcon : eyeClosedIcon;
+        }
+
+        private void PasswordEye_Click(object sender, EventArgs e)
+        {
+            SetPasswordVisible(PasswordTB.UseSystemPasswordChar);   // hidden now -> show, shown now -> hide
+            PasswordTB.Focus();
+            PasswordTB.SelectionStart = PasswordTB.Text.Length;
         }
 
         private void Forgotaccountlabel_Click(object sender, EventArgs e)
