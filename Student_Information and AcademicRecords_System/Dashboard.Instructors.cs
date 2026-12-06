@@ -192,7 +192,7 @@ namespace Student_Information_and_AcademicRecords_System
                 MessageBox.Show("Could not load the instructors:\n" + ex.Message, "Instructors");
             }
 
-            FitColumns(grid);
+            FitInstructorColumns(grid);
 
             // keep the clicked instructor highlighted
             if (selectedInstructorNo != "")
@@ -208,6 +208,30 @@ namespace Student_Information_and_AcademicRecords_System
                         break;
                     }
                 }
+            }
+        }
+
+        // Makes all 8 columns fit inside the table, so none are pushed out of sight.
+        // (The shared FitColumns keeps every column as wide as its text, which is too wide here.)
+        private void FitInstructorColumns(DataGridView grid)
+        {
+            if (grid.Columns.Count == 0) return;
+
+            grid.ScrollBars = ScrollBars.Vertical;                       // no sideways scrolling
+            grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;   // long headers wrap
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            // How the free space is shared: the bigger the number, the wider the column
+            string[] names = { "col0", "col1", "col2", "col3", "col4", "col5", "colInsEdit", "colInsToggle" };
+            float[] weights = { 14, 17, 17, 15, 11, 10, 7, 12 };
+
+            for (int i = 0; i < names.Length; i++)
+            {
+                DataGridViewColumn c = grid.Columns[names[i]];
+                if (c == null) continue;
+                c.MinimumWidth = 40;
+                c.FillWeight = weights[i];
             }
         }
 
