@@ -120,6 +120,8 @@
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             ContentPanel = new Guna.UI2.WinForms.Guna2Panel();
             RecordsPanel = new Guna.UI2.WinForms.Guna2Panel();
+            lblUnitsEarned = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2HtmlLabel8 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel7 = new Guna.UI2.WinForms.Guna2Panel();
             lblGWA = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel5 = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -195,8 +197,6 @@
             guna2CircleButton8 = new Guna.UI2.WinForms.Guna2CircleButton();
             label2 = new Label();
             instructorslbl = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel8 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblUnitsEarned = new Guna.UI2.WinForms.Guna2HtmlLabel();
             SiarsPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox2).BeginInit();
@@ -436,6 +436,29 @@
             RecordsPanel.Size = new Size(961, 549);
             RecordsPanel.TabIndex = 30;
             // 
+            // lblUnitsEarned
+            // 
+            lblUnitsEarned.BackColor = Color.Transparent;
+            lblUnitsEarned.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblUnitsEarned.Location = new Point(876, 496);
+            lblUnitsEarned.Margin = new Padding(3, 2, 3, 2);
+            lblUnitsEarned.Name = "lblUnitsEarned";
+            lblUnitsEarned.Size = new Size(15, 30);
+            lblUnitsEarned.TabIndex = 5;
+            lblUnitsEarned.Text = "0";
+            lblUnitsEarned.Click += lblUnitsEarned_Click;
+            // 
+            // guna2HtmlLabel8
+            // 
+            guna2HtmlLabel8.BackColor = Color.Transparent;
+            guna2HtmlLabel8.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel8.Location = new Point(767, 500);
+            guna2HtmlLabel8.Margin = new Padding(3, 2, 3, 2);
+            guna2HtmlLabel8.Name = "guna2HtmlLabel8";
+            guna2HtmlLabel8.Size = new Size(104, 23);
+            guna2HtmlLabel8.TabIndex = 5;
+            guna2HtmlLabel8.Text = "Units Earned: ";
+            // 
             // guna2Panel7
             // 
             guna2Panel7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -582,7 +605,7 @@
             guna2Panel4.Location = new Point(8, 70);
             guna2Panel4.Name = "guna2Panel4";
             guna2Panel4.ShadowDecoration.CustomizableEdges = customizableEdges26;
-            guna2Panel4.Size = new Size(929, 87);
+            guna2Panel4.Size = new Size(929, 91);
             guna2Panel4.TabIndex = 32;
             // 
             // btnExport
@@ -602,7 +625,7 @@
             btnExport.ForeColor = Color.FromArgb(27, 46, 27);
             btnExport.HoverState.FillColor = Color.FromArgb(27, 46, 27);
             btnExport.HoverState.ForeColor = Color.White;
-            btnExport.Location = new Point(788, 26);
+            btnExport.Location = new Point(788, 30);
             btnExport.Margin = new Padding(3, 2, 3, 2);
             btnExport.Name = "btnExport";
             btnExport.ShadowDecoration.CustomizableEdges = customizableEdges20;
@@ -628,7 +651,7 @@
             btnPreview.ForeColor = Color.FromArgb(27, 46, 27);
             btnPreview.HoverState.FillColor = Color.FromArgb(27, 46, 27);
             btnPreview.HoverState.ForeColor = Color.White;
-            btnPreview.Location = new Point(674, 26);
+            btnPreview.Location = new Point(674, 30);
             btnPreview.Margin = new Padding(3, 2, 3, 2);
             btnPreview.Name = "btnPreview";
             btnPreview.RightToLeft = RightToLeft.No;
@@ -1552,29 +1575,6 @@
             instructorslbl.Size = new Size(150, 43);
             instructorslbl.TabIndex = 15;
             instructorslbl.Text = "My Profile";
-            // 
-            // guna2HtmlLabel8
-            // 
-            guna2HtmlLabel8.BackColor = Color.Transparent;
-            guna2HtmlLabel8.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel8.Location = new Point(767, 500);
-            guna2HtmlLabel8.Margin = new Padding(3, 2, 3, 2);
-            guna2HtmlLabel8.Name = "guna2HtmlLabel8";
-            guna2HtmlLabel8.Size = new Size(104, 23);
-            guna2HtmlLabel8.TabIndex = 5;
-            guna2HtmlLabel8.Text = "Units Earned: ";
-            // 
-            // lblUnitsEarned
-            // 
-            lblUnitsEarned.BackColor = Color.Transparent;
-            lblUnitsEarned.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblUnitsEarned.Location = new Point(876, 496);
-            lblUnitsEarned.Margin = new Padding(3, 2, 3, 2);
-            lblUnitsEarned.Name = "lblUnitsEarned";
-            lblUnitsEarned.Size = new Size(15, 30);
-            lblUnitsEarned.TabIndex = 5;
-            lblUnitsEarned.Text = "0";
-            lblUnitsEarned.Click += lblUnitsEarned_Click;
             // 
             // StudentDashboard
             // 

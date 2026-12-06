@@ -220,11 +220,13 @@ namespace Student_Information_and_AcademicRecords_System
             {
                 view = new StudentDashboard();
             }
+            else if (role == "Instructor")
+            {
+                view = new InstructorDashboard();
+            }
             else
             {
-                MessageBox.Show("The " + role + " view is coming soon.", "Login");
-                Session.Clear();
-                PasswordTB.Clear();
+                MessageBox.Show("Unknown role: " + role, "Login");
                 return;
             }
 
